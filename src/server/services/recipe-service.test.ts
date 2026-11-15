@@ -732,6 +732,54 @@ describe("listShoppingRecipes med forslag (Story 5.11)", () => {
   });
 });
 
+describe("listShoppingRecipes med norsk oversettelse (Story 6.37b)", () => {
+  it("bruker norsk tittel og ingredienser når oversettelsen er slått på", async () => {
+    const { listShoppingRecipes } = await import("./recipe-service");
+    const { saveTranslation } = await import("../db/repositories/recipe-repository");
+    const db = createTestDb();
+    const created = createManualRecipe(
+      TEST_USER_ID,
+      { title: "Pancakes", servings: 4, ingredients: ["3 dl milk"], steps: ["Fry."] },
+      db,
+    );
+    if (!created.ok) throw new Error("feil");
+    const id = created.value.id;
+    saveRecipeToCollection(TEST_USER_ID, id, db);
+    saveTranslation(
+      db,
+      id,
+      {
+        title: "Pannekaker",
+        ingredients: ["3 dl melk"],
+        steps: ["Stek."],
+        sections: {},
+        active: true,
+      },
+      new Date().toISOString(),
+    );
+    const on = listShoppingRecipes(TEST_USER_ID, db);
+    if (!on.ok) throw new Error("feil");
+    expect(on.value[0].title).toBe("Pannekaker");
+    expect(on.value[0].ingredients.map((line) => line.original)).toEqual(["3 dl melk"]);
+    saveTranslation(
+      db,
+      id,
+      {
+        title: "Pannekaker",
+        ingredients: ["3 dl melk"],
+        steps: ["Stek."],
+        sections: {},
+        active: false,
+      },
+      new Date().toISOString(),
+    );
+    const off = listShoppingRecipes(TEST_USER_ID, db);
+    if (!off.ok) throw new Error("feil");
+    expect(off.value[0].title).toBe("Pancakes");
+    expect(off.value[0].ingredients.map((line) => line.original)).toEqual(["3 dl milk"]);
+  });
+});
+
 describe("eierskap (Story 5.13)", () => {
   function secondUser(db: ReturnType<typeof createTestDb>): number {
     return Number(

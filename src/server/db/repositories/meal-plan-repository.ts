@@ -1,7 +1,10 @@
 import "server-only";
-import { and, asc, between, desc, eq, inArray, isNotNull } from "drizzle-orm";
+import { and, asc, between, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import type { Db } from "../client";
-import { mealPlanEntries, recipes, weekChecks } from "../schema";
+import { mealPlanEntries, recipeTranslations, recipes, weekChecks } from "../schema";
+
+/** Tittelen som vises: den norske oversettelsen når den er slått på (Story 6.36b), ellers originalen. */
+const shownTitle = sql<string>`coalesce(case when ${recipeTranslations.active} then ${recipeTranslations.title} end, ${recipes.title})`;
 
 /** En oppføring i ukemenyen med oppskriftens tittel og opprinnelige antall. */
 export type MealPlanEntry = {
@@ -21,11 +24,12 @@ export function listEntries(db: Db, userId: number, from: string, to: string): M
       day: mealPlanEntries.day,
       servings: mealPlanEntries.servings,
       recipeId: mealPlanEntries.recipeId,
-      title: recipes.title,
+      title: shownTitle,
       originalServings: recipes.originalServings,
     })
     .from(mealPlanEntries)
     .innerJoin(recipes, eq(mealPlanEntries.recipeId, recipes.id))
+    .leftJoin(recipeTranslations, eq(recipeTranslations.recipeId, recipes.id))
     .where(and(eq(mealPlanEntries.userId, userId), between(mealPlanEntries.day, from, to)))
     .orderBy(asc(mealPlanEntries.day), asc(mealPlanEntries.id))
     .all();
@@ -34,9 +38,10 @@ export function listEntries(db: Db, userId: number, from: string, to: string): M
 /** Alle brukerens oppføringer med dag og tittel, nyeste dag først og så rekkefølge lagt til. */
 export function listPlannedMeals(db: Db, userId: number): { day: string; title: string }[] {
   return db
-    .select({ day: mealPlanEntries.day, title: recipes.title })
+    .select({ day: mealPlanEntries.day, title: shownTitle })
     .from(mealPlanEntries)
     .innerJoin(recipes, eq(mealPlanEntries.recipeId, recipes.id))
+    .leftJoin(recipeTranslations, eq(recipeTranslations.recipeId, recipes.id))
     .where(eq(mealPlanEntries.userId, userId))
     .orderBy(desc(mealPlanEntries.day), asc(mealPlanEntries.id))
     .all();
@@ -55,11 +60,12 @@ export function listPlannableRecipes(db: Db, userId: number): PlannableRecipe[] 
   return db
     .select({
       id: recipes.id,
-      title: recipes.title,
+      title: shownTitle,
       originalServings: recipes.originalServings,
       selectedServings: recipes.selectedServings,
     })
     .from(recipes)
+    .leftJoin(recipeTranslations, eq(recipeTranslations.recipeId, recipes.id))
     .where(and(eq(recipes.userId, userId), isNotNull(recipes.savedAt)))
     .orderBy(asc(recipes.title), asc(recipes.id))
     .all();

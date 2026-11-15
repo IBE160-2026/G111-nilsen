@@ -1,5 +1,7 @@
 import "server-only";
 import {
+  applyTranslation,
+  translationFits,
   buildSearchText,
   normalizeSearch,
   isRecipeMinutes,
@@ -408,8 +410,13 @@ export function listCollection(userId: number, db: Db = getDb()): Result<Collect
 export function listShoppingRecipes(userId: number, db: Db = getDb()): Result<ShoppingRecipe[]> {
   const recipes: ShoppingRecipe[] = [];
   for (const summary of listSavedRecipes(db, userId)) {
-    const recipe = findRecipeById(db, summary.id);
-    if (!recipe) continue;
+    const original = findRecipeById(db, summary.id);
+    if (!original) continue;
+    // Handlelisten og «Hva kan jeg lage?» bruker den norske oversettelsen når den er slått på (Story 6.36b).
+    const recipe =
+      original.translation?.active && translationFits(original, original.translation)
+        ? applyTranslation(original, original.translation)
+        : original;
     recipes.push({
       id: recipe.id,
       title: recipe.title,

@@ -1420,3 +1420,14 @@ vil jeg beholde en engelsk oppskrift på engelsk, men kunne vise den på norsk.
 
 **Gitt** at språkmodellen ikke er slått på
 **Så** får jeg en forklaring i stedet for en falsk oversettelse
+
+### Story 6.37b: norsk oversettelse i handleliste og ukemeny
+
+Som bruker
+vil jeg at handlelisten og ukemenyen bruker den norske versjonen når jeg har slått den på.
+
+**Gitt** at en oppskrift har en norsk versjon som er slått på
+**Så** bruker handlelisten og «Hva kan jeg lage?» de norske ingrediensene, og ukemenyen den norske tittelen
+
+**Gitt** at jeg bytter tilbake til «Original»
+**Så** er originalens ingredienser og tittel brukt igjen
