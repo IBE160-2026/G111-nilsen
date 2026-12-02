@@ -102,3 +102,4 @@
 - 911 «mel» passer til sammensatte ord (hvetemel) i «Hva kan jeg lage?». Åpent: kort liste, utvides ved behov.
 - 910 Stor forbokstav i ingredienser og steg (ved visning). Åpent: kokemodus, handleliste og «Har hjemme» ikke endret.
 - 904 Norsk versjon i handleliste og ukemeny (6.37b). Åpent: ikke prøvd mot ekte språkmodell; kokemodus bruker allerede visningen.
+- 903 Sikkerhetsgjennomgang (7.1): omdirigering, innloggingsgrense, sikkerhetshoder, sikkerhetskopi > 1 MB. Åpent: ueide importer via fortløpende id, streng CSP, https ved publisering.
