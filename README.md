@@ -137,6 +137,10 @@ Kravene står i PRD §4.7 (FR-28–FR-43), med status på hvert krav i PRD §4.0
 - **Oversett til norsk (6.36b):** engelske oppskrifter kan oversettes til norsk med språkmodellen (krever `LLM_API_KEY`). Den norske versjonen lagres, og du bytter mellom «Original» og «Norsk». Originalen endres aldri.
 - **Norsk i handleliste og ukemeny (6.37b):** når den norske versjonen er slått på, bruker handlelisten og «Hva kan jeg lage?» de norske ingrediensene, og ukemenyen den norske tittelen.
 
+### Epic 7: Sikkerhet og publisering
+
+- **Sikkerhetsgjennomgang (7.1):** hele appen er gått gjennom for sikkerhet; oversikten står i [`docs/sikkerhet.md`](docs/sikkerhet.md). Rettet: åpen omdirigering etter innlogging (issue 012), grense for innloggingsforsøk (issue 014), sikkerhetshoder mot innramming og filtype-gjetting, og import av sikkerhetskopier over 1 MB (issue 013).
+
 Ikke bygget ennå: offentlig lenke til én oppskrift, glemt passord og delt handleliste (kandidater), og stemmestyring i kokemodus (utsatt). Designrunden tas samlet til slutt.
 
 ## Komme i gang
@@ -201,7 +205,7 @@ Man lager en konto med e-post og passord (`/ny-konto`) og logger inn på `/logg-
 - **Uten konto** kan man hente en oppskrift fra en lenke, skalere den, bruke kokemodus og få forslag. «Lagre» blir «Logg inn for å lagre», og etter innlogging kommer man tilbake til oppskriften. Oppskrifter, Mapper, Favoritter, Handleliste, Ukemeny og «Legg inn selv» viser «Logg inn for å se dette».
 - **Eierskap:** en lagret oppskrift har alltid en eier, og bare eieren ser og endrer den (andre får «Fant ikke oppskriften»). En import uten innlogging har ingen eier og kan åpnes av alle med lenken til den blir lagret; slike ryddes bort etter et døgn som før.
 - **Første konto:** den første kontoen som lages overtar alt som allerede lå i databasen (lagrede oppskrifter, mapper og «Har hjemme»), så ingenting forsvinner når innlogging tas i bruk.
-- **Sikkerhet:** passord lagres som scrypt-hash med eget salt, aldri i klartekst. Innloggingen er en tilfeldig nøkkel i en `httpOnly`-cookie (SameSite=Lax, Secure over https) som varer i 30 dager; databasen har bare en hash av nøkkelen. Feil e-post og feil passord gir samme melding. Det finnes ikke «glemt passord» (det krever e-postutsending).
+- **Sikkerhet:** passord lagres som scrypt-hash med eget salt, aldri i klartekst. Innloggingen er en tilfeldig nøkkel i en `httpOnly`-cookie (SameSite=Lax, Secure over https) som varer i 30 dager; databasen har bare en hash av nøkkelen. Feil e-post og feil passord gir samme melding. Etter 10 feil passord for en e-post, eller 30 forsøk fra samme klient, må man vente et kvarter; en klient kan prøve å lage konto 10 ganger i timen (Story 7.1). Etter innlogging sendes man bare videre til sider i appen. Det finnes ikke «glemt passord» (det krever e-postutsending). Hele sikkerhetsoversikten står i [`docs/sikkerhet.md`](docs/sikkerhet.md).
 - Koden ligger i `src/server/services/auth-service.ts`, `src/server/session.ts`, `src/app/account-actions.ts`, `src/app/logg-inn/`, `src/app/ny-konto/`, `AccountForm.tsx`, `AccountLink.tsx` og `LoginRequired.tsx`. Tabellene `users` og `sessions` og eierkolonnene kommer fra migrasjonen `drizzle/0006_accounts.sql`, som kjøres automatisk.
 
 ### Oppskrifter (samlingen)
@@ -326,7 +330,7 @@ npm run test:e2e     # ende-til-ende-tester (Playwright), se under
 
 ### Kjente funn i `npm audit`
 
-`npm audit` melder 11 funn med alvorlighet moderat. Alle ligger i utviklingsverktøy (`drizzle-kit` via `esbuild`, og `eslint-config-next` via `minimatch`); `npm audit --omit=dev` gir 0 funn i det som kjører i appen. Rettelsene (`npm audit fix --force`) krever hovedversjonsbytter av verktøyene og er ikke gjort; se `deferred-work.md`.
+`npm audit --omit=dev` gir 0 funn i det som kjører i appen. I Story 7.1 rettet `npm audit fix` 8 funn i utviklingsverktøyene (blant dem et kritisk i `cross-spawn` via eslint) uten hovedversjonsbytter. Igjen står 4 funn med alvorlighet moderat i `drizzle-kit` (via `esbuild`); rettelsen (`npm audit fix --force`) krever en hovedversjonsbytte og er ikke gjort, se `deferred-work.md`.
 
 ### Ende-til-ende-tester
 

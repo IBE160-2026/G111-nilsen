@@ -593,6 +593,7 @@ export const accountMessages = {
     password_too_short: "Passordet må ha minst 8 tegn.",
     password_too_long: "Passordet kan ha maks 200 tegn.",
     wrong_credentials: "Feil e-post eller passord.",
+    too_many_attempts: "For mange forsøk på kort tid. Vent et kvarter og prøv igjen.",
   },
 } as const;
 

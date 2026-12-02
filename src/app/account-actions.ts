@@ -7,7 +7,8 @@ import { safeNextPath } from "@/lib/account-input";
 import { accountMessages as m, fallbackMessage } from "@/lib/messages";
 import type { AppError } from "@/lib/result";
 import { logIn as logInUser, register as registerUser } from "@/server/services/auth-service";
-import { endSession, startSession } from "@/server/session";
+import { config } from "@/server/config";
+import { currentClient, endSession, startSession } from "@/server/session";
 
 function text(formData: FormData, name: string): string {
   const value = formData.get(name);
@@ -24,7 +25,9 @@ function stateFor(error: AppError, email: string): AccountFormState {
     if (detail === "password_too_short" || detail === "password_too_long") {
       return { email, passwordError: m.fieldErrors[detail] };
     }
-    if (detail === "wrong_credentials") return { email, formError: m.fieldErrors[detail] };
+    if (detail === "wrong_credentials" || detail === "too_many_attempts") {
+      return { email, formError: m.fieldErrors[detail] };
+    }
   }
   return { email, formError: `${fallbackMessage.title} ${fallbackMessage.body}` };
 }
@@ -40,7 +43,9 @@ export async function registerAccount(
 ): Promise<AccountFormState> {
   const email = text(formData, "email");
   try {
-    const result = registerUser(email, text(formData, "password"));
+    const result = registerUser(email, text(formData, "password"), undefined, undefined, {
+      client: config.clientRateLimit ? await currentClient() : undefined,
+    });
     if (!result.ok) return stateFor(result.error, email);
     await startSession(result.value);
   } catch (error) {
@@ -58,7 +63,9 @@ export async function logInAccount(
 ): Promise<AccountFormState> {
   const email = text(formData, "email");
   try {
-    const result = logInUser(email, text(formData, "password"));
+    const result = logInUser(email, text(formData, "password"), undefined, undefined, {
+      client: config.clientRateLimit ? await currentClient() : undefined,
+    });
     if (!result.ok) return stateFor(result.error, email);
     await startSession(result.value);
   } catch (error) {

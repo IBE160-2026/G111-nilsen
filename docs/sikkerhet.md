@@ -1,0 +1,45 @@
+# Sikkerhet i RecipeMate
+
+Oversikt over hvordan appen er beskyttet, og hva som ikke er gjort ennå. Skrevet etter sikkerhetsgjennomgangen i Story 7.1 (2026-12-02). Feil som ble funnet, er beskrevet i `issues/012`–`014`.
+
+## Gjennomgått, og i orden
+
+| Område | Hvordan det er løst | Hvor |
+|---|---|---|
+| Passord | scrypt med tilfeldig salt per bruker, sammenlignet i konstant tid. Passord lagres aldri i klartekst. | `src/server/services/auth-service.ts` |
+| Innloggingsøkt | Tilfeldig token på 32 byte i en httpOnly-cookie med SameSite=Lax. Databasen har bare SHA-256 av tokenet, så en kopi av databasen gir ikke tilgang. Utløper etter 30 dager. Utlogging sletter økten. | `src/server/session.ts` |
+| Hvem som har konto | Feil e-post og feil passord gir samme melding, og innlogging tar like lang tid uansett. | `auth-service.ts` |
+| Tilgang til data | Alle Server Actions sjekker innlogget bruker. Oppskrifter sjekkes med `canAccessRecipe`, og databasespørringer for mapper, handlelister, ukemeny og «Har hjemme» filtrerer på `user_id`. En annens oppskrift gir «finnes ikke», så man ikke kan se at den finnes. | `src/app/**/actions.ts`, `src/server/db/repositories` |
+| Deling | Delte samlinger gir bare lesetilgang og krever en godtatt invitasjon. | `share-service.ts` |
+| Henting av oppskrifter (SSRF) | Bare http/https. Adresser til egen maskin, private nett og skymetadata (127.0.0.0/8, 10/8, 192.168/16, 169.254/16, IPv6-varianter og mer) blokkeres. Sjekken skjer ved selve oppkoblingen, også etter hver omdirigering, så DNS-triks virker ikke. Maks 5 omdirigeringer, 10 sekunder og 2 MB. | `src/server/adapters/address-policy.ts`, `http-fetcher.ts` |
+| XSS | React escaper all tekst, og `dangerouslySetInnerHTML` brukes ikke. Kildelenken vises bare som lenke når den er http/https. | `src/components` |
+| CSRF | Next.js sjekker at Server Actions kommer fra samme side (Origin mot Host). Cookien er SameSite=Lax. | rammeverket |
+| SQL-injeksjon | Alle spørringer går gjennom Drizzle med parametre, også de få som bruker `sql`-maler. | `src/server/db` |
+| Innhold fra brukeren | Alt valideres med zod på serveren og har lengdegrenser, også sikkerhetskopier (maks 5 MB og 1000 oppskrifter). | `src/app/_shared`, `backup-service.ts` |
+| Hemmeligheter | `LLM_API_KEY` leses bare i `src/server/config.ts` og ligger aldri i repoet (`.env*` er utelatt). | `config.ts`, `.gitignore` |
+| Avhengigheter | `npm audit --omit=dev` gir 0 sårbarheter. Funnene i full `npm audit` gjelder bare utviklingsverktøy (drizzle-kit, eslint), ikke appen som kjører. | `package.json` |
+
+## Rettet i Story 7.1
+
+- **Åpen omdirigering etter innlogging** (issue 012): `?neste=` kunne sende brukeren til en annen side. Nå godtas bare stier som fortsatt peker til appen.
+- **Grense for innloggingsforsøk** (issue 014): 10 feil per e-post per kvarter, 30 forsøk per klient per kvarter og 10 forsøk på å lage konto per klient per time.
+- **Sikkerhetshoder**: siden kan ikke legges i en ramme på en annen side (`frame-ancestors 'none'`, `X-Frame-Options`). Nettleseren gjetter ikke filtype (`nosniff`), og skjemaer kan bare sendes til appen selv (`form-action 'self'`). `X-Powered-By` er fjernet.
+- **Sikkerhetskopier mellom 1 og 5 MB** (issue 013) kan nå importeres.
+
+## Kjente begrensninger (bevisst ikke gjort)
+
+- **Henting uten innlogging**: man kan hente og se oppskrifter uten konto. De har ingen eier og slettes etter 24 timer. Fordi id-ene er fortløpende tall, kan andre åpne slike oppskrifter. Det gjelder bare oppskrifter fra offentlige nettsider, ikke egne oppskrifter eller notater, som krever innlogging.
+- **«Lag konto» og invitasjoner** sier fra når en e-post allerede har konto. Det er et vanlig kompromiss for at skjemaet skal være forståelig.
+- **Tellerne ligger i minnet**: grensene nullstilles ved omstart og gjelder én server. Det passer til appen slik den kjører i dag (én prosess med SQLite).
+- **Klientens adresse** leses fra `x-forwarded-for`. Uten en mellomtjener foran appen kan en klient sette den selv og slippe unna grensen per klient. Grensen per e-post gjelder likevel.
+- **Secure-cookie** settes når forespørselen kom over https (`x-forwarded-proto`). Ved publisering må mellomtjeneren sende denne.
+- **Ingen streng `script-src`**: Next.js legger inn egne skript i siden, og en streng policy krever nonce per forespørsel.
+- **Språkmodellen** får tekst fra nettsider. Svarene valideres med zod og vises bare som tekst, og bare for den som ba om dem.
+- **Ingen grense for antall rader per bruker** (mapper, «Har hjemme», avkrysninger). Hver rad har lengdegrense.
+
+## Før appen får en offentlig adresse
+
+1. Kjør bak https, med en mellomtjener som setter `x-forwarded-for` og `x-forwarded-proto`.
+2. La `AUTH_CLIENT_LIMIT` være tom (grensen på). `off` er bare for e2e-testene.
+3. Ta sikkerhetskopi av `data/recipemate.db` jevnlig. Fila inneholder passord-hasher og må ikke deles.
+4. Vurder om henting uten innlogging fortsatt skal være mulig.

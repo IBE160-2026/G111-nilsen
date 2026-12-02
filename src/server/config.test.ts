@@ -23,7 +23,14 @@ describe("loadConfig", () => {
       databasePath: "/tmp/test.db",
       importSource: "http",
       isProduction: false,
+      clientRateLimit: true,
     });
+  });
+
+  it("grensen per klient er på, og slås bare av med AUTH_CLIENT_LIMIT=off (Story 7.1)", () => {
+    expect(loadConfig({}).clientRateLimit).toBe(true);
+    expect(loadConfig({ AUTH_CLIENT_LIMIT: "on" }).clientRateLimit).toBe(true);
+    expect(loadConfig({ AUTH_CLIENT_LIMIT: " OFF " }).clientRateLimit).toBe(false);
   });
 
   it("velger mock for forslag uten nøkkel (også med tom eller blank nøkkel), ellers llm", () => {

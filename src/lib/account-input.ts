@@ -15,13 +15,23 @@ export function isValidEmail(email: string): boolean {
   return email.length <= ACCOUNT_LIMITS.emailMaxLength && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+/** En tenkt adresse for appen, bare brukt til å sjekke at en sti blir værende her. */
+const APP_ORIGIN = "https://recipemate.invalid";
+
 /**
  * Hvor brukeren sendes etter innlogging. Bare stier i appen («/oppskrifter»), aldri en annen side
- * («//evil.no», «https://…»). Alt annet gir forsiden.
+ * («//evil.no», «https://…»). Nettleseren fjerner tabulator og linjeskift i adresser og leser «\»
+ * som «/», så «/<tab>/evil.no» ville blitt «//evil.no»: alle kontrolltegn, mellomrom og «\»
+ * avvises, og stien må fortsatt peke til appen når den leses som en adresse. Alt annet gir forsiden.
  */
 export function safeNextPath(next: unknown): string {
-  if (typeof next !== "string") return "/";
-  if (!next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return "/";
-  if (/[\r\n]/.test(next)) return "/";
+  if (typeof next !== "string" || next.length > 2000) return "/";
+  if (!next.startsWith("/") || next.startsWith("//")) return "/";
+  if (/[\u0000-\u0020\u007f\\]/.test(next)) return "/";
+  try {
+    if (new URL(next, APP_ORIGIN).origin !== APP_ORIGIN) return "/";
+  } catch {
+    return "/";
+  }
   return next;
 }

@@ -24,6 +24,12 @@ export type Config = {
   importSource: ImportSource;
   /** True i produksjonsbygg (`NODE_ENV=production`). */
   isProduction: boolean;
+  /**
+   * Grensen for innloggingsforsøk per klient (Story 7.1). `AUTH_CLIENT_LIMIT=off` slår den av, for
+   * ende-til-ende-testene som logger inn mange ganger fra samme maskin. Grensen per e-post gjelder
+   * alltid.
+   */
+  clientRateLimit: boolean;
 };
 
 export const DEFAULT_DATABASE_PATH = "data/recipemate.db";
@@ -44,6 +50,7 @@ export function loadConfig(env: Env = process.env): Config {
     databasePath: optional(env.DATABASE_PATH) ?? DEFAULT_DATABASE_PATH,
     importSource: optional(env.IMPORT_SOURCE)?.toLowerCase() === "fixtures" ? "fixtures" : "http",
     isProduction: env.NODE_ENV === "production",
+    clientRateLimit: optional(env.AUTH_CLIENT_LIMIT)?.toLowerCase() !== "off",
   };
 }
 

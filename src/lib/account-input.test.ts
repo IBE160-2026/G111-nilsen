@@ -31,6 +31,14 @@ describe("safeNextPath", () => {
     ["https://evil.no", "/"],
     ["oppskrifter", "/"],
     ["/a\nb", "/"],
+    // Nettleseren fjerner tabulator og linjeskift, så disse ville blitt «//evil.no» (åpen omdirigering).
+    ["/\t/evil.no", "/"],
+    ["/\n/evil.no", "/"],
+    ["/\t\\evil.no", "/"],
+    ["/\u0000/evil.no", "/"],
+    ["/ /evil.no", "/"],
+    ["/%2F/evil.no", "/%2F/evil.no"],
+    ["/" + "a".repeat(2001), "/"],
     [undefined, "/"],
     [["/a", "/b"], "/"],
   ])("%j gir %j", (input, expected) => {

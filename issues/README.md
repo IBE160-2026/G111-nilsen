@@ -25,3 +25,6 @@ Her dokumenterer vi feil og problemer som oppstår underveis i prosjektet, og hv
 | 009 | [Valgt antall glemmes når oppskriften lagres etterpå](009-valgt-antall-glemmes-ved-lagring.md) | Løst | 2026-11-10 | 2026-11-10 |
 | 010 | [Skjult forrige side ga to felt med samme id](010-skjult-side-med-like-id-er.md) | Løst | 2026-11-10 | 2026-11-10 |
 | 011 | [E-postfeltet var tomt rett etter navigering](011-e-post-tom-rett-etter-navigering.md) | Løst | 2026-11-10 | 2026-11-12 |
+| 012 | [Åpen omdirigering etter innlogging](012-apen-omdirigering-etter-innlogging.md) | Løst | 2026-12-02 | 2026-12-02 |
+| 013 | [Sikkerhetskopier over 1 MB kunne ikke importeres](013-sikkerhetskopi-over-1-mb.md) | Løst | 2026-12-02 | 2026-12-02 |
+| 014 | [Ingen grense for innloggingsforsøk](014-ingen-grense-for-innloggingsforsok.md) | Løst | 2026-12-02 | 2026-12-02 |

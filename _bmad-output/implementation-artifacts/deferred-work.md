@@ -249,3 +249,11 @@
   summary: Søk og filter i adressen (kan deles og overlever omlasting), sortering, og lagre valgt antall først når glidebryteren slippes.
   evidence: Utsatt i triageloggene til 5.2 og 5.3.
 
+
+## Fra Story 7.1 (sikkerhetsgjennomgang)
+
+- Streng `script-src` i Content-Security-Policy (krever nonce per forespørsel i Next).
+- Ueide importer kan åpnes via fortløpende id; vurder tilfeldige id-er eller krav om innlogging før publisering.
+- Grense for antall rader per bruker (mapper, «Har hjemme», avkrysninger).
+- Tellerne for innloggingsforsøk ligger i minnet; flytt til databasen hvis appen kjører på flere servere.
+- 4 moderate funn i `drizzle-kit` (via `esbuild`) krever hovedversjonsbytte.

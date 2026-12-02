@@ -992,6 +992,8 @@ test("Versjon 2: ingredienser kan deles i lister som «Kanelboller» og «Fyll»
 
   // Redigering viser listene som overskrifter igjen.
   await page.getByRole("link", { name: `Rediger ${title}` }).click();
+  // Vent på redigeringssiden: ellers kan oppskriftens egen «Ingredienser»-del treffes først.
+  await expect(page).toHaveURL(/\/rediger$/);
   await expect(field(page, "Ingredienser")).toHaveValue(
     "Kanelboller:\n5 dl mel\nFyll:\n100 g smør\n2 ss kanel",
   );
@@ -1302,4 +1304,29 @@ test("Den gamle adressen /samlingen sendes til /oppskrifter", async ({ page }) =
   await page.goto("/samlingen");
   await expect(page).toHaveURL(/\/oppskrifter$/);
   await expect(page.getByRole("heading", { level: 1, name: "Oppskrifter" })).toBeVisible();
+});
+
+test("Sikkerhet: sikkerhetshoder, og innlogging sender aldri videre til en annen side", async ({
+  page,
+  browser,
+}, testInfo) => {
+  const response = await page.request.get("/");
+  const headers = response.headers();
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["x-powered-by"]).toBeUndefined();
+
+  // Nettleseren fjerner tabulatoren, så «/<tab>/evil.example» ville blitt «//evil.example».
+  const context = await browser.newContext();
+  const guest = await context.newPage();
+  await guest.goto("/logg-inn?neste=%2F%09%2Fevil.example");
+  await field(guest, "E-post").fill(accountFor(testInfo.project.name));
+  await field(guest, "Passord").fill(PASSWORD);
+  await guest.getByRole("button", { name: "Logg inn" }).click();
+  await expect(guest.getByRole("button", { name: "Logg ut" })).toBeVisible();
+  const landed = new URL(guest.url());
+  expect(landed.host).toBe(new URL(page.url()).host);
+  expect(landed.pathname).toBe("/");
+  await context.close();
 });

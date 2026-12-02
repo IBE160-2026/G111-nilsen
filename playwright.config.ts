@@ -46,6 +46,8 @@ export default defineConfig({
       LLM_API_KEY: "",
       LLM_MODEL: "",
       NODE_ENV: "production",
+      // Testene logger inn mange ganger fra samme maskin (Story 7.1).
+      AUTH_CLIENT_LIMIT: "off",
     },
   },
 });

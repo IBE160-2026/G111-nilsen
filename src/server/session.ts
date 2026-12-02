@@ -39,6 +39,19 @@ export async function startSession(signedIn: SignedIn): Promise<void> {
   });
 }
 
+/**
+ * Hvem forespørselen kommer fra, til grensene for innlogging (Story 7.1): den første adressen i
+ * `x-forwarded-for` (Next setter den, og en mellomtjener foran appen legger klientens adresse
+ * først), ellers `x-real-ip`, ellers «ukjent». Uten mellomtjener kan klienten selv skrive
+ * `x-forwarded-for`; da gjelder fortsatt grensen per e-post.
+ */
+export async function currentClient(): Promise<string> {
+  const list = await headers();
+  const forwarded = list.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const client = forwarded || list.get("x-real-ip")?.trim() || "ukjent";
+  return client.slice(0, 100);
+}
+
 /** Logger ut: sletter økten i databasen og cookien i nettleseren. */
 export async function endSession(): Promise<void> {
   const store = await cookies();

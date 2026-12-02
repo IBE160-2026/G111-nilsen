@@ -3,6 +3,7 @@ import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypt
 import { ACCOUNT_LIMITS, isValidEmail, normalizeEmail } from "@/lib/account-input";
 import { appError, err, ok, type Result } from "@/lib/result";
 import { getDb, type Db } from "../db/client";
+import { createRateLimiter, type RateLimiter } from "../rate-limit";
 import {
   deleteExpiredSessions,
   deleteSession,
@@ -25,7 +26,45 @@ export const ACCOUNT_ERRORS = [
   "password_too_short",
   "password_too_long",
   "wrong_credentials",
+  "too_many_attempts",
 ] as const;
+
+/**
+ * Grenser mot gjetting av passord og masseoppretting av kontoer (Story 7.1):
+ * - 10 mislykkede innlogginger per e-post per kvarter (så ett passord ikke kan gjettes i stor skala),
+ * - 30 innloggingsforsøk per klient (IP-adresse) per kvarter, uansett e-post,
+ * - 10 forsøk på å lage konto per klient per time (også når e-posten er tatt, siden hvert forsøk
+ *   koster en passordhash).
+ * Når grensen er nådd, sjekkes ikke passordet i det hele tatt (det sparer også regnekraft).
+ */
+export const AUTH_LIMITS = {
+  failedLoginsPerEmail: { max: 10, windowMs: 15 * 60 * 1000 },
+  loginsPerClient: { max: 30, windowMs: 15 * 60 * 1000 },
+  registrationsPerClient: { max: 10, windowMs: 60 * 60 * 1000 },
+} as const;
+
+export type AuthLimiters = {
+  failedLoginsPerEmail: RateLimiter;
+  loginsPerClient: RateLimiter;
+  registrationsPerClient: RateLimiter;
+};
+
+export function createAuthLimiters(): AuthLimiters {
+  return {
+    failedLoginsPerEmail: createRateLimiter(AUTH_LIMITS.failedLoginsPerEmail),
+    loginsPerClient: createRateLimiter(AUTH_LIMITS.loginsPerClient),
+    registrationsPerClient: createRateLimiter(AUTH_LIMITS.registrationsPerClient),
+  };
+}
+
+/** Tellerne for hele prosessen. */
+const authLimiters = createAuthLimiters();
+
+/**
+ * Hvem forsøket kommer fra (klientens IP-adresse), og tellerne som brukes. Uten `client` telles
+ * bare per e-post.
+ */
+export type AttemptSource = { client?: string; limiters?: AuthLimiters };
 
 const SCRYPT_KEY_LENGTH = 64;
 
@@ -82,7 +121,16 @@ export function register(
   password: string,
   db: Db = getDb(),
   now: () => Date = () => new Date(),
+  source: AttemptSource = {},
 ): Result<SignedIn> {
+  const limiters = source.limiters ?? authLimiters;
+  const started = now().getTime();
+  if (
+    source.client !== undefined &&
+    limiters.registrationsPerClient.limited(source.client, started)
+  ) {
+    return err(appError("validation", "too_many_attempts"));
+  }
   const clean = normalizeEmail(typeof email === "string" ? email : "");
   if (!isValidEmail(clean)) return err(appError("validation", "email_invalid"));
   if (typeof password !== "string" || password.length < ACCOUNT_LIMITS.passwordMinLength) {
@@ -91,6 +139,8 @@ export function register(
   if (password.length > ACCOUNT_LIMITS.passwordMaxLength) {
     return err(appError("validation", "password_too_long"));
   }
+  // Hvert forsøk som kommer så langt, koster en passordhash; det telles, også når e-posten er tatt.
+  if (source.client !== undefined) limiters.registrationsPerClient.add(source.client, started);
   const time = now();
   const user = insertUser(db, {
     email: clean,
@@ -103,22 +153,38 @@ export function register(
 
 /**
  * Logger inn med e-post og passord. Feil e-post og feil passord gir samme svar
- * (`wrong_credentials`), så man ikke kan finne ut hvilke e-poster som har konto.
+ * (`wrong_credentials`), så man ikke kan finne ut hvilke e-poster som har konto. For mange forsøk
+ * (se `AUTH_LIMITS`) gir `too_many_attempts` uten at passordet sjekkes; samme svar for e-poster
+ * med og uten konto.
  */
 export function logIn(
   email: string,
   password: string,
   db: Db = getDb(),
   now: () => Date = () => new Date(),
+  source: AttemptSource = {},
 ): Result<SignedIn> {
+  const limiters = source.limiters ?? authLimiters;
+  const started = now().getTime();
   const clean = normalizeEmail(typeof email === "string" ? email : "");
+  if (
+    limiters.failedLoginsPerEmail.limited(clean, started) ||
+    (source.client !== undefined && limiters.loginsPerClient.limited(source.client, started))
+  ) {
+    return err(appError("validation", "too_many_attempts"));
+  }
+  if (source.client !== undefined) limiters.loginsPerClient.add(source.client, started);
   const pass = typeof password === "string" ? password : "";
   const row = findUserByEmail(db, clean);
   const matches = verifyPassword(
     pass.slice(0, ACCOUNT_LIMITS.passwordMaxLength),
     row?.passwordHash ?? DUMMY_HASH,
   );
-  if (!row || !matches) return err(appError("validation", "wrong_credentials"));
+  if (!row || !matches) {
+    limiters.failedLoginsPerEmail.add(clean, started);
+    return err(appError("validation", "wrong_credentials"));
+  }
+  limiters.failedLoginsPerEmail.clear(clean);
   const time = now();
   deleteExpiredSessions(db, time.toISOString());
   return ok({ user: { id: row.id, email: row.email }, ...newSession(db, row.id, time) });

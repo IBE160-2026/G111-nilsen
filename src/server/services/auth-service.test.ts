@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { createTestDb, TEST_USER_ID } from "../db/client";
 import { insertRecipe } from "../db/repositories/recipe-repository";
 import {
+  AUTH_LIMITS,
+  createAuthLimiters,
   hashPassword,
   hashToken,
   logIn,
@@ -174,6 +176,91 @@ describe("logIn, userForToken og logOut", () => {
     const late = new Date(NOW.getTime() + 2 * SESSION_MAX_AGE_MS);
     logIn("maja@eksempel.no", "hemmelig123", db, at(late));
     expect(db.$client.prepare("select count(*) as n from sessions").get()).toEqual({ n: 1 });
+  });
+});
+
+describe("grenser mot gjetting (Story 7.1)", () => {
+  const minute = 60 * 1000;
+
+  it("stopper etter 10 feil passord for samme e-post, også med riktig passord, i et kvarter", () => {
+    const db = createTestDb();
+    const limiters = createAuthLimiters();
+    expect(register("maja@eksempel.no", "hemmelig123", db, at(NOW)).ok).toBe(true);
+    for (let i = 0; i < AUTH_LIMITS.failedLoginsPerEmail.max; i += 1) {
+      const wrong = logIn("maja@eksempel.no", "feil-passord", db, at(NOW), { limiters });
+      expect(wrong.ok ? null : wrong.error.detail).toBe("wrong_credentials");
+    }
+    const blocked = logIn("Maja@Eksempel.no ", "hemmelig123", db, at(NOW), { limiters });
+    expect(blocked.ok ? null : blocked.error.detail).toBe("too_many_attempts");
+    // En annen e-post er ikke stengt.
+    const other = logIn("ola@eksempel.no", "hva-som-helst", db, at(NOW), { limiters });
+    expect(other.ok ? null : other.error.detail).toBe("wrong_credentials");
+    const later = new Date(NOW.getTime() + 15 * minute);
+    expect(logIn("maja@eksempel.no", "hemmelig123", db, at(later), { limiters }).ok).toBe(true);
+  });
+
+  it("gir samme svar for e-post uten konto, så grensen ikke avslører hvem som har konto", () => {
+    const db = createTestDb();
+    const limiters = createAuthLimiters();
+    for (let i = 0; i < AUTH_LIMITS.failedLoginsPerEmail.max; i += 1) {
+      logIn("finnes.ikke@eksempel.no", "feil-passord", db, at(NOW), { limiters });
+    }
+    const result = logIn("finnes.ikke@eksempel.no", "feil-passord", db, at(NOW), { limiters });
+    expect(result.ok ? null : result.error.detail).toBe("too_many_attempts");
+  });
+
+  it("vellykket innlogging nullstiller tellingen for e-posten", () => {
+    const db = createTestDb();
+    const limiters = createAuthLimiters();
+    register("maja@eksempel.no", "hemmelig123", db, at(NOW));
+    for (let i = 0; i < AUTH_LIMITS.failedLoginsPerEmail.max - 1; i += 1) {
+      logIn("maja@eksempel.no", "feil-passord", db, at(NOW), { limiters });
+    }
+    expect(logIn("maja@eksempel.no", "hemmelig123", db, at(NOW), { limiters }).ok).toBe(true);
+    const wrong = logIn("maja@eksempel.no", "feil-passord", db, at(NOW), { limiters });
+    expect(wrong.ok ? null : wrong.error.detail).toBe("wrong_credentials");
+  });
+
+  it("stopper en klient etter 30 forsøk per kvarter, uansett e-post", () => {
+    const db = createTestDb();
+    const limiters = createAuthLimiters();
+    const source = { client: "203.0.113.9", limiters };
+    for (let i = 0; i < AUTH_LIMITS.loginsPerClient.max; i += 1) {
+      logIn(`bruker${i}@eksempel.no`, "feil-passord", db, at(NOW), source);
+    }
+    const blocked = logIn("ny@eksempel.no", "feil-passord", db, at(NOW), source);
+    expect(blocked.ok ? null : blocked.error.detail).toBe("too_many_attempts");
+    const otherClient = logIn("ny@eksempel.no", "feil-passord", db, at(NOW), {
+      client: "198.51.100.7",
+      limiters,
+    });
+    expect(otherClient.ok ? null : otherClient.error.detail).toBe("wrong_credentials");
+  });
+
+  it("stopper en klient etter 10 nye kontoer per time", () => {
+    const db = createTestDb();
+    const limiters = createAuthLimiters();
+    const source = { client: "203.0.113.9", limiters };
+    for (let i = 0; i < AUTH_LIMITS.registrationsPerClient.max; i += 1) {
+      expect(register(`bruker${i}@eksempel.no`, "hemmelig123", db, at(NOW), source).ok).toBe(true);
+    }
+    const blocked = register("en.til@eksempel.no", "hemmelig123", db, at(NOW), source);
+    expect(blocked.ok ? null : blocked.error.detail).toBe("too_many_attempts");
+    const later = new Date(NOW.getTime() + 60 * minute);
+    expect(register("en.til@eksempel.no", "hemmelig123", db, at(later), source).ok).toBe(true);
+  });
+
+  it("teller også forsøk med en e-post som er tatt (hvert forsøk koster en passordhash)", () => {
+    const db = createTestDb();
+    const limiters = createAuthLimiters();
+    const source = { client: "203.0.113.9", limiters };
+    register("maja@eksempel.no", "hemmelig123", db, at(NOW));
+    for (let i = 0; i < AUTH_LIMITS.registrationsPerClient.max; i += 1) {
+      const taken = register("maja@eksempel.no", "hemmelig123", db, at(NOW), source);
+      expect(taken.ok ? null : taken.error.detail).toBe("email_taken");
+    }
+    const blocked = register("ny@eksempel.no", "hemmelig123", db, at(NOW), source);
+    expect(blocked.ok ? null : blocked.error.detail).toBe("too_many_attempts");
   });
 });
 

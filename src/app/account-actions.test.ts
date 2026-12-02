@@ -6,6 +6,7 @@ const state = vi.hoisted(() => ({
   db: null as Db | null,
   started: [] as string[],
   ended: 0,
+  client: "klient-0",
 }));
 
 vi.mock("@/server/db/client", async (importOriginal) => {
@@ -19,6 +20,8 @@ vi.mock("@/server/session", () => ({
   endSession: async () => {
     state.ended += 1;
   },
+  // Ny klient per test, så grensene i auth-tjenesten (én teller for hele prosessen) ikke slår inn.
+  currentClient: async () => state.client,
 }));
 
 class RedirectError extends Error {
@@ -46,6 +49,7 @@ beforeEach(() => {
   state.db = createTestDb({ users: false });
   state.started = [];
   state.ended = 0;
+  state.client = `klient-${Math.random()}`;
   revalidatePath.mockClear();
 });
 
@@ -145,5 +149,27 @@ describe("logInAccount og logOutAccount", () => {
   it("logg ut avslutter økten og sender til forsiden", async () => {
     await expect(logOutAccount()).rejects.toMatchObject({ url: "/" });
     expect(state.ended).toBe(1);
+  });
+});
+
+describe("for mange forsøk (Story 7.1)", () => {
+  it("gir én melding for skjemaet og beholder e-posten", async () => {
+    await expect(
+      registerAccount(
+        EMPTY_ACCOUNT_FORM,
+        form({ email: "grense@eksempel.no", password: "hemmelig123" }),
+      ),
+    ).rejects.toMatchObject({ url: "/" });
+    let last = EMPTY_ACCOUNT_FORM;
+    for (let i = 0; i <= 10; i += 1) {
+      last = await logInAccount(
+        EMPTY_ACCOUNT_FORM,
+        form({ email: "grense@eksempel.no", password: "feil-passord" }),
+      );
+    }
+    expect(last).toEqual({
+      email: "grense@eksempel.no",
+      formError: "For mange forsøk på kort tid. Vent et kvarter og prøv igjen.",
+    });
   });
 });

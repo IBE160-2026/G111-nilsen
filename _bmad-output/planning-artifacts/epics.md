@@ -1431,3 +1431,25 @@ vil jeg at handlelisten og ukemenyen bruker den norske versjonen når jeg har sl
 
 **Gitt** at jeg bytter tilbake til «Original»
 **Så** er originalens ingredienser og tittel brukt igjen
+
+## Epic 7: Sikkerhet og publisering
+
+Appen skal være trygg nok til å få en offentlig adresse.
+
+### Story 7.1: sikkerhetsgjennomgang
+
+Som bruker
+vil jeg at kontoen og oppskriftene mine er trygge, også når appen ligger på nettet.
+
+**Gitt** at noen prøver mange passord for én e-post
+**Så** stoppes de etter 10 feil i et kvarter, med samme svar uansett om e-posten har konto
+
+**Gitt** en innloggingslenke med `?neste=` som peker til en annen side (også med skjulte tegn)
+**Så** havner brukeren på forsiden i appen etter innlogging
+
+**Gitt** at en annen side prøver å vise appen i en ramme
+**Så** nekter nettleseren (sikkerhetshoder)
+
+**Gitt** en sikkerhetskopi mellom 1 og 5 MB
+**Så** kan den importeres
+
