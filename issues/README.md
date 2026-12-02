@@ -9,6 +9,7 @@ Her dokumenterer vi feil og problemer som oppstår underveis i prosjektet, og hv
 - Gjelder særlig: feil i KI-generert kode, importfeil på oppskriftssider, bugs funnet i testing, og avvik fra PRD/arkitektur.
 - Lukkede saker slettes ikke. Sett `Status: Løst` og legg inn commit-hash.
 - Hemmeligheter (API-nøkler osv.) skal aldri limes inn her.
+- Hver sak speiles automatisk som en issue under «Issues» på GitHub (`.github/workflows/issues.yml`). Fila her er fasit: endre fila og push, så oppdateres GitHub-saken, og den lukkes når status er «Løst». Ikke rediger sakene på GitHub, da blir endringen overskrevet.
 
 ## Oversikt
 

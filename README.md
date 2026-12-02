@@ -140,6 +140,7 @@ Kravene står i PRD §4.7 (FR-28–FR-43), med status på hvert krav i PRD §4.0
 ### Epic 7: Sikkerhet og publisering
 
 - **Sikkerhetsgjennomgang (7.1):** hele appen er gått gjennom for sikkerhet; oversikten står i [`docs/sikkerhet.md`](docs/sikkerhet.md). Rettet: åpen omdirigering etter innlogging (issue 012), grense for innloggingsforsøk (issue 014), sikkerhetshoder mot innramming og filtype-gjetting, og import av sikkerhetskopier over 1 MB (issue 013).
+- **Issues på GitHub (7.2):** sakene i `issues/` vises også under «Issues» på GitHub, og holdes oppdatert automatisk ved push.
 
 Ikke bygget ennå: offentlig lenke til én oppskrift, glemt passord og delt handleliste (kandidater), og stemmestyring i kokemodus (utsatt). Designrunden tas samlet til slutt.
 
@@ -327,6 +328,8 @@ npm run test:e2e     # ende-til-ende-tester (Playwright), se under
 ### CI (GitHub Actions)
 
 `.github/workflows/ci.yml` kjører lint, typekontroll, formatsjekk, `npm test`, bygg og `npm run test:e2e` på hver push og pull request til `main` (Node 22, ingen hemmeligheter). Resultatet av hver kjøring står under «Actions» i GitHub.
+
+`.github/workflows/issues.yml` speiler sakene i [`issues/`](issues/README.md) som GitHub-issues ved hver push til `main` som endrer mappen (Story 7.2). Nye saker lages, endret tittel og innhold oppdateres, og saker med status «Løst» lukkes. Fila er fasit, og skriptet (`scripts/sync-issues.mts`) er trygt å kjøre flere ganger. Det kan også startes for hånd under «Actions» → «Issues fra issues-mappen» → «Run workflow».
 
 ### Kjente funn i `npm audit`
 

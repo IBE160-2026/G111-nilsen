@@ -1453,3 +1453,14 @@ vil jeg at kontoen og oppskriftene mine er trygge, også når appen ligger på n
 **Gitt** en sikkerhetskopi mellom 1 og 5 MB
 **Så** kan den importeres
 
+### Story 7.2: sakene i issues-mappen som GitHub-issues
+
+Som sensor og utvikler
+vil jeg se feil og endringer under «Issues» på GitHub, ikke bare som filer.
+
+**Gitt** en sak i `issues/` som ikke finnes på GitHub
+**Så** lages den ved neste push til main, med samme tittel og innhold og lenke til fila
+
+**Gitt** at status i fila er «Løst»
+**Så** er GitHub-saken lukket; endres fila, oppdateres saken (ingen dubletter)
+
