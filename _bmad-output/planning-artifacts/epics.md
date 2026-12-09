@@ -1526,3 +1526,12 @@ vil jeg at Oppskrifter-siden og toppmenyen er ryddige, med de viktigste verktøy
 **Gitt** at jeg er logget inn
 **Så** viser toppmenyen en rund forbokstav i stedet for hele e-posten, og e-posten leses opp av skjermlesere
 
+### Story 7.8: forsiden og Importer i ny design
+
+Som bruker
+vil jeg at forsiden og Importer-siden har samme utseende som resten av appen.
+
+**Gitt** forsiden og Importer-siden
+**Så** bruker de overskriftsfonten, fargene og knappeformen fra designsystemet, i lys og mørk modus
+
+**Og** hovedknappene er runde, kortene har tynne kantlinjer, og de andre veiene inn står under en tynn linje på Importer

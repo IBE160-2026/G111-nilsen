@@ -24,8 +24,8 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target-min);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
   background: var(--color-accent);
   color: var(--color-on-accent);
   font-weight: 600;
@@ -43,9 +43,9 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target-min);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-5);
   border: var(--button-border-width) solid var(--color-control-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--color-ink-primary);
   font-weight: 600;

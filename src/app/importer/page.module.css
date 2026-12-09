@@ -22,3 +22,10 @@
   min-height: var(--tap-target-min);
   font-weight: 600;
 }
+
+/* De tre andre veiene inn (Story 7.8): rolig tekst under skjemaet, atskilt med en tynn linje. */
+form + .manual {
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-hairline);
+}
