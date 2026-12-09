@@ -1535,3 +1535,11 @@ vil jeg at forsiden og Importer-siden har samme utseende som resten av appen.
 **Så** bruker de overskriftsfonten, fargene og knappeformen fra designsystemet, i lys og mørk modus
 
 **Og** hovedknappene er runde, kortene har tynne kantlinjer, og de andre veiene inn står under en tynn linje på Importer
+
+### Story 7.9: Handleliste og Ukemeny i ny design
+
+Som bruker
+vil jeg at Handleliste og Ukemeny har samme utseende som resten av appen.
+
+**Gitt** Handleliste, Ukemeny og kokemodus
+**Så** har hovedknappene lesbar tekst i lys og mørk modus, dagene og de lagrede listene har titler i overskriftsfonten, og felt og knapper har samme form som ellers
