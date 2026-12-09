@@ -110,3 +110,4 @@
 - 898 Ny oppskriftsside (7.4). Åpent: resten av sidene og appikonene.
 - 897 Oppskrifter-siden og toppmenyen (7.7). Åpent: forside, importer, handleliste, ukemeny, appikoner.
 - 896 Forsiden og Importer (7.8). Åpent: handleliste, ukemeny, appikoner.
+- 895 Handleliste og Ukemeny (7.9). Åpent: appikoner, siste mørk-modus-runde.
