@@ -109,3 +109,4 @@
 - 899 Lite bilde på oppskriftskortene (7.6). Åpent: 7.4 oppskriftsside.
 - 898 Ny oppskriftsside (7.4). Åpent: resten av sidene og appikonene.
 - 897 Oppskrifter-siden og toppmenyen (7.7). Åpent: forside, importer, handleliste, ukemeny, appikoner.
+- 896 Forsiden og Importer (7.8). Åpent: handleliste, ukemeny, appikoner.
