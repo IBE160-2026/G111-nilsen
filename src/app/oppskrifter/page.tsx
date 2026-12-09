@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import EmptyState from "@/components/EmptyState";
 import CollectionBrowser from "@/components/CollectionBrowser";
+import ToolbarMore from "@/components/ToolbarMore";
 import {
   collectionMessages,
   dinnerMessages,
@@ -36,26 +37,23 @@ export default function SamlingenPage({
     <div className={listStyles.root}>
       <div className={styles.titleRow}>
         <h1>{collectionMessages.heading}</h1>
-        <span className={styles.titleLinks}>
+        {/* De mest brukte verktøyene som knapper, resten i «Mer» (Story 7.7). */}
+        <div className={styles.titleLinks}>
           <Link href="/hva-kan-jeg-lage" className={styles.titleLink}>
             {whatToCookMessages.link}
-          </Link>
-          <Link href="/statistikk" className={styles.titleLink}>
-            {statsMessages.link}
-          </Link>
-          <Link href="/delt" className={styles.titleLink}>
-            {shareMessages.link}
           </Link>
           <Link href="/middagsforslag" className={styles.titleLink}>
             {dinnerMessages.link}
           </Link>
-          <Link href="/nylig-slettet" className={styles.titleLink}>
-            {trashMessages.link}
-          </Link>
           <Link href="/handleliste" className={styles.titleLink}>
             {shoppingMessages.link}
           </Link>
-        </span>
+          <ToolbarMore>
+            <Link href="/statistikk">{statsMessages.link}</Link>
+            <Link href="/delt">{shareMessages.link}</Link>
+            <Link href="/nylig-slettet">{trashMessages.link}</Link>
+          </ToolbarMore>
+        </div>
       </div>
       <Suspense fallback={<p className={listStyles.loading}>{collectionMessages.loading}</p>}>
         <CollectionLoader searchParams={searchParams} />

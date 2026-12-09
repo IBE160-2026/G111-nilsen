@@ -5,13 +5,20 @@
   min-width: 0;
 }
 
-.email {
-  overflow: hidden;
-  max-width: 14em;
-  color: var(--color-ink-secondary);
-  font-size: var(--type-meta-size);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+/* Rund forbokstav for kontoen (Story 7.7). */
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-tint);
+  color: var(--color-accent);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .link {
@@ -29,10 +36,4 @@
   text-underline-offset: 3px;
   white-space: nowrap;
   cursor: pointer;
-}
-
-@media (max-width: 479px) {
-  .email {
-    max-width: 9em;
-  }
 }

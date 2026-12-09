@@ -29,10 +29,12 @@ describe("AccountLink", () => {
     vi.restoreAllMocks();
   });
 
-  it("innlogget: e-posten og «Logg ut»", async () => {
+  it("innlogget: forbokstaven, e-posten for skjermlesere og «Logg ut» (Story 7.7)", async () => {
     session.user = { id: 1, email: "maja@eksempel.no" };
     render(await AccountLink());
-    expect(screen.getByText("maja@eksempel.no")).toBeInTheDocument();
+    expect(screen.getByText("M")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText("Logget inn som maja@eksempel.no")).toBeInTheDocument();
+    expect(screen.getByTitle("Logget inn som maja@eksempel.no")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Logg ut" })).toBeInTheDocument();
     expect(window.localStorage.getItem(OFFLINE_LIST_KEY)).toBe("{}");
   });

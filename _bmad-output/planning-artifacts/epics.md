@@ -1513,3 +1513,16 @@ vil jeg se bildet av retten på kortene i Oppskrifter, så jeg kjenner igjen opp
 **Gitt** en oppskrift uten bilde
 **Så** ser kortet ut som før, uten tom plass
 
+### Story 7.7: Oppskrifter-siden og toppmenyen
+
+Som bruker
+vil jeg at Oppskrifter-siden og toppmenyen er ryddige, med de viktigste verktøyene synlige.
+
+**Gitt** Oppskrifter-siden
+**Så** står Hva kan jeg lage?, Middagsforslag og Lag handleliste som knapper ved tittelen, og Statistikk, Deling og Nylig slettet i «Mer»
+
+**Og** nedtrekkslistene ser like ut i alle nettlesere, i lys og mørk modus
+
+**Gitt** at jeg er logget inn
+**Så** viser toppmenyen en rund forbokstav i stedet for hele e-posten, og e-posten leses opp av skjermlesere
+

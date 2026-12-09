@@ -74,6 +74,33 @@
   background: transparent;
 }
 
+/* Lenker i menyen (Story 7.7) ser ut som knappene. */
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  color: var(--color-ink-primary);
+  font-size: var(--type-meta-size);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu button:hover {
+  background: var(--color-surface-tint);
+  color: var(--color-accent);
+}
+
+/* Står «Mer» helt til høyre (som på Oppskrifter-siden), åpner menyen mot venstre fra 768 px. */
+@media (min-width: 768px) {
+  .root:last-child .menu {
+    right: 0;
+    left: auto;
+  }
+}
+
 @media print {
   .root {
     display: none;

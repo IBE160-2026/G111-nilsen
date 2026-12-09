@@ -21,11 +21,14 @@ export default async function AccountLink() {
       </>
     );
   }
+  // En rund forbokstav i stedet for hele e-posten (Story 7.7), så menyen får plass. E-posten står
+  // i tittelen (vises når man holder over) og leses opp av skjermlesere.
+  const initial = user.email.trim().charAt(0).toLocaleUpperCase("nb-NO") || "?";
   return (
     <form action={logOutAccount} className={styles.form}>
-      <span className={styles.email} title={m.signedInAs(user.email)}>
-        <span className="visually-hidden">{m.signedInAs("")}</span>
-        {user.email}
+      <span className={styles.avatar} title={m.signedInAs(user.email)}>
+        <span aria-hidden="true">{initial}</span>
+        <span className="visually-hidden">{m.signedInAs(user.email)}</span>
       </span>
       <button type="submit" className={styles.link}>
         {m.logout}

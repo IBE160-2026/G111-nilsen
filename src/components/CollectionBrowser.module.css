@@ -39,6 +39,24 @@
   font: inherit;
 }
 
+/* Nedtrekkslister (Story 7.7): eget utseende i alle nettlesere, også Safari, med en pil tegnet
+   i tekstfargen, så den følger lys og mørk modus. */
+select.input {
+  appearance: none;
+  padding-right: calc(var(--space-3) + 1.5em);
+  background-color: var(--color-surface-raised);
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right calc(var(--space-3) + 5px) center,
+    right var(--space-3) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
 .check {
   display: flex;
   align-items: center;
