@@ -52,21 +52,25 @@
   min-width: 0;
 }
 
-/* Lite bilde av retten (Story 7.6): kvadratisk, beskåret, med samme runding som knappene. */
+/* Lite bilde av retten (Story 7.6): kvadratisk og like høyt som teksten ved siden av, så kortet
+   ikke blir høyere enn uten bilde. Rammen har ikke noe innhold som tar plass (bildet er plassert
+   absolutt), så det er teksten som bestemmer høyden; rammen strekkes til den, og bredden følger
+   av aspect-ratio. Høyst 104 px. */
 .thumbnail {
+  position: relative;
   flex: none;
-  width: 56px;
-  height: 56px;
+  align-self: stretch;
+  aspect-ratio: 1;
+  /* Reserve i nettlesere som ikke regner ut bredden fra den strukne høyden. */
+  min-width: 48px;
+  max-height: 104px;
+  overflow: hidden;
   border-radius: var(--radius-sm);
-  object-fit: cover;
   background: var(--color-surface-tint);
 }
 
-@media (max-width: 400px) {
-  .thumbnail {
-    width: 48px;
-    height: 48px;
-  }
+.thumbnailImage {
+  object-fit: cover;
 }
 
 /* Lange titler brytes i stedet for å flyte ut av kortet. */

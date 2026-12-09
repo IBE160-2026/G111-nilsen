@@ -65,14 +65,16 @@ export default function RecipeCard({
           ) : null}
         </div>
         {recipe.photoId ? (
-          <Image
-            src={`/bilde/${recipe.photoId}?storrelse=liten`}
-            alt=""
-            width={56}
-            height={56}
-            unoptimized
-            className={styles.thumbnail}
-          />
+          <span className={styles.thumbnail}>
+            <Image
+              src={`/bilde/${recipe.photoId}?storrelse=liten`}
+              alt=""
+              fill
+              sizes="104px"
+              unoptimized
+              className={styles.thumbnailImage}
+            />
+          </span>
         ) : null}
       </Link>
       <FavoriteButton
