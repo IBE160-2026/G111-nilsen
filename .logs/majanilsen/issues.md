@@ -106,3 +106,4 @@
 - 902 Issues-mappen speiles til GitHub-issues (7.2). Åpent: sjekk første kjøring under Actions.
 - 901 Nytt designsystem (7.3): palett, Young Serif + Inter. Åpent: appikoner, 7.4 oppskriftsside, 7.5 bilder.
 - 900 Egne bilder (7.5): opplasting, sikker behandling, privat visning. Åpent: test fra iPhone, bilder på kort (7.4).
+- 899 Lite bilde på oppskriftskortene (7.6). Åpent: 7.4 oppskriftsside.
