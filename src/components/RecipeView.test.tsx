@@ -208,8 +208,10 @@ describe("RecipeView", () => {
     const ingredients = screen.getByRole("region", { name: "Ingredienser" });
     const steps = screen.getByRole("region", { name: "Slik gjør du" });
 
-    // Rekkefølgen i dokumentet er også rekkefølgen på mobil (én kolonne).
-    const order = [title, source, stepper, ingredients, steps];
+    // Rekkefølgen i dokumentet er også rekkefølgen på mobil (én kolonne). Porsjonsvelgeren står i
+    // ingredienskortet, foran ingrediensene (Story 7.4).
+    expect(ingredients).toContainElement(stepper);
+    const order = [title, source, ingredients, steps];
     for (let i = 1; i < order.length; i++) {
       expect(
         order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING,

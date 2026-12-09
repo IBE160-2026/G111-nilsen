@@ -244,9 +244,8 @@ describe("IngredientList", () => {
     it("Tastatur: Tab til en boks, mellomrom veksler, og fokus blir stående", async () => {
       const user = userEvent.setup();
       render(<IngredientList ingredients={basic} originalServings={4} />);
-      // Porsjonsvelgeren (−, felt, +, glidebryter, ½) og målvalget (én stopp for radiogruppen)
-      // kommer først i tabulatorrekkefølgen.
-      await user.tab();
+      // Porsjonsvelgeren (−, felt, +, glidebryter, ½) kommer først i tabulatorrekkefølgen; målvalget
+      // står nederst i kortet (Story 7.4).
       await user.tab();
       await user.tab();
       await user.tab();

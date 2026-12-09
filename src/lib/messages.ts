@@ -201,6 +201,11 @@ export const manualRecipeFieldMessages = {
   minutesInvalid: "Skriv tiden i hele minutter, fra 1 til 1440, eller la feltet stå tomt.",
 } as const;
 
+/** Verktøylinjen på oppskriftssiden (Story 7.4). */
+export const recipeToolbarMessages = {
+  more: "Mer",
+} as const;
+
 /** Eget bilde av retten (Story 7.5). */
 export const photoMessages = {
   add: "Legg til bilde",

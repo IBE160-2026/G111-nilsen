@@ -49,6 +49,7 @@ import RecipeRating from "./RecipeRating";
 import SharedRecipeBanner from "./SharedRecipeBanner";
 import RecipeNotes from "./RecipeNotes";
 import RecipeTime from "./RecipeTime";
+import ToolbarMore from "./ToolbarMore";
 import TranslationBar from "./TranslationBar";
 import { loginHref } from "./LoginRequired";
 import RecipeActions from "./RecipeActions";
@@ -106,37 +107,7 @@ export default function RecipeView({
         ) : null}
         {recipe.photoId ? <RecipePhoto photoId={recipe.photoId} title={view.title} /> : null}
         <header className={styles.header}>
-          <div className={styles.titleRow}>
-            <h1>{view.title}</h1>
-            <CookingMode
-              title={view.title}
-              steps={shown.steps}
-              ingredients={shown.ingredients}
-              originalServings={recipe.originalServings}
-              selectedServings={recipe.selectedServings}
-            />
-            {readOnly ? null : (
-              <Link
-                href={`/oppskrift/${recipe.id}/rediger`}
-                className={styles.edit}
-                data-print="hide"
-                aria-label={`${editRecipeMessages.editLink} ${recipe.title}`}
-              >
-                {editRecipeMessages.editLink}
-              </Link>
-            )}
-            {recipe.savedAt !== null && !readOnly ? (
-              <span data-print="hide">
-                <CopyVariantButton
-                  title={recipe.title}
-                  onCopy={copyRecipeToVariant.bind(null, recipe.id)}
-                />
-              </span>
-            ) : null}
-            <span data-print="hide">
-              <PrintButton title={view.title} />
-            </span>
-          </div>
+          <h1 className={styles.title}>{view.title}</h1>
           <p className={styles.meta}>
             {recipe.sourceUrl !== null && isHttpUrl(recipe.sourceUrl) ? (
               <a
@@ -169,16 +140,48 @@ export default function RecipeView({
               </span>
             ) : null}
           </p>
-          {/* Eget bilde (Story 7.5): bare på egne, lagrede oppskrifter. */}
-          {signedIn && !readOnly && recipe.savedAt !== null ? (
-            <div data-print="hide">
-              <PhotoControls
-                hasPhoto={Boolean(recipe.photoId)}
-                onUpload={uploadPhoto.bind(null, recipe.id)}
-                onRemove={removePhoto.bind(null, recipe.id)}
-              />
-            </div>
-          ) : null}
+          {/* Verktøylinjen (Story 7.4): kokemodus som hovedknapp, resten som like, mindre knapper. */}
+          <div className={styles.toolbar}>
+            <CookingMode
+              title={view.title}
+              steps={shown.steps}
+              ingredients={shown.ingredients}
+              originalServings={recipe.originalServings}
+              selectedServings={recipe.selectedServings}
+            />
+            {readOnly ? null : (
+              <Link
+                href={`/oppskrift/${recipe.id}/rediger`}
+                className={styles.edit}
+                data-print="hide"
+                aria-label={`${editRecipeMessages.editLink} ${recipe.title}`}
+              >
+                {editRecipeMessages.editLink}
+              </Link>
+            )}
+            {/* Eget bilde (Story 7.5): bare på egne, lagrede oppskrifter. */}
+            {signedIn && !readOnly && recipe.savedAt !== null ? (
+              <span data-print="hide" className={styles.toolbarItem}>
+                <PhotoControls
+                  hasPhoto={Boolean(recipe.photoId)}
+                  onUpload={uploadPhoto.bind(null, recipe.id)}
+                  onRemove={removePhoto.bind(null, recipe.id)}
+                />
+              </span>
+            ) : null}
+            {/* Sjeldnere handlinger i «Mer», så linjen holder seg kort på mobil. */}
+            <span data-print="hide" className={styles.toolbarItem}>
+              <ToolbarMore>
+                {recipe.savedAt !== null && !readOnly ? (
+                  <CopyVariantButton
+                    title={recipe.title}
+                    onCopy={copyRecipeToVariant.bind(null, recipe.id)}
+                  />
+                ) : null}
+                <PrintButton title={view.title} />
+              </ToolbarMore>
+            </span>
+          </div>
           {showTranslationBar ? (
             <TranslationBar
               hasTranslation={translationUsable}

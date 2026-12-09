@@ -425,7 +425,10 @@ test("Versjon 2: tidtaker i kokemodus fra tid i steget", async ({ page }, testIn
   await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Slik gjør du" })).toBeVisible();
   await page.emulateMedia({ media: "screen" });
+  // «Skriv ut» ligger i «Mer»-menyen (Story 7.4).
+  await page.getByText("Mer", { exact: true }).click();
   await expect(page.getByRole("button", { name: /^Skriv ut/ })).toBeVisible();
+  await page.keyboard.press("Escape");
 
   await page.getByRole("button", { name: /^Åpne kokemodus/ }).click();
   const cooking = page.getByRole("dialog", { name: /^Kokemodus/ });
@@ -647,6 +650,7 @@ test("Versjon 2: lag egen variant av en oppskrift og endre navnet", async ({ pag
   await expect(page.getByRole("heading", { level: 1, name: uj1.title })).toBeVisible();
   const originalUrl = page.url();
 
+  await page.getByText("Mer", { exact: true }).click();
   await page.getByRole("button", { name: /^Lag egen variant/ }).click();
   await expect(page).toHaveURL(/\/oppskrift\/\d+\/rediger$/);
   await expect(field(page, "Tittel")).toHaveValue(new RegExp(`^Kopi av ${uj1.title}`));

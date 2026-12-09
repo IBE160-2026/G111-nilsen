@@ -16,11 +16,14 @@
 /* Stegnummer foran boksen: vanlig innhold, ikke ::marker, så det alltid ligger utenfor boksen. */
 .marker {
   flex: none;
-  min-width: 1.75em;
+  min-width: 1.5em;
   text-align: right;
-  font-weight: var(--type-quantity-weight);
+  /* Store stegnummer i overskriftsskriften (Story 7.4), som i en kokebok. */
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: var(--row-line-height);
   font-variant-numeric: tabular-nums;
-  color: var(--color-ink-secondary);
+  color: var(--color-accent);
 }
 
 /* Den ekte boksen tegnes selv (appearance: none), så fokus, tastatur og skjermleser er native. */

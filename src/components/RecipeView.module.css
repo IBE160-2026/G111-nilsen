@@ -5,28 +5,49 @@
   max-width: var(--content-max-width);
 }
 
+/* Toppen (Story 7.4): stor tittel, infolinje og en samlet verktøylinje under. */
 .header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
-.titleRow {
+.title {
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2);
 }
 
-/* Tekstlenke ved tittelen, ikke primærhandling; minst 44 px høy. */
+.toolbarItem {
+  display: contents;
+}
+
+/* «Rediger» ser ut som de andre knappene i verktøylinjen (Story 7.4). */
 .edit {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target-min);
-  padding: var(--space-2) var(--space-3);
-  color: var(--color-accent);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  color: var(--color-ink-primary);
+  font-size: var(--type-meta-size);
   font-weight: 600;
+  text-decoration: none;
+}
+
+.edit:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .meta {
@@ -76,16 +97,31 @@
   grid-area: notes;
 }
 
-/* Fra 768 px: porsjonsvelger og ingredienser til venstre, steg til høyre, forslag under (UX-DR15). */
+/* Fra 768 px: porsjonsvelger og ingredienser til venstre, steg til høyre, forslag under (UX-DR15).
+   Stegene får mest plass (Story 7.4), som i en kokebok. */
 @media (min-width: 768px) {
   .columns {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     grid-template-areas:
       "ingredients steps"
-      "ingredients notes"
+      "notes notes"
       "suggestions suggestions";
-    grid-template-rows: auto 1fr auto;
     gap: var(--space-5);
+  }
+
+  /* Vurdering og merkelapper til venstre, notatene til høyre (Story 7.4), under oppskriften. */
+  .notes {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    /* Ekstra høyde (når notatene er høye) går til raden under merkelappene, ikke mellom kortene. */
+    grid-template-rows: auto 1fr;
+    gap: var(--space-4) var(--space-5);
+    align-items: start;
+  }
+
+  .notes > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }
 

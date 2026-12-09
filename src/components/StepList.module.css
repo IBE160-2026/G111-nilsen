@@ -49,12 +49,15 @@
   gap: var(--space-2);
 }
 
+/* Deloverskrift, for eksempel «Deig» og «Fyll» (Story 7.4): sennepsgul markering, som i en kokebok. */
 .sectionLabel {
   margin: var(--space-2) 0 0;
+  align-self: flex-start;
+  padding: 2px var(--space-2);
+  border-radius: 2px;
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
   font-family: var(--font-sans);
   font-size: var(--type-label-size);
-  font-weight: var(--type-label-weight);
-  letter-spacing: var(--type-label-letter-spacing);
-  text-transform: uppercase;
-  color: var(--color-ink-secondary);
+  font-weight: 600;
 }

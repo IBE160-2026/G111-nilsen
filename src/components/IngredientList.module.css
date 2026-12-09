@@ -19,14 +19,17 @@
   flex-direction: column;
 }
 
+/* Deloverskrift, for eksempel «Deig» og «Fyll» (Story 7.4): sennepsgul markering, som i en kokebok. */
 .sectionLabel {
   margin-top: var(--space-3);
+  align-self: flex-start;
+  padding: 2px var(--space-2);
+  border-radius: 2px;
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
   font-family: var(--font-sans);
   font-size: var(--type-label-size);
-  font-weight: var(--type-label-weight);
-  letter-spacing: var(--type-label-letter-spacing);
-  text-transform: uppercase;
-  color: var(--color-ink-secondary);
+  font-weight: 600;
 }
 
 .lines {
@@ -76,6 +79,13 @@
   color: var(--color-ink-secondary);
 }
 
+/* Valget av mål nederst i kortet, adskilt fra listen (Story 7.4). */
+.units {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-hairline);
+}
+
 .askServings {
   align-self: flex-start;
   min-height: var(--tap-target-min);
@@ -84,6 +94,8 @@
   background: none;
   color: var(--color-accent);
   font: inherit;
+  font-size: var(--type-meta-size);
+  font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
 }

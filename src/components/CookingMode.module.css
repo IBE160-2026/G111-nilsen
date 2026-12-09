@@ -1,13 +1,15 @@
+/* Hovedknappen i verktøylinjen på oppskriftssiden (Story 7.4): fylt aksentfarge. */
 .open {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target-min);
-  padding: var(--space-2) var(--space-4);
+  padding: 0 var(--space-5);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-full);
-  background: var(--color-surface-raised);
-  color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font: inherit;
+  font-size: var(--type-meta-size);
   font-weight: 600;
   cursor: pointer;
 }

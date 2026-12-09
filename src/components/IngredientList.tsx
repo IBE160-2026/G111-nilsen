@@ -199,19 +199,6 @@ export default function IngredientList({
 
   return (
     <div className={styles.root}>
-      {originalServings !== null && selected !== null ? (
-        <ServingStepper
-          value={selected}
-          onChange={change}
-          original={originalServings}
-          allowHalf
-          onEditOriginal={onOriginalServingsChange ? () => setDialogOpen(true) : undefined}
-        />
-      ) : onOriginalServingsChange ? (
-        <button type="button" className={styles.askServings} onClick={() => setDialogOpen(true)}>
-          {servingsDialogMessages.ask}
-        </button>
-      ) : null}
       {onOriginalServingsChange ? (
         <ServingsDialog
           open={dialogOpen}
@@ -222,9 +209,23 @@ export default function IngredientList({
         />
       ) : null}
 
+      {/* Porsjonsvelgeren står i ingredienskortet, rett under overskriften (Story 7.4), og
+          valget av mål nederst, siden det brukes sjeldnere. */}
       <section className={styles.card} aria-labelledby="ingredienser">
         <h2 id="ingredienser">Ingredienser</h2>
-        {canConvert ? <UnitChoice value={unitSystem} onChange={changeUnitSystem} /> : null}
+        {originalServings !== null && selected !== null ? (
+          <ServingStepper
+            value={selected}
+            onChange={change}
+            original={originalServings}
+            allowHalf
+            onEditOriginal={onOriginalServingsChange ? () => setDialogOpen(true) : undefined}
+          />
+        ) : onOriginalServingsChange ? (
+          <button type="button" className={styles.askServings} onClick={() => setDialogOpen(true)}>
+            {servingsDialogMessages.ask}
+          </button>
+        ) : null}
         {groups.map((group, index) => {
           const labelId = group.section ? `ingrediensseksjon-${index}` : undefined;
           return (
@@ -249,6 +250,11 @@ export default function IngredientList({
             </div>
           );
         })}
+        {canConvert ? (
+          <div className={styles.units}>
+            <UnitChoice value={unitSystem} onChange={changeUnitSystem} />
+          </div>
+        ) : null}
       </section>
     </div>
   );

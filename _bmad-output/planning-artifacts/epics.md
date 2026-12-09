@@ -1480,6 +1480,14 @@ vil jeg at appen ser ryddig og gjennomtenkt ut, ikke som en standardmal.
 Som kokk
 vil jeg se bildet og all nøkkelinfo øverst, og på stor skjerm ingrediensene til venstre og stegene til høyre.
 
+**Gitt** en oppskrift
+**Så** står bildet (om det finnes), tittelen, infolinjen og én verktøylinje øverst, med Kokemodus som hovedknapp og sjeldnere handlinger i «Mer»
+
+**Gitt** stor skjerm
+**Så** står ingrediensene (med porsjonsvelger) til venstre og stegene til høyre, og vurdering, merkelapper og notater på en egen rad under
+
+**Og** deloverskrifter er markert i sennepsgult og stegene har store nummer, i lys og mørk modus
+
 ### Story 7.5: egne bilder i oppskriftene
 
 Som bruker
