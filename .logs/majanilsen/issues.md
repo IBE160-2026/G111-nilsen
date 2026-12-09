@@ -105,3 +105,4 @@
 - 903 Sikkerhetsgjennomgang (7.1): omdirigering, innloggingsgrense, sikkerhetshoder, sikkerhetskopi > 1 MB. Åpent: ueide importer via fortløpende id, streng CSP, https ved publisering.
 - 902 Issues-mappen speiles til GitHub-issues (7.2). Åpent: sjekk første kjøring under Actions.
 - 901 Nytt designsystem (7.3): palett, Young Serif + Inter. Åpent: appikoner, 7.4 oppskriftsside, 7.5 bilder.
+- 900 Egne bilder (7.5): opplasting, sikker behandling, privat visning. Åpent: test fra iPhone, bilder på kort (7.4).
