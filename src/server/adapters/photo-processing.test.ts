@@ -4,7 +4,8 @@ import {
   makeThumbnail,
   PHOTO_MAX_BYTES,
   PHOTO_MAX_SIDE,
-  PHOTO_THUMBNAIL_SIDE,
+  PHOTO_THUMBNAIL_HEIGHT,
+  PHOTO_THUMBNAIL_WIDTH,
   processPhoto,
   sniffPhotoFormat,
 } from "./photo-processing";
@@ -97,14 +98,14 @@ describe("processPhoto (Story 7.5)", () => {
 });
 
 describe("makeThumbnail (Story 7.6)", () => {
-  it("gir et lite, kvadratisk WebP-utsnitt", async () => {
+  it("gir et lite WebP-utsnitt i 4:3", async () => {
     const processed = await processPhoto(await image(1600, 900));
     if (!processed.ok) throw new Error("feil");
     const meta = await sharp(await makeThumbnail(processed.value)).metadata();
     expect([meta.format, meta.width, meta.height]).toEqual([
       "webp",
-      PHOTO_THUMBNAIL_SIDE,
-      PHOTO_THUMBNAIL_SIDE,
+      PHOTO_THUMBNAIL_WIDTH,
+      PHOTO_THUMBNAIL_HEIGHT,
     ]);
   });
 });

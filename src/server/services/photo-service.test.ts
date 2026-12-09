@@ -188,7 +188,7 @@ describe("readPhotoFor (Story 7.5)", () => {
     if (!uploaded.ok) throw new Error("feil");
     const small = await readPhotoFor(TEST_USER_ID, uploaded.value.photoId, db, store, "small");
     const meta = await sharp(small!).metadata();
-    expect([meta.width, meta.height]).toEqual([160, 160]);
+    expect([meta.width, meta.height]).toEqual([240, 180]);
     expect(await readPhotoFor(null, uploaded.value.photoId, db, store, "small")).toBeNull();
   });
 

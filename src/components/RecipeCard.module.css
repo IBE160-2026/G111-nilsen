@@ -52,7 +52,7 @@
   min-width: 0;
 }
 
-/* Lite bilde av retten (Story 7.6): kvadratisk og like høyt som teksten ved siden av, så kortet
+/* Lite bilde av retten (Story 7.6): 4:3 og like høyt som teksten ved siden av, så kortet
    ikke blir høyere enn uten bilde. Rammen har ikke noe innhold som tar plass (bildet er plassert
    absolutt), så det er teksten som bestemmer høyden; rammen strekkes til den, og bredden følger
    av aspect-ratio. Høyst 104 px. */
@@ -60,9 +60,9 @@
   position: relative;
   flex: none;
   align-self: stretch;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   /* Reserve i nettlesere som ikke regner ut bredden fra den strukne høyden. */
-  min-width: 48px;
+  min-width: 64px;
   max-height: 104px;
   overflow: hidden;
   border-radius: var(--radius-sm);

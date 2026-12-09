@@ -70,7 +70,7 @@ export default function RecipeCard({
               src={`/bilde/${recipe.photoId}?storrelse=liten`}
               alt=""
               fill
-              sizes="104px"
+              sizes="140px"
               unoptimized
               className={styles.thumbnailImage}
             />

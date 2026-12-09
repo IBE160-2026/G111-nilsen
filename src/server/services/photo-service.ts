@@ -95,8 +95,8 @@ export async function removeRecipePhoto(
 /**
  * Bildet for `viewer` (Story 7.5): bare når `viewer` kan se minst én oppskrift som viser det
  * (sin egen, en delt samling eller en import uten eier). Ellers `null`, også når id-en er
- * ugyldig, så man ikke kan finne ut hvilke bilder som finnes. `size: "small"` gir et lite,
- * kvadratisk utsnitt til oppskriftskortene (Story 7.6).
+ * ugyldig, så man ikke kan finne ut hvilke bilder som finnes. `size: "small"` gir et lite
+ * utsnitt (4:3) til oppskriftskortene (Story 7.6).
  */
 export async function readPhotoFor(
   viewer: number | null,
