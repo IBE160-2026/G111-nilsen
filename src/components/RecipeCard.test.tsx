@@ -193,3 +193,23 @@ describe("RecipeCard: tid (Story 6.2)", () => {
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 });
+
+describe("RecipeCard: lite bilde (Story 7.6)", () => {
+  it("viser et lite bilde inne i lenken, før hjertet, når oppskriften har bilde", () => {
+    const { container } = render(<RecipeCard recipe={{ ...recipe, photoId: "b".repeat(32) }} />);
+    const link = screen.getByRole("link");
+    const image = link.querySelector("img");
+    expect(image?.getAttribute("src")).toBe(`/bilde/${"b".repeat(32)}?storrelse=liten`);
+    // Pynt: tittelen står allerede i lenken, så bildet har tom alt-tekst.
+    expect(image?.getAttribute("alt")).toBe("");
+    expect(link).toHaveAccessibleName(expect.stringContaining(recipe.title));
+    const heart = screen.getByRole("button");
+    expect(link.compareDocumentPosition(heart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(container.querySelectorAll("img")).toHaveLength(1);
+  });
+
+  it("uten bilde: ingen tom bildeplass", () => {
+    const { container } = render(<RecipeCard recipe={{ ...recipe, photoId: null }} />);
+    expect(container.querySelector("img")).toBeNull();
+  });
+});

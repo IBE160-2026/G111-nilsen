@@ -12,11 +12,12 @@
   right: var(--space-1);
 }
 
-/* Flatt kort uten skygge, som øvrige kort. Hele flaten er lenken. */
+/* Flatt kort uten skygge, som øvrige kort. Hele flaten er lenken. Teksten til venstre, et
+   eventuelt bilde til høyre for den (Story 7.6), og hjertet øverst til høyre. */
 .card {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  align-items: flex-start;
+  gap: var(--space-3);
   box-sizing: border-box;
   min-height: var(--tap-target-min);
   flex: 1;
@@ -41,6 +42,31 @@
   outline-offset: var(--focus-ring-width);
   border-color: var(--color-accent);
   box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* Lite bilde av retten (Story 7.6): kvadratisk, beskåret, med samme runding som knappene. */
+.thumbnail {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--color-surface-tint);
+}
+
+@media (max-width: 400px) {
+  .thumbnail {
+    width: 56px;
+    height: 56px;
+  }
 }
 
 /* Lange titler brytes i stedet for å flyte ut av kortet. */

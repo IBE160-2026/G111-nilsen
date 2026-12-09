@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { setFavorite } from "@/app/oppskrift/[id]/actions";
 import type { RecipeSummary } from "@/domain";
@@ -14,6 +15,8 @@ import styles from "./RecipeCard.module.css";
  * lenken, aldri inni den, og står øverst til høyre; det er plass til det i kortet, så tittel
  * og meta ikke havner under. Tabrekkefølge: lenke, så hjerte.
  * `showFolder={false}` utelater mappenavnet på mappesiden, der det er likt på alle kort.
+ * Har oppskriften et eget bilde (Story 7.6), står et lite utsnitt mellom teksten og hjertet. Det
+ * er pynt (tittelen står i lenken), så det har tom alt-tekst.
  */
 export default function RecipeCard({
   recipe,
@@ -25,39 +28,51 @@ export default function RecipeCard({
   return (
     <div className={styles.root}>
       <Link href={`/oppskrift/${recipe.id}`} className={styles.card}>
-        <h2 className={styles.title}>{recipe.title}</h2>
-        <p className={styles.meta}>
-          <span>{sourceLabel(recipe)}</span>
-          {showFolder && recipe.folderName !== null ? (
-            <>
-              {" · "}
-              <span>{recipe.folderName}</span>
-            </>
+        <div className={styles.text}>
+          <h2 className={styles.title}>{recipe.title}</h2>
+          <p className={styles.meta}>
+            <span>{sourceLabel(recipe)}</span>
+            {showFolder && recipe.folderName !== null ? (
+              <>
+                {" · "}
+                <span>{recipe.folderName}</span>
+              </>
+            ) : null}
+            {recipe.rating != null ? (
+              <>
+                {" · "}
+                <span role="img" aria-label={ratingMessages.summary(recipe.rating)}>
+                  {"★".repeat(recipe.rating)}
+                  {"☆".repeat(5 - recipe.rating)}
+                </span>
+              </>
+            ) : null}
+            {recipe.totalMinutes != null ? (
+              <>
+                {" · "}
+                <RecipeTime minutes={recipe.totalMinutes} inline />
+              </>
+            ) : null}
+          </p>
+          {recipe.labels !== undefined && recipe.labels.length > 0 ? (
+            <ul role="list" className={styles.labels} aria-label={labelMessages.heading}>
+              {recipe.labels.map((label) => (
+                <li key={label} className={styles.label}>
+                  {label}
+                </li>
+              ))}
+            </ul>
           ) : null}
-          {recipe.rating != null ? (
-            <>
-              {" · "}
-              <span role="img" aria-label={ratingMessages.summary(recipe.rating)}>
-                {"★".repeat(recipe.rating)}
-                {"☆".repeat(5 - recipe.rating)}
-              </span>
-            </>
-          ) : null}
-          {recipe.totalMinutes != null ? (
-            <>
-              {" · "}
-              <RecipeTime minutes={recipe.totalMinutes} inline />
-            </>
-          ) : null}
-        </p>
-        {recipe.labels !== undefined && recipe.labels.length > 0 ? (
-          <ul role="list" className={styles.labels} aria-label={labelMessages.heading}>
-            {recipe.labels.map((label) => (
-              <li key={label} className={styles.label}>
-                {label}
-              </li>
-            ))}
-          </ul>
+        </div>
+        {recipe.photoId ? (
+          <Image
+            src={`/bilde/${recipe.photoId}?storrelse=liten`}
+            alt=""
+            width={72}
+            height={72}
+            unoptimized
+            className={styles.thumbnail}
+          />
         ) : null}
       </Link>
       <FavoriteButton

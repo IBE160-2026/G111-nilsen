@@ -1,7 +1,7 @@
 import "server-only";
 import { appError, err, ok, type Result } from "@/lib/result";
 import { createFilePhotoStore } from "../adapters/file-photo-store";
-import { processPhoto } from "../adapters/photo-processing";
+import { makeThumbnail, processPhoto } from "../adapters/photo-processing";
 import { config } from "../config";
 import { getDb, type Db } from "../db/client";
 import {
@@ -95,18 +95,26 @@ export async function removeRecipePhoto(
 /**
  * Bildet for `viewer` (Story 7.5): bare når `viewer` kan se minst én oppskrift som viser det
  * (sin egen, en delt samling eller en import uten eier). Ellers `null`, også når id-en er
- * ugyldig, så man ikke kan finne ut hvilke bilder som finnes.
+ * ugyldig, så man ikke kan finne ut hvilke bilder som finnes. `size: "small"` gir et lite,
+ * kvadratisk utsnitt til oppskriftskortene (Story 7.6).
  */
 export async function readPhotoFor(
   viewer: number | null,
   photoId: unknown,
   db: Db = getDb(),
   store: PhotoStore = photoStore(),
+  size: PhotoSize = "full",
 ): Promise<Uint8Array | null> {
   if (!isPhotoId(photoId)) return null;
   const visible = recipeIdsWithPhoto(db, photoId).some((id) => canViewRecipe(viewer, id, db));
-  return visible ? store.read(photoId) : null;
+  if (!visible) return null;
+  const bytes = await store.read(photoId);
+  if (bytes === null || size === "full") return bytes;
+  return makeThumbnail(bytes);
 }
+
+/** Hele bildet, eller det lille utsnittet til oppskriftskortene (Story 7.6). */
+export type PhotoSize = "full" | "small";
 
 /**
  * Sletter bildefiler som ingen oppskrift eller «Nylig slettet» bruker lenger, og som er eldre

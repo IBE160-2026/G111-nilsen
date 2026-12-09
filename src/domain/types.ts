@@ -131,7 +131,7 @@ export type RecipeTranslation = {
  */
 export type RecipeSummary = Pick<
   Recipe,
-  "id" | "title" | "sourceUrl" | "sourceName" | "isFavorite" | "totalMinutes"
+  "id" | "title" | "sourceUrl" | "sourceName" | "isFavorite" | "totalMinutes" | "photoId"
 > & {
   savedAt: string;
   folderName: string | null;

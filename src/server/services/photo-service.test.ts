@@ -15,6 +15,7 @@ import {
   createManualRecipe,
   deleteRecipe,
   getRecipe,
+  listCollection,
   restoreDeletedRecipe,
   saveRecipeToCollection,
 } from "./recipe-service";
@@ -177,6 +178,28 @@ describe("readPhotoFor (Story 7.5)", () => {
     acceptInvitation(friend, share.value.id, db);
     expect(await readPhotoFor(friend, photoId, db, store)).not.toBeNull();
     expect(await readPhotoFor(stranger, photoId, db, store)).toBeNull();
+  });
+
+  it("gir et lite utsnitt med size «small», med samme tilgangssjekk (Story 7.6)", async () => {
+    const db = createTestDb();
+    const { store } = memoryStore();
+    const id = ownRecipe(db);
+    const uploaded = await uploadRecipePhoto(TEST_USER_ID, id, await photoFile(), db, store);
+    if (!uploaded.ok) throw new Error("feil");
+    const small = await readPhotoFor(TEST_USER_ID, uploaded.value.photoId, db, store, "small");
+    const meta = await sharp(small!).metadata();
+    expect([meta.width, meta.height]).toEqual([160, 160]);
+    expect(await readPhotoFor(null, uploaded.value.photoId, db, store, "small")).toBeNull();
+  });
+
+  it("bilde-id-en følger med i oppskriftslisten (Story 7.6)", async () => {
+    const db = createTestDb();
+    const { store } = memoryStore();
+    const id = ownRecipe(db);
+    const uploaded = await uploadRecipePhoto(TEST_USER_ID, id, await photoFile(), db, store);
+    if (!uploaded.ok) throw new Error("feil");
+    const collection = listCollection(TEST_USER_ID, db);
+    expect(collection.ok && collection.value[0].photoId).toBe(uploaded.value.photoId);
   });
 
   it("ugyldig eller ukjent id gir ingen bilde", async () => {

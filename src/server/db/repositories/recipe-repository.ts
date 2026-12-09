@@ -428,6 +428,7 @@ function selectSavedSummaries(db: Db, userId: number, extra?: SQL): RecipeSummar
       rating: recipes.rating,
       lastCookedAt: recipes.lastCookedAt,
       cookedCount: recipes.cookedCount,
+      photoId: recipes.photoId,
       folderName: folders.name,
     })
     .from(recipes)

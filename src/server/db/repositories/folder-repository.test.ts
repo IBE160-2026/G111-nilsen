@@ -209,6 +209,7 @@ describe("listRecipesInFolder", () => {
       labels: [],
       rating: null,
       lastCookedAt: null,
+      photoId: null,
       cookedCount: 0,
     });
     expect(listRecipesInFolder(db, TEST_USER_ID, 999)).toEqual([]);

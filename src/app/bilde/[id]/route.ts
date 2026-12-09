@@ -6,9 +6,17 @@ import { currentUserId } from "@/server/session";
  * noen eieren deler samlingen med); alle andre får 404, også når bildet finnes. Id-en byttes når
  * bildet byttes, så nettleseren kan holde på det lenge, men bare privat (ikke i delte mellomlagre).
  */
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  const bytes = await readPhotoFor(await currentUserId(), id);
+  // `?storrelse=liten` gir det lille bildet på oppskriftskortene (Story 7.6).
+  const small = new URL(request.url).searchParams.get("storrelse") === "liten";
+  const bytes = await readPhotoFor(
+    await currentUserId(),
+    id,
+    undefined,
+    undefined,
+    small ? "small" : "full",
+  );
   if (bytes === null) {
     return new Response("Fant ikke bildet.", {
       status: 404,

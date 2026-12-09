@@ -1494,3 +1494,14 @@ vil jeg laste opp et bilde av retten, så jeg ser hva jeg lager.
 
 **Og** bilder fra kildesidene brukes ikke (NFR-7, bekreftet av Maja 2026-12-09)
 
+### Story 7.6: lite bilde på oppskriftskortene
+
+Som bruker
+vil jeg se bildet av retten på kortene i Oppskrifter, så jeg kjenner igjen oppskriftene raskt.
+
+**Gitt** en oppskrift med eget bilde
+**Så** står et lite, kvadratisk utsnitt mellom tittelen og hjertet på kortet (Oppskrifter, mapper, Favoritter)
+
+**Gitt** en oppskrift uten bilde
+**Så** ser kortet ut som før, uten tom plass
+

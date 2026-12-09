@@ -1,8 +1,10 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import {
+  makeThumbnail,
   PHOTO_MAX_BYTES,
   PHOTO_MAX_SIDE,
+  PHOTO_THUMBNAIL_SIDE,
   processPhoto,
   sniffPhotoFormat,
 } from "./photo-processing";
@@ -91,5 +93,18 @@ describe("processPhoto (Story 7.5)", () => {
   it("avviser bilder med flere piksler enn grensen (dekompresjonsbombe)", async () => {
     const huge = await image(10_000, 6_000, "png");
     expect(detail(await processPhoto(huge))).toBe("photo_unreadable");
+  });
+});
+
+describe("makeThumbnail (Story 7.6)", () => {
+  it("gir et lite, kvadratisk WebP-utsnitt", async () => {
+    const processed = await processPhoto(await image(1600, 900));
+    if (!processed.ok) throw new Error("feil");
+    const meta = await sharp(await makeThumbnail(processed.value)).metadata();
+    expect([meta.format, meta.width, meta.height]).toEqual([
+      "webp",
+      PHOTO_THUMBNAIL_SIDE,
+      PHOTO_THUMBNAIL_SIDE,
+    ]);
   });
 });

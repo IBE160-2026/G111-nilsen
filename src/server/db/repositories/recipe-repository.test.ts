@@ -313,6 +313,7 @@ describe("listSavedRecipes", () => {
         labels: [],
         rating: null,
         lastCookedAt: null,
+        photoId: null,
         cookedCount: 0,
       },
     ]);
@@ -549,6 +550,7 @@ describe("favoritter (Story 3.4)", () => {
       labels: [],
       rating: null,
       lastCookedAt: null,
+      photoId: null,
       cookedCount: 0,
     });
   });

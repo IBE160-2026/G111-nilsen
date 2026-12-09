@@ -1087,6 +1087,17 @@ test("Versjon 2: eget bilde kan lastes opp, vises øverst og er privat", async (
   expect(stranger.status()).toBe(404);
   await context.close();
 
+  // Det lille bildet på kortet i Oppskrifter (Story 7.6).
+  const recipeUrl = page.url();
+  await page.goto("/oppskrifter");
+  const card = page.getByRole("link", { name: new RegExp(title) });
+  const thumbnail = card.locator("img");
+  await expect(thumbnail).toHaveAttribute("src", `${src}?storrelse=liten`);
+  await expect
+    .poll(() => thumbnail.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  await page.goto(recipeUrl);
+
   await page.getByRole("button", { name: "Fjern bilde" }).click();
   await expect(page.getByText("Bildet er fjernet.")).toBeVisible();
   await expect(image).toHaveCount(0);

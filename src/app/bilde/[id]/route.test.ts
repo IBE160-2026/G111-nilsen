@@ -9,8 +9,8 @@ vi.mock("@/server/services/photo-service", () => ({ readPhotoFor }));
 const { GET } = await import("./route");
 
 const ID = "a".repeat(32);
-const call = (id: string) =>
-  GET(new Request(`http://localhost/bilde/${id}`), { params: Promise.resolve({ id }) });
+const call = (id: string, query = "") =>
+  GET(new Request(`http://localhost/bilde/${id}${query}`), { params: Promise.resolve({ id }) });
 
 describe("GET /bilde/[id] (Story 7.5)", () => {
   beforeEach(() => {
@@ -21,7 +21,7 @@ describe("GET /bilde/[id] (Story 7.5)", () => {
   it("gir bildet som WebP, privat i nettleseren og uten mulighet til å kjøre noe", async () => {
     readPhotoFor.mockResolvedValue(new Uint8Array([1, 2, 3]));
     const response = await call(ID);
-    expect(readPhotoFor).toHaveBeenCalledWith(1, ID);
+    expect(readPhotoFor).toHaveBeenCalledWith(1, ID, undefined, undefined, "full");
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("image/webp");
     expect(response.headers.get("cache-control")).toBe("private, max-age=31536000, immutable");
@@ -33,8 +33,15 @@ describe("GET /bilde/[id] (Story 7.5)", () => {
     session.userId = null;
     readPhotoFor.mockResolvedValue(null);
     const response = await call(ID);
-    expect(readPhotoFor).toHaveBeenCalledWith(null, ID);
+    expect(readPhotoFor).toHaveBeenCalledWith(null, ID, undefined, undefined, "full");
     expect(response.status).toBe(404);
     expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+
+  it("?storrelse=liten ber om det lille bildet til kortene (Story 7.6)", async () => {
+    readPhotoFor.mockResolvedValue(new Uint8Array([9]));
+    const response = await call(ID, "?storrelse=liten");
+    expect(readPhotoFor).toHaveBeenCalledWith(1, ID, undefined, undefined, "small");
+    expect(response.status).toBe(200);
   });
 });

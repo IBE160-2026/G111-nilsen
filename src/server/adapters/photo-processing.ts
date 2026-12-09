@@ -58,3 +58,17 @@ export async function processPhoto(bytes: Uint8Array): Promise<Result<Uint8Array
     return err(appError("validation", "photo_unreadable"));
   }
 }
+
+/** Sidene på det lille bildet på oppskriftskortene (Story 7.6): dobbelt så stort som det vises. */
+export const PHOTO_THUMBNAIL_SIDE = 160;
+
+/**
+ * Et lite, kvadratisk utsnitt av et lagret bilde, til oppskriftskortene (Story 7.6). Lages når
+ * det trengs (nettleseren holder på det), så bare ett bilde lagres per oppskrift.
+ */
+export async function makeThumbnail(webp: Uint8Array): Promise<Uint8Array> {
+  return sharp(webp, { limitInputPixels: PHOTO_MAX_PIXELS })
+    .resize({ width: PHOTO_THUMBNAIL_SIDE, height: PHOTO_THUMBNAIL_SIDE, fit: "cover" })
+    .webp({ quality: 75 })
+    .toBuffer();
+}
