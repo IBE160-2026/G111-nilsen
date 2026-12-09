@@ -141,6 +141,13 @@
       "when": 1794748104786,
       "tag": "0019_recipe_translations",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1796822616126,
+      "tag": "0020_recipe_photo",
+      "breakpoints": true
     }
   ]
 }

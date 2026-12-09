@@ -157,6 +157,7 @@ describe("migrasjon 0001 (Story 3.1: manuelle oppskrifter i samlingen)", () => {
       "0017_cooked_log",
       "0018_yield_note",
       "0019_recipe_translations",
+      "0020_recipe_photo",
     ]);
     expect(existsSync(join(migrationsFolder(), "meta", "0001_snapshot.json"))).toBe(true);
   });
@@ -235,6 +236,7 @@ describe("migrasjon 0002 (Story 3.3: mapper)", () => {
         last_cooked_at: null,
         cooked_count: 0,
         rating: null,
+        photo_id: null,
       })),
     );
     expect(rows(db, "select * from ingredient_lines order by id")).toEqual(before.lines);
@@ -398,6 +400,7 @@ describe("migrasjon 0003 (Story 3.4: favoritter)", () => {
         last_cooked_at: null,
         cooked_count: 0,
         rating: null,
+        photo_id: null,
       })),
     );
     expect(rows(db, "select * from folders")).toEqual(

@@ -44,6 +44,8 @@ export type NewRecipe = {
   totalMinutes?: number | null;
   /** Utbytte i tekst (Story 6.33b); `null` eller utelatt = ikke oppgitt. */
   yieldNote?: string | null;
+  /** Eget bilde (Story 7.5); `null` eller utelatt = ikke noe bilde. */
+  photoId?: string | null;
 };
 
 export type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
@@ -62,6 +64,7 @@ export function insertRecipeRows(tx: Tx, recipe: NewRecipe): number {
       createdAt: recipe.createdAt,
       updatedAt: recipe.updatedAt,
       userId: recipe.userId ?? null,
+      photoId: recipe.photoId ?? null,
       totalMinutes: recipe.totalMinutes ?? null,
       yieldNote: recipe.yieldNote ?? null,
     })
@@ -141,6 +144,8 @@ export function copyRecipe(db: Db, id: number, title: string, now: string): numb
           ?.userId ?? null,
       totalMinutes: original.totalMinutes ?? null,
       yieldNote: original.yieldNote ?? null,
+      // Kopien viser samme bilde; fila slettes først når ingen oppskrift bruker den (Story 7.5).
+      photoId: original.photoId ?? null,
     });
     tx.update(recipes)
       .set({
@@ -365,6 +370,7 @@ export function findRecipeById(db: Db, id: number): Recipe | null {
     originalServings: row.originalServings,
     totalMinutes: row.totalMinutes,
     yieldNote: row.yieldNote,
+    photoId: row.photoId,
     notes: row.notes,
     fitsFor: row.fitsFor,
     labels: labelRows.map((entry) => entry.label),
@@ -790,6 +796,7 @@ export function copyRecipeToUser(
       userId,
       totalMinutes: original.totalMinutes ?? null,
       yieldNote: original.yieldNote ?? null,
+      photoId: original.photoId ?? null,
       ingredients: original.ingredients.map((line) => ({
         position: line.position,
         section: line.section,
@@ -866,5 +873,28 @@ export function setTranslationActive(db: Db, recipeId: number, active: boolean):
 export function deleteTranslation(db: Db, recipeId: number): boolean {
   return (
     db.delete(recipeTranslations).where(eq(recipeTranslations.recipeId, recipeId)).run().changes > 0
+  );
+}
+
+/** Setter (eller fjerner, med `null`) det egne bildet på en oppskrift (Story 7.5). */
+export function setRecipePhotoId(db: Db, id: number, photoId: string | null): boolean {
+  return db.update(recipes).set({ photoId }).where(eq(recipes.id, id)).run().changes > 0;
+}
+
+/** Oppskriftene som viser et bilde (Story 7.5): et bilde kan deles av kopier av samme oppskrift. */
+export function recipeIdsWithPhoto(db: Db, photoId: string): number[] {
+  return db
+    .select({ id: recipes.id })
+    .from(recipes)
+    .where(eq(recipes.photoId, photoId))
+    .all()
+    .map((row) => row.id);
+}
+
+/** Bilde-id-en på en oppskrift (Story 7.5), eller `null` når den ikke har bilde eller ikke finnes. */
+export function findRecipePhotoId(db: Db, id: number): string | null {
+  return (
+    db.select({ photoId: recipes.photoId }).from(recipes).where(eq(recipes.id, id)).get()
+      ?.photoId ?? null
   );
 }

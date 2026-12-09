@@ -810,3 +810,92 @@ describe("oversettelse til norsk (Story 6.36b)", () => {
     expect(await showTranslation(id, "ja" as unknown as boolean)).toEqual(failure("not_found"));
   });
 });
+
+// Bildene lagres i minnet i testene (Story 7.5), aldri i data/bilder.
+const photos = vi.hoisted(() => new Map<string, Uint8Array>());
+vi.mock("@/server/adapters/file-photo-store", () => ({
+  createFilePhotoStore: () => ({
+    async save(bytes: Uint8Array) {
+      const id = (photos.size + 1).toString(16).padStart(32, "0");
+      photos.set(id, bytes);
+      return id;
+    },
+    async read(id: string) {
+      return photos.get(id) ?? null;
+    },
+    async remove(id: string) {
+      photos.delete(id);
+    },
+    async list() {
+      return [...photos.keys()].map((id) => ({ id, modifiedMs: 0 }));
+    },
+  }),
+}));
+
+const { uploadPhoto, removePhoto } = await import("./actions");
+
+describe("uploadPhoto og removePhoto (Story 7.5)", () => {
+  async function jpeg(): Promise<File> {
+    const { default: sharp } = await import("sharp");
+    const bytes = await sharp({
+      create: { width: 20, height: 10, channels: 3, background: { r: 1, g: 2, b: 3 } },
+    })
+      .jpeg()
+      .toBuffer();
+    return new File([new Uint8Array(bytes)], "kake.jpg", { type: "image/jpeg" });
+  }
+
+  function form(file: File | string): FormData {
+    const data = new FormData();
+    data.append("photo", file);
+    return data;
+  }
+
+  beforeEach(() => {
+    photos.clear();
+    session.userId = TEST_USER_ID;
+  });
+
+  afterEach(() => {
+    session.userId = TEST_USER_ID;
+  });
+
+  it("legger til og fjerner bildet på egen oppskrift, og revaliderer", async () => {
+    expect(await uploadPhoto(id, form(await jpeg()))).toEqual({ ok: true });
+    expect(stored().photoId).toMatch(/^[0-9a-f]{32}$/);
+    expect(photos.size).toBe(1);
+    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+    expect(await removePhoto(id)).toEqual({ ok: true });
+    expect(stored().photoId).toBeNull();
+    expect(photos.size).toBe(0);
+  });
+
+  it("gir en egen melding for feil i bildet", async () => {
+    const svg = new File(['<svg xmlns="http://www.w3.org/2000/svg"/>'], "x.jpg", {
+      type: "image/jpeg",
+    });
+    expect(await uploadPhoto(id, form(svg))).toEqual({
+      ok: false,
+      message: "Bildet må være JPG, PNG eller WebP.",
+    });
+    expect(await uploadPhoto(id, form("ikke en fil"))).toEqual({
+      ok: false,
+      message: "Velg et bilde først.",
+    });
+    expect(photos.size).toBe(0);
+  });
+
+  it("uten innlogging, en annens oppskrift eller ugyldig id: ingenting lagres", async () => {
+    session.userId = null;
+    expect(await uploadPhoto(id, form(await jpeg()))).toEqual(failure("login_required"));
+    session.userId = 999;
+    expect(await uploadPhoto(id, form(await jpeg()))).toEqual(failure("not_found"));
+    expect(await removePhoto(id)).toEqual(failure("not_found"));
+    session.userId = TEST_USER_ID;
+    expect(await uploadPhoto(-1, form(await jpeg()))).toEqual(failure("not_found"));
+    expect(await uploadPhoto(id, "ikke skjema" as unknown as FormData)).toEqual(
+      failure("not_found"),
+    );
+    expect(photos.size).toBe(0);
+  });
+});

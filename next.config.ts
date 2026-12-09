@@ -24,8 +24,9 @@ const nextConfig: NextConfig = {
   // Ikke fortell hvilket rammeverk og hvilken versjon som kjører.
   poweredByHeader: false,
   experimental: {
-    // Sikkerhetskopier kan være opptil 5 MB (BACKUP_MAX_BYTES); standarden for Server Actions er 1 MB.
-    serverActions: { bodySizeLimit: "6mb" },
+    // Bilder kan være opptil 10 MB (PHOTO_MAX_BYTES, Story 7.5) og sikkerhetskopier 5 MB
+    // (BACKUP_MAX_BYTES); standarden for Server Actions er 1 MB. Litt ekstra til resten av skjemaet.
+    serverActions: { bodySizeLimit: "11mb" },
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

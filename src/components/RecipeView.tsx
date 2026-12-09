@@ -28,8 +28,10 @@ import {
   saveRecipe,
   setFavorite,
   copySharedToMine,
+  removePhoto,
   showTranslation,
   translateToNorwegian,
+  uploadPhoto,
 } from "@/app/oppskrift/[id]/actions";
 import { editRecipeMessages, recipeYieldMessages, sourceLinkMessages } from "@/lib/messages";
 import { sourceLabel } from "@/lib/source-label";
@@ -39,7 +41,9 @@ import CookingMode from "./CookingMode";
 import FetchTimeButton from "./FetchTimeButton";
 import IngredientList from "./IngredientList";
 import CopyVariantButton from "./CopyVariantButton";
+import PhotoControls from "./PhotoControls";
 import PrintButton from "./PrintButton";
+import RecipePhoto from "./RecipePhoto";
 import RecipeLabels from "./RecipeLabels";
 import RecipeRating from "./RecipeRating";
 import SharedRecipeBanner from "./SharedRecipeBanner";
@@ -100,6 +104,7 @@ export default function RecipeView({
         {sharedBy !== undefined ? (
           <SharedRecipeBanner email={sharedBy} onCopy={copySharedToMine.bind(null, recipe.id)} />
         ) : null}
+        {recipe.photoId ? <RecipePhoto photoId={recipe.photoId} title={view.title} /> : null}
         <header className={styles.header}>
           <div className={styles.titleRow}>
             <h1>{view.title}</h1>
@@ -164,6 +169,16 @@ export default function RecipeView({
               </span>
             ) : null}
           </p>
+          {/* Eget bilde (Story 7.5): bare på egne, lagrede oppskrifter. */}
+          {signedIn && !readOnly && recipe.savedAt !== null ? (
+            <div data-print="hide">
+              <PhotoControls
+                hasPhoto={Boolean(recipe.photoId)}
+                onUpload={uploadPhoto.bind(null, recipe.id)}
+                onRemove={removePhoto.bind(null, recipe.id)}
+              />
+            </div>
+          ) : null}
           {showTranslationBar ? (
             <TranslationBar
               hasTranslation={translationUsable}

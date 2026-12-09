@@ -12,8 +12,10 @@ import {
 } from "@/app/_shared/action-result";
 import { folderFailure, folderIdSchema, parseFolderName } from "@/app/_shared/folder-action";
 import {
+  isPhotoErrorDetail,
   labelMessages,
   messageFor,
+  photoMessages,
   notesMessages,
   recipeTimeMessages,
   shareMessages,
@@ -23,6 +25,7 @@ import { parseRecipeId } from "@/lib/recipe-id";
 import { isSelectedServings, LIMITS } from "@/lib/recipe-input";
 import { moveRecipeToFolder, moveRecipeToNewFolder } from "@/server/services/folder-service";
 import { refreshTimeFromSource } from "@/server/services/import-service";
+import { removeRecipePhoto, uploadRecipePhoto } from "@/server/services/photo-service";
 import { currentUserId } from "@/server/session";
 import {
   addRecipeLabel,
@@ -548,5 +551,42 @@ export async function showTranslation(id: number, norwegian: boolean): Promise<A
   } catch (error) {
     console.error("Kunne ikke bytte språk", error);
     return actionFailure(undefined);
+  }
+}
+
+/**
+ * Legger til eller bytter det egne bildet (Story 7.5). Fila kommer fra skjemafeltet `photo`;
+ * tjenesten sjekker innlogging, eierskap, filtype og størrelse. Feil i bildet gir en egen melding.
+ */
+export async function uploadPhoto(id: number, formData: FormData): Promise<ActionResult> {
+  if (!idSchema.safeParse(id).success || !(formData instanceof FormData)) {
+    return actionFailure("not_found");
+  }
+  try {
+    const result = await uploadRecipePhoto(await currentUserId(), id, formData.get("photo"));
+    if (!result.ok) {
+      return isPhotoErrorDetail(result.error.detail)
+        ? { ok: false, message: photoMessages.errors[result.error.detail] }
+        : actionFailure(result.error.kind);
+    }
+    revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (error) {
+    console.error("Kunne ikke lagre bildet", error);
+    return actionFailure("unknown");
+  }
+}
+
+/** Fjerner det egne bildet (Story 7.5). */
+export async function removePhoto(id: number): Promise<ActionResult> {
+  if (!idSchema.safeParse(id).success) return actionFailure("not_found");
+  try {
+    const result = await removeRecipePhoto(await currentUserId(), id);
+    if (!result.ok) return actionFailure(result.error.kind);
+    revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (error) {
+    console.error("Kunne ikke fjerne bildet", error);
+    return actionFailure("unknown");
   }
 }

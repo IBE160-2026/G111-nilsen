@@ -37,9 +37,15 @@ export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   const { purgeDeletedRecipes, purgeStaleUnsavedRecipes } =
     await import("./server/services/recipe-service");
-  // Ulagrede oppskrifter etter et døgn, og slettede oppskrifter etter 7 dager (Story 6.11).
+  const { purgeOrphanPhotos } = await import("./server/services/photo-service");
+  // Ulagrede oppskrifter etter et døgn, slettede oppskrifter etter 7 dager (Story 6.11), og
+  // bildefiler ingen oppskrift bruker lenger (Story 7.5).
   schedulePurge(() => {
     purgeDeletedRecipes();
-    return purgeStaleUnsavedRecipes();
+    const result = purgeStaleUnsavedRecipes();
+    purgeOrphanPhotos().catch((error: unknown) => {
+      console.error("Kunne ikke rydde bort ubrukte bilder", error);
+    });
+    return result;
   });
 }

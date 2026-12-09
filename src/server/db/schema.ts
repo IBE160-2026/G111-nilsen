@@ -88,6 +88,11 @@ export const recipes = sqliteTable("recipes", {
   lastCookedAt: text("last_cooked_at"),
   /** Hvor mange ganger oppskriften er laget (Story 6.3). */
   cookedCount: integer("cooked_count").notNull().default(0),
+  /**
+   * Eget bilde av retten (Story 7.5): id-en til en fil i bildemappen (`config.photoDir`), 32
+   * heksadesimale tegn; `null` = ikke noe bilde. Bilder fra kildesidene lagres aldri (NFR-7).
+   */
+  photoId: text("photo_id"),
 });
 
 export const ingredientLines = sqliteTable(

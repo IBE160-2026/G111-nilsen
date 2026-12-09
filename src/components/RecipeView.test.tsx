@@ -26,6 +26,8 @@ const actions = vi.hoisted(() => ({
   markCookedToday: vi.fn(),
   undoCookedToday: vi.fn(),
   translateToNorwegian: vi.fn(),
+  uploadPhoto: vi.fn(),
+  removePhoto: vi.fn(),
   copySharedToMine: vi.fn(),
   showTranslation: vi.fn(),
 }));
@@ -692,5 +694,38 @@ describe("RecipeView: notater (Story 6.3)", () => {
     unmount();
     render(<RecipeView recipe={{ ...recipe, savedAt: null }} folders={folders} />);
     expect(screen.queryByRole("heading", { name: "Notater" })).not.toBeInTheDocument();
+  });
+});
+
+describe("RecipeView: eget bilde (Story 7.5)", () => {
+  const saved = { ...recipe, savedAt: "2026-11-09T10:00:00.000Z" };
+
+  it("viser bildet øverst med beskrivende alt-tekst, hentet fra /bilde/<id>", () => {
+    render(<RecipeView recipe={{ ...saved, photoId: "a".repeat(32) }} folders={folders} />);
+    const image = screen.getByRole("img", { name: `Bilde av ${recipe.title}` });
+    expect(image.getAttribute("src")).toBe(`/bilde/${"a".repeat(32)}`);
+    expect(screen.getByText("Bytt bilde")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fjern bilde" })).toBeInTheDocument();
+  });
+
+  it("uten bilde: ingen bilde, men «Legg til bilde» på egne lagrede oppskrifter", () => {
+    render(<RecipeView recipe={saved} folders={folders} />);
+    expect(screen.queryByRole("img", { name: /Bilde av/ })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Legg til bilde")).toHaveAttribute("type", "file");
+  });
+
+  it("ingen bildeknapper på ulagrede, delte eller uten innlogging", () => {
+    const { unmount } = render(
+      <RecipeView recipe={{ ...recipe, savedAt: null }} folders={folders} />,
+    );
+    expect(screen.queryByText("Legg til bilde")).not.toBeInTheDocument();
+    unmount();
+    const shared = render(
+      <RecipeView recipe={saved} folders={folders} sharedBy="venn@eksempel.no" />,
+    );
+    expect(screen.queryByText("Legg til bilde")).not.toBeInTheDocument();
+    shared.unmount();
+    render(<RecipeView recipe={saved} folders={folders} signedIn={false} />);
+    expect(screen.queryByText("Legg til bilde")).not.toBeInTheDocument();
   });
 });

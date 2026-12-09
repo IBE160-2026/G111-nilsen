@@ -1,3 +1,5 @@
+import { dirname, join } from "node:path";
+
 /**
  * Eneste sted i appen som leser miljøvariabler (AD-9).
  * Appen skal starte uten .env; alle verdier har trygge standarder eller er valgfrie.
@@ -17,6 +19,11 @@ export type Config = {
   suggestionMode: SuggestionMode;
   /** Sti til SQLite-fila. */
   databasePath: string;
+  /**
+   * Mappen for egne bilder (Story 7.5). `PHOTO_DIR`, ellers mappen `bilder` ved siden av
+   * databasen, så bildene følger databasen (også i testene).
+   */
+  photoDir: string;
   /**
    * Hvor oppskriftssider hentes fra: `http` (standard, nettet) eller `fixtures` (lagrede sider i
    * `test/fixtures/`, for demo og ende-til-ende-tester). Alt annet er `http`.
@@ -43,11 +50,13 @@ function optional(value: string | undefined): string | undefined {
 
 export function loadConfig(env: Env = process.env): Config {
   const llmApiKey = optional(env.LLM_API_KEY);
+  const databasePath = optional(env.DATABASE_PATH) ?? DEFAULT_DATABASE_PATH;
   return {
     llmApiKey,
     llmModel: optional(env.LLM_MODEL),
     suggestionMode: llmApiKey ? "llm" : "mock",
-    databasePath: optional(env.DATABASE_PATH) ?? DEFAULT_DATABASE_PATH,
+    databasePath,
+    photoDir: optional(env.PHOTO_DIR) ?? join(dirname(databasePath), "bilder"),
     importSource: optional(env.IMPORT_SOURCE)?.toLowerCase() === "fixtures" ? "fixtures" : "http",
     isProduction: env.NODE_ENV === "production",
     clientRateLimit: optional(env.AUTH_CLIENT_LIMIT)?.toLowerCase() !== "off",

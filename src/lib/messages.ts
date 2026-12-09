@@ -201,6 +201,31 @@ export const manualRecipeFieldMessages = {
   minutesInvalid: "Skriv tiden i hele minutter, fra 1 til 1440, eller la feltet stå tomt.",
 } as const;
 
+/** Eget bilde av retten (Story 7.5). */
+export const photoMessages = {
+  add: "Legg til bilde",
+  change: "Bytt bilde",
+  remove: "Fjern bilde",
+  uploading: "Laster opp bildet …",
+  removing: "Fjerner bildet …",
+  added: "Bildet er lagt til.",
+  removed: "Bildet er fjernet.",
+  alt: (title: string) => `Bilde av ${title}`,
+  hint: "JPG, PNG eller WebP, opptil 10 MB. Bildet gjøres mindre, og posisjon og andre skjulte data fjernes.",
+  errors: {
+    photo_empty: "Velg et bilde først.",
+    photo_too_large: "Bildet er for stort. Velg et bilde under 10 MB.",
+    photo_type: "Bildet må være JPG, PNG eller WebP.",
+    photo_unreadable: "Vi klarte ikke å lese bildet. Prøv et annet bilde.",
+  },
+} as const;
+
+export type PhotoErrorDetail = keyof typeof photoMessages.errors;
+
+export function isPhotoErrorDetail(detail: unknown): detail is PhotoErrorDetail {
+  return typeof detail === "string" && Object.hasOwn(photoMessages.errors, detail);
+}
+
 /** Oversettelse til norsk (Story 6.36b). */
 export const translationMessages = {
   translate: "Oversett til norsk",

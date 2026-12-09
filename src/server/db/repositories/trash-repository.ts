@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, gte, lt } from "drizzle-orm";
+import { and, asc, desc, eq, gte, isNotNull, lt } from "drizzle-orm";
 import { z } from "zod";
 import type { UnitKey } from "@/domain";
 import type { Db } from "../client";
@@ -47,6 +47,8 @@ const snapshotSchema = z.object({
   updatedAt: z.string(),
   totalMinutes: z.number().nullable(),
   yieldNote: z.string().nullish(),
+  /** Eget bilde (Story 7.5); fila beholdes så lenge oppskriften ligger i «Nylig slettet». */
+  photoId: z.string().nullish(),
   notes: z.string().nullable(),
   fitsFor: z.string().nullable(),
   rating: z.number().nullable(),
@@ -97,6 +99,7 @@ export function trashRecipe(db: Db, id: number, now: string): number | null {
       updatedAt: row.updatedAt,
       totalMinutes: row.totalMinutes,
       yieldNote: row.yieldNote,
+      photoId: row.photoId,
       notes: row.notes,
       fitsFor: row.fitsFor,
       rating: row.rating,
@@ -260,6 +263,7 @@ export function restoreRecipe(
       userId,
       totalMinutes: data.totalMinutes,
       yieldNote: data.yieldNote ?? null,
+      photoId: data.photoId ?? null,
       ingredients: data.ingredients.map((line) => ({
         position: line.position,
         section: line.section,
@@ -340,4 +344,28 @@ export function deleteTrashed(db: Db, userId: number, trashId: number): boolean 
 /** Sletter slettede oppskrifter eldre enn `cutoff` (ISO-tekst). Returnerer antall. */
 export function purgeTrash(db: Db, cutoff: string): number {
   return db.delete(deletedRecipes).where(lt(deletedRecipes.deletedAt, cutoff)).run().changes;
+}
+
+/**
+ * Bilde-id-ene som fortsatt er i bruk (Story 7.5): på oppskrifter og i «Nylig slettet». Bare filer
+ * utenfor dette settet kan slettes.
+ */
+export function referencedPhotoIds(db: Db): Set<string> {
+  const ids = new Set<string>();
+  for (const row of db
+    .select({ photoId: recipes.photoId })
+    .from(recipes)
+    .where(isNotNull(recipes.photoId))
+    .all()) {
+    if (row.photoId) ids.add(row.photoId);
+  }
+  for (const row of db.select({ snapshot: deletedRecipes.snapshot }).from(deletedRecipes).all()) {
+    try {
+      const photoId = (JSON.parse(row.snapshot) as { photoId?: unknown }).photoId;
+      if (typeof photoId === "string") ids.add(photoId);
+    } catch {
+      // Et ødelagt øyeblikksbilde kan ikke gjenopprettes; det holder ikke på noe bilde.
+    }
+  }
+  return ids;
 }

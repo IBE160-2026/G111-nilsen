@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PHOTO_MAX_BYTES } from "@/server/adapters/photo-processing";
 import { BACKUP_MAX_BYTES } from "@/server/services/backup-service";
 import nextConfig from "../next.config";
 
@@ -19,9 +20,10 @@ describe("next.config (Story 7.1)", () => {
     expect(nextConfig.poweredByHeader).toBe(false);
   });
 
-  it("tar imot sikkerhetskopier opp til grensen i appen", () => {
+  it("tar imot sikkerhetskopier og bilder opp til grensene i appen", () => {
     const limit = nextConfig.experimental?.serverActions?.bodySizeLimit;
-    expect(limit).toBe("6mb");
-    expect(6 * 1024 * 1024).toBeGreaterThan(BACKUP_MAX_BYTES);
+    expect(limit).toBe("11mb");
+    expect(11 * 1024 * 1024).toBeGreaterThan(BACKUP_MAX_BYTES);
+    expect(11 * 1024 * 1024).toBeGreaterThan(PHOTO_MAX_BYTES);
   });
 });

@@ -216,3 +216,22 @@ describe("importBackup", () => {
     });
   });
 });
+
+describe("sikkerhetskopi og egne bilder (Story 7.5)", () => {
+  it("tar ikke med bildet, og en id i fila kan ikke peke til noens bilde", () => {
+    const db = createTestDb();
+    withOtherUser(db);
+    seed(db);
+    const exported = exportBackup(TEST_USER_ID, db);
+    if (!exported.ok) throw new Error("feilet");
+    const json = JSON.parse(JSON.stringify(exported.value));
+    expect(JSON.stringify(json)).not.toContain("photoId");
+    json.recipes[0].photoId = "a".repeat(32);
+
+    expect(importBackup(OTHER, json, db).ok).toBe(true);
+    const mine = listCollection(OTHER, db);
+    if (!mine.ok) throw new Error("feilet");
+    const recipe = getRecipe(mine.value[0]!.id, db);
+    expect(recipe.ok && recipe.value.photoId).toBeNull();
+  });
+});

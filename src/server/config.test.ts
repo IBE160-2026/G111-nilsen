@@ -24,7 +24,13 @@ describe("loadConfig", () => {
       importSource: "http",
       isProduction: false,
       clientRateLimit: true,
+      photoDir: "/tmp/bilder",
     });
+  });
+
+  it("legger bildene ved siden av databasen, eller i PHOTO_DIR (Story 7.5)", () => {
+    expect(loadConfig({ DATABASE_PATH: ".e2e/recipemate.db" }).photoDir).toBe(".e2e/bilder");
+    expect(loadConfig({ PHOTO_DIR: "/srv/bilder" }).photoDir).toBe("/srv/bilder");
   });
 
   it("grensen per klient er på, og slås bare av med AUTH_CLIENT_LIMIT=off (Story 7.1)", () => {

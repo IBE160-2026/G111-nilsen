@@ -92,6 +92,8 @@ export type Recipe = {
   totalMinutes?: number | null;
   /** Utbytte i tekst, for eksempel «ca. 12 boller» (Story 6.33b); `null` eller utelatt = ikke oppgitt. */
   yieldNote?: string | null;
+  /** Eget bilde av retten (Story 7.5), vist fra `/bilde/<id>`; `null` eller utelatt = ikke noe bilde. */
+  photoId?: string | null;
   /** Egne notater (Story 6.3); `null` eller utelatt = ingen. */
   notes?: string | null;
   /** Hvem oppskriften passer til etter brukerens egen vurdering; `null` eller utelatt = ikke oppgitt. */

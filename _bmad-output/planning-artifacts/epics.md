@@ -1480,8 +1480,17 @@ vil jeg at appen ser ryddig og gjennomtenkt ut, ikke som en standardmal.
 Som kokk
 vil jeg se bildet og all nøkkelinfo øverst, og på stor skjerm ingrediensene til venstre og stegene til høyre.
 
-### Story 7.5: bilder i oppskriftene
+### Story 7.5: egne bilder i oppskriftene
 
 Som bruker
-vil jeg se et bilde av retten, enten bildet fra siden oppskriften er hentet fra eller et jeg laster opp selv.
+vil jeg laste opp et bilde av retten, så jeg ser hva jeg lager.
+
+**Gitt** en lagret oppskrift jeg eier
+**Når** jeg velger «Legg til bilde» og et JPG-, PNG- eller WebP-bilde under 10 MB
+**Så** vises bildet øverst på oppskriftssiden, uten GPS-posisjon og andre skjulte data
+
+**Gitt** at noen uten tilgang til oppskriften prøver å åpne bildet
+**Så** finnes det ikke for dem (404)
+
+**Og** bilder fra kildesidene brukes ikke (NFR-7, bekreftet av Maja 2026-12-09)
 

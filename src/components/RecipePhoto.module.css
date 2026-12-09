@@ -1,0 +1,25 @@
+.root {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 440px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-tint);
+}
+
+.image {
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .root {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+@media print {
+  .root {
+    max-height: 240px;
+  }
+}

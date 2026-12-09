@@ -1052,6 +1052,47 @@ test("Versjon 2: engelsk oppskrift får «Oversett til norsk», som forklarer at
   await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
 });
 
+test("Versjon 2: eget bilde kan lastes opp, vises øverst og er privat", async ({
+  page,
+  browser,
+}, testInfo) => {
+  const title = `Kanelboller med bilde ${testInfo.project.name}`;
+  await page.goto("/ny");
+  await page.waitForLoadState("networkidle");
+  await field(page, "Tittel").fill(title);
+  await field(page, "Ingredienser").fill("5 dl hvetemel\n2,5 dl melk");
+  await page.getByRole("button", { name: "Lagre oppskrift" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+
+  // Et lite, gyldig PNG-bilde (1 × 1 piksel).
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+    "base64",
+  );
+  await page
+    .getByLabel("Legg til bilde")
+    .setInputFiles({ name: "kanelboller.png", mimeType: "image/png", buffer: png });
+  const image = page.getByRole("img", { name: `Bilde av ${title}` });
+  await expect(image).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("Bytt bilde")).toBeVisible();
+  const src = await image.getAttribute("src");
+  expect(src).toMatch(/^\/bilde\/[0-9a-f]{32}$/);
+  const own = await page.request.get(src!);
+  expect(own.status()).toBe(200);
+  expect(own.headers()["content-type"]).toBe("image/webp");
+
+  // Uten innlogging finnes ikke bildet.
+  const context = await browser.newContext();
+  const stranger = await context.request.get(new URL(src!, page.url()).toString());
+  expect(stranger.status()).toBe(404);
+  await context.close();
+
+  await page.getByRole("button", { name: "Fjern bilde" }).click();
+  await expect(page.getByText("Bildet er fjernet.")).toBeVisible();
+  await expect(image).toHaveCount(0);
+  await expect(page.getByText("Legg til bilde")).toBeVisible();
+});
+
 test("Versjon 2: å slette en mappe kan angres, og oppskriftene kommer tilbake i den", async ({
   page,
 }, testInfo) => {

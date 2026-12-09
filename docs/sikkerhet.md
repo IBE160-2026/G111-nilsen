@@ -16,6 +16,7 @@ Oversikt over hvordan appen er beskyttet, og hva som ikke er gjort ennå. Skreve
 | CSRF | Next.js sjekker at Server Actions kommer fra samme side (Origin mot Host). Cookien er SameSite=Lax. | rammeverket |
 | SQL-injeksjon | Alle spørringer går gjennom Drizzle med parametre, også de få som bruker `sql`-maler. | `src/server/db` |
 | Innhold fra brukeren | Alt valideres med zod på serveren og har lengdegrenser, også sikkerhetskopier (maks 5 MB og 1000 oppskrifter). | `src/app/_shared`, `backup-service.ts` |
+| Egne bilder (Story 7.5) | Opplasting krever innlogging og at du eier oppskriften. Filtypen avgjøres av innholdet, ikke navnet: bare JPEG, PNG og WebP (ikke SVG, som kan inneholde skript). Maks 10 MB og 50 millioner piksler (vern mot «dekompresjonsbomber»). Bildet tegnes på nytt som WebP uten metadata, så GPS-posisjon og kamerainfo forsvinner. Filnavnet er en tilfeldig id på 128 bit, og stien bygges bare av gyldige id-er. `/bilde/<id>` viser bildet bare for den som kan se en oppskrift med det, med `Cache-Control: private` og en CSP som hindrer kjøring; alle andre får 404. Sikkerhetskopier tar ikke med bilder, og en id i en importert fil ignoreres. | `photo-processing.ts`, `photo-service.ts`, `src/app/bilde/[id]/route.ts` |
 | Hemmeligheter | `LLM_API_KEY` leses bare i `src/server/config.ts` og ligger aldri i repoet (`.env*` er utelatt). | `config.ts`, `.gitignore` |
 | Avhengigheter | `npm audit --omit=dev` gir 0 sårbarheter. Funnene i full `npm audit` gjelder bare utviklingsverktøy (drizzle-kit, eslint), ikke appen som kjører. | `package.json` |
 
@@ -41,5 +42,5 @@ Oversikt over hvordan appen er beskyttet, og hva som ikke er gjort ennå. Skreve
 
 1. Kjør bak https, med en mellomtjener som setter `x-forwarded-for` og `x-forwarded-proto`.
 2. La `AUTH_CLIENT_LIMIT` være tom (grensen på). `off` er bare for e2e-testene.
-3. Ta sikkerhetskopi av `data/recipemate.db` jevnlig. Fila inneholder passord-hasher og må ikke deles.
+3. Ta sikkerhetskopi av `data/recipemate.db` og `data/bilder/` jevnlig. Databasen inneholder passord-hasher og må ikke deles.
 4. Vurder om henting uten innlogging fortsatt skal være mulig.
