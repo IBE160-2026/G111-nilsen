@@ -108,3 +108,4 @@
 - 900 Egne bilder (7.5): opplasting, sikker behandling, privat visning. Åpent: test fra iPhone, bilder på kort (7.4).
 - 899 Lite bilde på oppskriftskortene (7.6). Åpent: 7.4 oppskriftsside.
 - 898 Ny oppskriftsside (7.4). Åpent: resten av sidene og appikonene.
+- 897 Oppskrifter-siden og toppmenyen (7.7). Åpent: forside, importer, handleliste, ukemeny, appikoner.
