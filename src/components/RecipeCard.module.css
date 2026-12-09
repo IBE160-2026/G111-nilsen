@@ -55,8 +55,8 @@
 /* Lite bilde av retten (Story 7.6): kvadratisk, beskåret, med samme runding som knappene. */
 .thumbnail {
   flex: none;
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   border-radius: var(--radius-sm);
   object-fit: cover;
   background: var(--color-surface-tint);
@@ -64,8 +64,8 @@
 
 @media (max-width: 400px) {
   .thumbnail {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
   }
 }
 
