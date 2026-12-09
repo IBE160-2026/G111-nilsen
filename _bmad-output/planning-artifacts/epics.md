@@ -1464,3 +1464,24 @@ vil jeg se feil og endringer under «Issues» på GitHub, ikke bare som filer.
 **Gitt** at status i fila er «Løst»
 **Så** er GitHub-saken lukket; endres fila, oppdateres saken (ingen dubletter)
 
+### Story 7.3: nytt designsystem
+
+Som bruker
+vil jeg at appen ser ryddig og gjennomtenkt ut, ikke som en standardmal.
+
+**Gitt** at appen åpnes i lys eller mørk modus
+**Så** brukes den nye paletten (lys grå bunn, hvite flater, furugrønn aksent, sennepsgul markering) med kontrast etter WCAG 2.2 AA
+
+**Gitt** et oppskriftsnavn eller en overskrift
+**Så** står den i Young Serif, og annen tekst i Inter; skriftene lastes fra repoet, så bygget ikke trenger nett
+
+### Story 7.4: ny oppskriftsside
+
+Som kokk
+vil jeg se bildet og all nøkkelinfo øverst, og på stor skjerm ingrediensene til venstre og stegene til høyre.
+
+### Story 7.5: bilder i oppskriftene
+
+Som bruker
+vil jeg se et bilde av retten, enten bildet fra siden oppskriften er hentet fra eller et jeg laster opp selv.
+

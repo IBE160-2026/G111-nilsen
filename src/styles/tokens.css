@@ -1,6 +1,8 @@
 /*
  * Designtokens for RecipeMate.
  * Kilde: _bmad-output/planning-artifacts/ux-designs/ux-RecipeMate-2026-11-04/DESIGN.md
+ * Retning «Nordisk matbok» (Story 7.3): lys grå bunn, hvite flater, furugrønn aksent og
+ * sennepsgul markering; Young Serif til overskrifter og Inter til tekst.
  * Alle farger, typografi og avstander i appen skal hentes herfra.
  */
 
@@ -8,27 +10,32 @@
   color-scheme: light dark;
 
   /* Farger – lys palett */
-  --color-surface-base: #fbf7f0;
+  --color-surface-base: #f4f3ef;
   --color-surface-raised: #ffffff;
-  --color-surface-tint: #fff4ec;
-  --color-ink-primary: #2b2118;
-  --color-ink-secondary: #6e5e4e;
-  --color-accent: #b8432f;
+  --color-surface-tint: #e5eee9;
+  --color-ink-primary: #16201c;
+  --color-ink-secondary: #56625d;
+  --color-accent: #1f5c4a;
   --color-on-accent: #ffffff;
-  --color-border-hairline: #e9dfd1;
-  --color-border-strong: #cdbfae;
-  --color-control-border: #8a7a68;
+  --color-border-hairline: #e2e1db;
+  --color-border-strong: #c9c8c0;
+  --color-control-border: #76817c;
+  --color-highlight: #f3d27a;
+  --color-on-highlight: #16201c;
 
   /* Typografi */
-  --font-serif: Georgia, "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Young Serif og Inter ligger i src/fonts og lastes i src/app/fonts.ts (Story 7.3). */
+  --font-serif: var(--font-young-serif, Georgia), Georgia, "Times New Roman", serif;
+  --font-sans:
+    var(--font-inter, system-ui), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --type-display-size: 28px;
-  --type-display-weight: 600;
+  --type-display-size: 32px;
+  /* Young Serif har bare vekt 400; tykkere vekter ville blitt kunstig fete. */
+  --type-display-weight: 400;
   --type-display-line-height: 1.15;
 
-  --type-heading-size: 20px;
-  --type-heading-weight: 600;
+  --type-heading-size: 22px;
+  --type-heading-weight: 400;
   --type-heading-line-height: 1.25;
 
   --type-body-size: 17px;
@@ -81,15 +88,17 @@
 /* Mørk palett – følger systemets innstilling */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-surface-base: #1c1814;
-    --color-surface-raised: #26211c;
-    --color-surface-tint: #33251f;
-    --color-ink-primary: #f2ebe1;
-    --color-ink-secondary: #bcae9c;
-    --color-accent: #e58a6e;
-    --color-on-accent: #1c1814;
-    --color-border-hairline: #3a332b;
-    --color-border-strong: #54493e;
-    --color-control-border: #8a7d6e;
+    --color-surface-base: #111714;
+    --color-surface-raised: #19211d;
+    --color-surface-tint: #1f2e28;
+    --color-ink-primary: #eceeec;
+    --color-ink-secondary: #a9b5af;
+    --color-accent: #86c9ad;
+    --color-on-accent: #0e1512;
+    --color-border-hairline: #28312d;
+    --color-border-strong: #3b4641;
+    --color-control-border: #7f8c86;
+    --color-highlight: #e2c46a;
+    --color-on-highlight: #16201c;
   }
 }

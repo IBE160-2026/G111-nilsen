@@ -33,6 +33,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-serif);
+  /* Young Serif har bare én vekt (Story 7.3): ingen kunstig fet eller kursiv. */
+  font-weight: var(--type-heading-weight);
+  font-synthesis: none;
   margin: 0;
   /* Lange titler uten mellomrom brytes i stedet for å gi sidescroll ved 360 px. */
   overflow-wrap: anywhere;

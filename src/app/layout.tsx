@@ -4,6 +4,7 @@ import AccountLink from "@/components/AccountLink";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import TopNav, { TopNavView } from "@/components/TopNav";
 import { config } from "@/server/config";
+import { inter, youngSerif } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,8 +20,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Adresselinjen på telefonen følger fargene i appen (Story 6.16).
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#b8432f" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c1814" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f3ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#111714" },
   ],
 };
 
@@ -30,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nb">
+    <html lang="nb" className={`${youngSerif.variable} ${inter.variable}`}>
       <body>
         {/* Suspense: usePathname kan suspendere på dynamiske ruter når cacheComponents er på. */}
         <Suspense fallback={<TopNavView pathname={null} />}>

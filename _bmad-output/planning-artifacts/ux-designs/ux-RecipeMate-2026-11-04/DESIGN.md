@@ -1,63 +1,68 @@
 ---
 title: RecipeMate – DESIGN
 name: RecipeMate
-description: Matlagingsassistent for oppskrifter fra nettet. Varm og rolig som en kokebok på kjøkkenbenken.
+description: Matlagingsassistent for oppskrifter fra nettet. Nordisk matbok – lys, rolig og tydelig, med bildet og nøkkelinfo øverst.
 status: draft
 created: 2026-11-04
-updated: 2026-11-04
+updated: 2026-12-09
 sources:
   - ../../prds/prd-RecipeMate-2026-11-04/prd.md
-  - .working/directions-3.html (retning A)
+  - .working/directions-3.html (retning A, til og med Epic 6)
+  - Designlerret «RecipeMate – designretninger» (Story 7.3): blanding av B «Nordisk ro» og C «Matbok»
 colors:
-  surface-base: '#FBF7F0'
+  surface-base: '#F4F3EF'
   surface-raised: '#FFFFFF'
-  surface-tint: '#FFF4EC'
-  ink-primary: '#2B2118'
-  ink-secondary: '#6E5E4E'
-  accent: '#B8432F'
+  surface-tint: '#E5EEE9'
+  ink-primary: '#16201C'
+  ink-secondary: '#56625D'
+  accent: '#1F5C4A'
   on-accent: '#FFFFFF'
-  border-hairline: '#E9DFD1'
-  border-strong: '#CDBFAE'
-  control-border: '#8A7A68'
-  surface-base-dark: '#1C1814'
-  surface-raised-dark: '#26211C'
-  surface-tint-dark: '#33251F'
-  ink-primary-dark: '#F2EBE1'
-  ink-secondary-dark: '#BCAE9C'
-  accent-dark: '#E58A6E'
-  on-accent-dark: '#1C1814'
-  border-hairline-dark: '#3A332B'
-  border-strong-dark: '#54493E'
-  control-border-dark: '#8A7D6E'
+  border-hairline: '#E2E1DB'
+  border-strong: '#C9C8C0'
+  control-border: '#76817C'
+  highlight: '#F3D27A'
+  on-highlight: '#16201C'
+  surface-base-dark: '#111714'
+  surface-raised-dark: '#19211D'
+  surface-tint-dark: '#1F2E28'
+  ink-primary-dark: '#ECEEEC'
+  ink-secondary-dark: '#A9B5AF'
+  accent-dark: '#86C9AD'
+  on-accent-dark: '#0E1512'
+  border-hairline-dark: '#28312D'
+  border-strong-dark: '#3B4641'
+  control-border-dark: '#7F8C86'
+  highlight-dark: '#E2C46A'
+  on-highlight-dark: '#16201C'
 typography:
   display:
-    fontFamily: 'Georgia, "Times New Roman", serif'
-    fontSize: 28px
-    fontWeight: 600
+    fontFamily: '"Young Serif", Georgia, serif'
+    fontSize: 32px
+    fontWeight: 400
     lineHeight: 1.15
   heading:
-    fontFamily: 'Georgia, "Times New Roman", serif'
-    fontSize: 20px
-    fontWeight: 600
+    fontFamily: '"Young Serif", Georgia, serif'
+    fontSize: 22px
+    fontWeight: 400
     lineHeight: 1.25
   body:
-    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+    fontFamily: 'Inter, system-ui, sans-serif'
     fontSize: 17px
     fontWeight: 400
     lineHeight: 1.5
   quantity:
-    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+    fontFamily: 'Inter, system-ui, sans-serif'
     fontSize: 17px
     fontWeight: 600
     note: 'tabular-nums, slik at mengder står rett under hverandre'
   label:
-    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+    fontFamily: 'Inter, system-ui, sans-serif'
     fontSize: 12px
     fontWeight: 600
     letterSpacing: 0.06em
     note: 'store bokstaver, brukes for ingrediensseksjoner'
   meta:
-    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+    fontFamily: 'Inter, system-ui, sans-serif'
     fontSize: 14px
     fontWeight: 400
 rounded:
