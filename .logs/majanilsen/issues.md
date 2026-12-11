@@ -115,3 +115,4 @@
 - 893 Ny product-brief med alle funksjoner (versjon 3).
 - 892 Oppdatert README med nye skjermbilder. Åpent: skjermbilde med eget bilde av en rett.
 - 891 Tilgjengelighetstest med axe (7.11). Åpent: VoiceOver og 200 %/400 % zoom for hånd.
+- 890 Klarhetssjekk, sprintstatus og retro for Epic 6 og 7. Åpent: oppdatere PRD, arkitektur, EXPERIENCE.md og epics.md.
