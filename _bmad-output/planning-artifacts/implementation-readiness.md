@@ -2,7 +2,7 @@
 
 **Dato:** 11. desember 2026
 **Metode:** BMAD sprint-planning, «readiness gate» (`.claude/skills/bmad-sprint-planning/references/readiness-gate.md`)
-**Resultat:** CONCERNS: planen kan bygges, og alt som er forpliktet, er bygget. Planleggingsdokumentene henger etter det som er bygget i Epic 6 og 7 (se «Funn»).
+**Resultat:** PASS etter retting. Første gjennomgang ga CONCERNS: alt som var forpliktet, var bygget, men planleggingsdokumentene hang etter Epic 6 og 7. Alle fem funnene ble rettet samme dag (se «Funn»).
 
 ## Gjort i etterkant
 
@@ -13,11 +13,11 @@ BMAD-metoden har en klarhetssjekk før bygging begynner. Den ble ikke gjort for 
 | Dokument | Sist oppdatert | Status |
 |---|---|---|
 | `product-brief.md` | 2026-12-11 | Versjon 3, alle funksjoner |
-| `prds/prd-RecipeMate-2026-11-04/prd.md` | 2026-11-12 | `active`; FR-1–FR-38, FR-43, kandidatene FR-39, FR-41, FR-42 og «ikke nå» FR-40; NFR-1–NFR-9 |
-| `architecture/architecture-RecipeMate-2026-11-04/ARCHITECTURE-SPINE.md` | 2026-11-10 | `draft`; AD-1–AD-12 |
+| `prds/prd-RecipeMate-2026-11-04/prd.md` | 2026-12-11 | `active`; FR-1–FR-38, FR-43–FR-46, kandidatene FR-39, FR-41, FR-42 og «ikke nå» FR-40; NFR-1–NFR-9 |
+| `architecture/architecture-RecipeMate-2026-11-04/ARCHITECTURE-SPINE.md` | 2026-12-11 | `draft`; AD-1–AD-16 |
 | `ux-designs/ux-RecipeMate-2026-11-04/DESIGN.md` | 2026-12-09 | Nytt designsystem (Story 7.3) |
-| `ux-designs/ux-RecipeMate-2026-11-04/EXPERIENCE.md` | 2026-11-10 | Før designrunden |
-| `epics.md` | 2026-12-11 | Epic 1–7, 76 story-overskrifter |
+| `ux-designs/ux-RecipeMate-2026-11-04/EXPERIENCE.md` | 2026-12-11 | Etter designrunden |
+| `epics.md` | 2026-12-11 | Epic 1–7, 81 story-overskrifter |
 | `implementation-artifacts/spec-*.md` | løpende | 84 specer og én rettelse (`spec-gh-005`) |
 | `implementation-artifacts/sprint-status.yaml` | 2026-12-11 | Laget i etterkant; godkjent av `sprint_plan.py validate` |
 
@@ -60,6 +60,9 @@ BMAD-metoden har en klarhetssjekk før bygging begynner. Den ble ikke gjort for 
 | FR-37 | Mobil | 6.16, 6.17 | Installerbar app; handleliste uten nett |
 | FR-38 | Deling | 6.19 | Dele samlingen |
 | FR-43 | Forside | 6.4e, 6.18b, 6.31b | Forsiden har snarveier |
+| FR-44 | Statistikk (lagt til 2026-12-11) | 6.20b, 6.21b, 6.22b | Statistikk viser hva som er laget oftest |
+| FR-45 | Oversettelse (lagt til 2026-12-11) | 6.36b, 6.37b | Engelsk oppskrift får «Oversett til norsk» |
+| FR-46 | Egne bilder (lagt til 2026-12-11) | 7.5, 7.6 | Eget bilde kan lastes opp og er privat |
 | NFR-1 | Kjørbarhet | 1.1, 4.4 | CI (`ci.yml`) |
 | NFR-2 | Testbarhet | 2.1, 4.4 | Alle bruker lagrede testsider |
 | NFR-3 | Ytelse | 2.2 | – |
@@ -74,22 +77,21 @@ Kandidatene FR-39 (glemt passord), FR-41 (offentlig lenke) og FR-42 (delt handle
 
 ## Storier uten krav
 
-| Storier | Hva | Mangler |
+Ved første gjennomgang hadde statistikk (6.20b, 6.22b), oversettelse (6.36b, 6.37b) og egne bilder (7.5, 7.6) ingen krav. De dekkes nå av FR-44, FR-45 og FR-46. Det som står igjen uten produktkrav, er i orden:
+
+| Storier | Hva | Vurdering |
 |---|---|---|
-| 6.20b, 6.22b | Statistikk | Krav i PRD |
-| 6.36b, 6.37b | Oversette engelske oppskrifter til norsk | Krav i PRD og beslutning i arkitekturen (`TranslationProvider`) |
-| 7.5, 7.6 | Egne bilder | Krav i PRD og beslutning i arkitekturen (`PhotoStore`, ruten `/bilde/<id>`) |
-| 7.2 | Issues speilet på GitHub | Prosess, ikke produktkrav. I orden. |
-| gh-005 | Rettelse: enhet klistret på navnet | Feilretting under FR-9. I orden. |
+| 7.2 | Issues speilet på GitHub | Prosess, ikke produktkrav |
+| gh-005 | Rettelse: enhet klistret på navnet | Feilretting under FR-9 |
 
 ## Funn
 
-| # | Alvor | Funn | Hvor | Rettes med |
+| # | Alvor | Funn | Hvor | Rettet 2026-12-11 |
 |---|---|---|---|---|
-| R1 | Middels | Tre funksjoner er bygget uten krav i PRD-en: statistikk, oversettelse og egne bilder. | `prd.md` (2026-11-12) | `bmad-prd`, oppdatering (tiltak E6-A2 og E7-A1) |
-| R2 | Middels | Arkitekturen mangler beslutninger fra Epic 6–7: oversettelse, egne bilder, grense for innloggingsforsøk og sikkerhetshoder. | `ARCHITECTURE-SPINE.md` (2026-11-10) | `bmad-architecture`, oppdatering (E7-A1) |
-| R3 | Lav | `EXPERIENCE.md` beskriver grensesnittet før designrunden. | `EXPERIENCE.md` (2026-11-10) | `bmad-ux`, oppdatering (E7-A2) |
-| R4 | Lav | Fem specer har ingen egen overskrift i `epics.md` (6.4g, 6.26b, 6.27b, 6.28b, 6.35b). Epiclista sier «FR-28 til FR-39» for Epic 6 (FR-39 er ikke bygget, FR-43 mangler) og «Design (planlagt)» for Epic 7. | `epics.md` linje 135 og 137 | Rett direkte (E6-A1, E7-A2) |
-| R5 | Lav | UX-DR2 og UX-DR3 i `epics.md` beskriver den gamle designen (Georgia, «Samlingen» i menyen). Designsystemet i 7.3 har erstattet dem. | `epics.md`, «UX-designkrav» | Merk dem som erstattet av `DESIGN.md` (E7-A2) |
+| R1 | Middels | Tre funksjoner er bygget uten krav i PRD-en: statistikk, oversettelse og egne bilder. | `prd.md` (2026-11-12) | FR-44–FR-46 i PRD §4.8, og NFR-4, NFR-7 og NFR-8 utvidet |
+| R2 | Middels | Arkitekturen mangler beslutninger fra Epic 6–7: oversettelse, egne bilder, grense for innloggingsforsøk og sikkerhetshoder. | `ARCHITECTURE-SPINE.md` (2026-11-10) | AD-13–AD-16 og nytt kart i arkitekturen; deling lagt til i AD-12 |
+| R3 | Lav | `EXPERIENCE.md` beskriver grensesnittet før designrunden. | `EXPERIENCE.md` (2026-11-10) | Skjermene, verktøylinjen, bilder og rekkefølgen på oppskriften oppdatert |
+| R4 | Lav | Fem specer har ingen egen overskrift i `epics.md` (6.4g, 6.26b, 6.27b, 6.28b, 6.35b). Epiclista sier «FR-28 til FR-39» for Epic 6 (FR-39 er ikke bygget, FR-43 mangler) og «Design (planlagt)» for Epic 7. | `epics.md` linje 135 og 137 | Overskrifter for 6.26b–6.28b og 6.35b lagt inn, 6.4g gjort til ekte overskrift, kravlistene rettet, Epic 7 har fått navnet «Sikkerhet, design og tilgjengelighet» |
+| R5 | Lav | UX-DR2 og UX-DR3 i `epics.md` beskriver den gamle designen (Georgia, «Samlingen» i menyen). Designsystemet i 7.3 har erstattet dem. | `epics.md`, «UX-designkrav» | Merket som erstattet |
 
-Ingen funn hindrer bygging. Hvert forpliktet krav har minst én story, og hver story har spec, tester og commit.
+Ingen funn hindret bygging. Etter rettingen har hvert bygget krav minst én story, hver story (unntatt prosess og feilretting) har et krav, og hver story har spec, tester og commit. Kravene FR-44–FR-46 er skrevet etter at funksjonene var bygget; det står også i PRD-en.

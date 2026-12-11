@@ -37,16 +37,20 @@ Dette dokumentet deler kravene fra PRD, UX (DESIGN.md og EXPERIENCE.md) og arkit
 - FR-17: Avkrysning av ingredienslinjer og steg under matlaging; påvirker ikke skalering; lagres ikke.
 - FR-18: Redigere tittel, opprinnelig porsjonsantall, ingredienser og steg i en lagret oppskrift med samme skjema og tolking som FR-4 (lagt til 2026-11-09).
 - FR-19 til FR-27 (versjon 2, lagt til 2026-11-10, se `sprint-change-proposal-2026-11-10.md` og PRD §4.6): halve porsjoner og glidebryter (FR-19), søk og filtrering (FR-20), kokemodus (FR-21), velge mål dl/gram (FR-22), handleliste (FR-23), «Har hjemme» (FR-24), forslag som passer oppskriften uten nøkkel (FR-25), forslag i oppskriften (FR-26), kontoer og egne oppskrifter (FR-27).
+- FR-28 til FR-38 og FR-43 (Epic 6, PRD §4.7): forslag i ingredienslisten (FR-28), tid (FR-29), notater og sist laget (FR-30), ukemeny (FR-31), tidtaker (FR-32), utskrift (FR-33), organisering (FR-34), finne noe å lage (FR-35), import og eksport (FR-36), mobil (FR-37), deling (FR-38) og forside (FR-43). FR-39, FR-41 og FR-42 er kandidater, og FR-40 er «ikke nå».
+- FR-44 til FR-46 (lagt til 2026-12-11 etter klarhetssjekken, PRD §4.8): statistikk (FR-44), oversette engelske oppskrifter til norsk (FR-45) og egne bilder (FR-46).
 
 ### Ikke-funksjonelle krav
 
 - NFR-1: Kjøres lokalt etter README med Node.js og npm, uten databaseserver, betalte kontoer eller nøkler; kjerneflyten virker uten nøkkel.
 - NFR-2: Import testes mot lagrede testsider, forslag mot lagrede eksempelsvar; alle FR-8-eksempler er automatiske tester.
 - NFR-3: Henting avbrytes etter 10 s; skalering uten merkbar forsinkelse.
-- NFR-4: Nøkler bare i `.env` (ikke i git), `.env.example` uten ekte verdier; import bare http/https, størrelsesgrense, ingen skript, ingen ufiltrert HTML, lokale/interne adresser avvises.
+- NFR-4: Nøkler bare i `.env` (ikke i git), `.env.example` uten ekte verdier; import bare http/https, størrelsesgrense, ingen skript, ingen ufiltrert HTML, lokale/interne adresser avvises; fra Story 7.1 grense for innloggingsforsøk, trygg omdirigering og sikkerhetshoder.
 - NFR-5: Fra 360 px til desktop; lesbar på kjøkkenbenken; WCAG 2.1 AA-kontrast, tastatur, etiketter.
 - NFR-6: Grensesnitt, meldinger og forslag på norsk bokmål.
-- NFR-7: Ingen personopplysninger; kilde vises alltid; ingen bilder fra kilden.
+- NFR-7: Ingen personopplysninger utover e-post og passord-hash; kilde vises alltid; ingen bilder fra kilden; egne bilder uten EXIF og bare for eier og de eieren deler med.
+- NFR-8: Grenser for språkmodellen (20 s for forslag, 40 s for oversettelse, 10 kall i minuttet).
+- NFR-9: Det eneste som lagres i nettleseren, er den sist sette handlelisten.
 
 ### Tilleggskrav fra arkitekturen
 
@@ -68,8 +72,8 @@ Dette dokumentet deler kravene fra PRD, UX (DESIGN.md og EXPERIENCE.md) og arkit
 ### UX-designkrav
 
 - UX-DR1: Designtokens fra DESIGN.md som CSS-variabler i `src/styles/tokens.css`, lys og mørk palett som følger `prefers-color-scheme`; ingen hardkodede farger i komponenter.
-- UX-DR2: Typografi: Georgia for tittel (28 px) og overskrifter (20 px), systemfont 17 px brødtekst, halvfete tabulære tall for mengder, etiketter 12 px store bokstaver, meta 14 px.
-- UX-DR3: Toppmeny (Importer, Samlingen, Mapper, Favoritter) med aktiv markering; under 768 px logo på egen linje og menyen fordelt over bredden; punkter minst 44 px høye.
+- UX-DR2 (erstattet av `DESIGN.md` i Story 7.3: Young Serif og Inter): Typografi: Georgia for tittel (28 px) og overskrifter (20 px), systemfont 17 px brødtekst, halvfete tabulære tall for mengder, etiketter 12 px store bokstaver, meta 14 px.
+- UX-DR3 (erstattet: seks menypunkter og forbokstav for kontoen, se `EXPERIENCE.md` og Story 7.7): Toppmeny (Importer, Samlingen, Mapper, Favoritter) med aktiv markering; under 768 px logo på egen linje og menyen fordelt over bredden; punkter minst 44 px høye.
 - UX-DR4: Porsjonsvelger: «Antall porsjoner», runde −/+ (44 px), tall i Georgia 24 px, «oppr. N · endre», «Tilbakestill til N», feilmelding under feltet ved ugyldig verdi.
 - UX-DR5: Ingredienslinje: mengde i egen kolonne, navn, «ca.»-merke i aksentfarge, utolkbare linjer i kursiv dempet tekst; ingrediensseksjoner som etiketter.
 - UX-DR6: Avkrysning: ekte avkrysningsboks med etikett, trykk på hele linjen, gjennomstreking og dempet tekst når krysset av; også for steg.
@@ -106,7 +110,9 @@ Dette dokumentet deler kravene fra PRD, UX (DESIGN.md og EXPERIENCE.md) og arkit
 - FR-17: Epic 1 – avkrysning under matlaging
 - FR-18: Epic 3 – redigere en oppskrift
 - FR-19–FR-27: Epic 5 – versjon 2
-- FR-28–FR-39: Epic 6 – videre utvikling
+- FR-28–FR-38, FR-43: Epic 6 – videre utvikling
+- FR-44, FR-45: Epic 6 – statistikk og oversettelse
+- FR-46: Epic 7 – egne bilder
 
 ## Epic-liste
 
@@ -132,10 +138,11 @@ Brukeren får mer ut av oppskriftene sine: halve porsjoner, søk, kokemodus, val
 
 ### Epic 6: Videre utvikling (lagt til 2026-11-10)
 Flere funksjoner fra Majas ønskeliste: forslag i ingredienslisten, tid, notater, ukemeny, kjøkkenhjelp, organisering, import/eksport, mobil og deling, og glemt passord til slutt. Hver story legges inn her før den bygges.
-**Krav:** FR-28 til FR-39
+**Krav:** FR-28 til FR-38, FR-43, FR-44 og FR-45 (FR-39, glemt passord, er kandidat og ikke bygget)
 
-### Epic 7: Design (planlagt)
-Samlet designrunde etter at funksjonene er på plass: `DESIGN.md` og `EXPERIENCE.md` oppdateres først (BMAD UX), så kode.
+### Epic 7: Sikkerhet, design og tilgjengelighet
+Sikkerhetsgjennomgang, issues på GitHub, en samlet designrunde der `DESIGN.md` ble oppdatert først (BMAD UX) og deretter sidene, egne bilder og automatisk test av tilgjengelighet. Publisering (hosting) ble ikke gjort; det er ikke et krav.
+**Krav:** FR-46, NFR-4, NFR-5
 
 NFR og UX-DR dekkes i storiene som trenger dem. README oppdateres i siste story i hver epic.
 
@@ -1023,7 +1030,8 @@ slik at jeg finner oppskriften raskt og alltid starter med en tom liste.
 **Gitt** at jeg har valgt oppskrifter, endret porsjoner eller krysset av varer uten å lagre
 **Når** jeg går til en annen side og kommer tilbake
 **Så** er valgene, porsjonene, avkrysningene og søket nullstilt; lagrede avkrysninger for en uke og «Har hjemme» beholdes
-\n\n### Story 6.4g: Lagre handlelisten og knytte den til ukemenyen
+
+### Story 6.4g: Lagre handlelisten og knytte den til ukemenyen
 
 Som Ida,
 vil jeg lagre en handleliste og komme rett til handlelisten for gjeldende ukemeny,
@@ -1371,6 +1379,39 @@ slik at siden føles ferdig i hverdagen.
 **Gitt** at språkmodellen er opptatt
 **Så** får jeg enkle forslag og en forklaring i stedet for en feilmelding
 
+### Story 6.26b: rettinger (sak 011 og basisvarer)
+
+Som bruker
+vil jeg at «Lag konto» virker også rett etter at siden er åpnet, og at vann, salt og pepper ikke står som noe jeg mangler.
+
+**Gitt** at jeg åpner «Lag konto» og sender skjemaet med en gang
+**Så** kommer e-posten med (sak 011)
+
+**Gitt** en oppskrift med «vann», «salt» eller «pepper»
+**Så** regnes de verken som hjemme eller som mangler i «Hva kan jeg lage?», men «saltet smør» og «pepperrot» gjør det
+
+### Story 6.27b: sammensatte ord i «Hva kan jeg lage?»
+
+Som bruker
+vil jeg at «mel» hjemme passer til «hvetemel» og «maismel» i en oppskrift.
+
+**Gitt** at jeg har «mel» hjemme
+**Så** passer det til oppskriftsord som slutter på «mel», men ikke til «melis»
+
+**Gitt** at jeg har «melk», «olje» eller «sukker» hjemme
+**Så** passer det ikke til «kokosmelk», «olivenolje» eller «rørsukker»
+
+### Story 6.28b: stor forbokstav i ingredienser og steg
+
+Som bruker
+vil jeg at ingredienser og hver setning i stegene begynner med stor bokstav.
+
+**Gitt** ingrediensen «2 dl melk» og steget «rør godt. la hvile.»
+**Så** vises «2 dl Melk» og «Rør godt. La hvile.», også på oppskrifter som er lagret fra før
+
+**Gitt** forkortelser som «ca.» og tall som «1.5 dl»
+**Så** får ordet etter ikke stor bokstav, og tallet står urørt
+
 ### Story 6.29b–6.31b: samme navn overalt, angre på mapper, egne snarveier
 
 Som bruker
@@ -1407,6 +1448,17 @@ vil jeg la antall porsjoner stå tomt og skrive hva oppskriften gir, og dele «S
 **Gitt** at jeg skriver «Glasur:» på en egen linje i stegene
 **Så** vises stegene etter den som egen del med overskrift, nummerert fra 1
 
+### Story 6.35b: «Hentet fra …» i kildelinjen
+
+Som bruker
+vil jeg se hvor oppskriften kommer fra.
+
+**Gitt** en importert oppskrift fra Tine
+**Så** står det «Hentet fra Tine» øverst, som lenke til originalen i ny fane
+
+**Gitt** en oppskrift jeg har skrevet selv
+**Så** står det fortsatt «Lagt inn selv»
+
 ### Story 6.36b: oversette engelske oppskrifter til norsk
 
 Som bruker
@@ -1432,7 +1484,7 @@ vil jeg at handlelisten og ukemenyen bruker den norske versjonen når jeg har sl
 **Gitt** at jeg bytter tilbake til «Original»
 **Så** er originalens ingredienser og tittel brukt igjen
 
-## Epic 7: Sikkerhet og publisering
+## Epic 7: Sikkerhet, design og tilgjengelighet
 
 Appen skal være trygg nok til å få en offentlig adresse.
 

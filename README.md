@@ -141,7 +141,7 @@ Kravene står i PRD §4.7 (FR-28–FR-43), med status på hvert krav i PRD §4.0
 - **Oversett til norsk (6.36b):** engelske oppskrifter kan oversettes til norsk med språkmodellen (krever `LLM_API_KEY`). Den norske versjonen lagres, og du bytter mellom «Original» og «Norsk». Originalen endres aldri.
 - **Norsk i handleliste og ukemeny (6.37b):** når den norske versjonen er slått på, bruker handlelisten og «Hva kan jeg lage?» de norske ingrediensene, og ukemenyen den norske tittelen.
 
-### Epic 7: Sikkerhet og publisering
+### Epic 7: Sikkerhet, design og tilgjengelighet
 
 Skjermbildene i denne fila er tatt etter designrunden (7.3–7.10).
 

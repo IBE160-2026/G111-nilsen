@@ -2,7 +2,7 @@
 title: RecipeMate
 status: active
 created: 2026-11-04
-updated: 2026-11-12
+updated: 2026-12-11
 ---
 
 # PRD: RecipeMate
@@ -11,9 +11,11 @@ updated: 2026-11-12
 
 Denne PRD-en beskriver hva første versjon (v1) av RecipeMate skal gjøre, og (§4.6, lagt til 2026-11-10) hva versjon 2 la til; se `sprint-change-proposal-2026-11-10.md`. Den bygger på `product-brief.md`, `_bmad-output/planning-artifacts/research-og-avklaringer.md` og tilbakemeldingen på briefen (`tilbakemelding-product-brief.md`), og er grunnlaget for UX, arkitektur, epics og stories. Begrepene i §3 brukes likt i alle senere dokumenter. Krav har faste ID-er (FR-n, NFR-n, UJ-n, SM-n) som stories, tester og commits kan vise til. Tekniske valg og begrunnelser står i `addendum.md`. Antakelser er merket `[ANTAKELSE]` og samlet i §10.
 
-Dokumentet dekker nå v1 (§4.1–§4.5), versjon 2 (§4.6) og Epic 6 (§4.7). §4.0 er oversikten over alle krav med status: **Bygget** (forpliktet og i appen), **Kandidat** (bygges bare hvis tid) og **Ikke nå** (bevisst utsatt). Et krav som er bygget, har testbare konsekvenser. Et krav som er kandidat, har det ikke før det prioriteres.
+Dokumentet dekker nå v1 (§4.1–§4.5), versjon 2 (§4.6), Epic 6 (§4.7) og det som ble bygget etter 12. november (§4.8). §4.0 er oversikten over alle krav med status: **Bygget** (forpliktet og i appen), **Kandidat** (bygges bare hvis tid) og **Ikke nå** (bevisst utsatt). Et krav som er bygget, har testbare konsekvenser. Et krav som er kandidat, har det ikke før det prioriteres.
 
 Revidert 2026-11-12 etter formativ tilbakemelding fra faglærer (`tilbakemelding-prd.md`). Hva som er endret, og svar på refleksjonsspørsmålene, står i `svar-paa-tilbakemelding-prd.md`.
+
+Revidert 2026-12-11 etter klarhetssjekken (`implementation-readiness.md`): statistikk, oversettelse og egne bilder var bygget uten krav. De står nå som FR-44–FR-46 i §4.8, skrevet ut fra det som er bygget og testet, og NFR-4, NFR-7 og NFR-8 er utvidet. Kravene er altså skrevet i etterkant, ikke før byggingen.
 
 ## 1. Visjon
 
@@ -78,6 +80,9 @@ Målet er at veien fra lenke til en tilpasset, lagret oppskrift tar under et min
 - **Ukemeny** — Oppskrifter lagt på dager i en uke, som gir handlelisten for uka (FR-31).
 - **Enkle forslag** — Forslag laget av faste regler uten språkmodell, merket som enkle i grensesnittet (FR-25).
 - **Delt samling** — En annen kontos samling som eieren har invitert brukeren til å se. Bare lesing (FR-38).
+- **Statistikk** — Oversikt over samlingen og hva som er laget, regnet ut av det som allerede lagres (FR-44).
+- **Norsk versjon** — En lagret oversettelse av en engelsk oppskrift. Originalen endres aldri (FR-45).
+- **Eget bilde** — Et bilde brukeren har lastet opp av retten. Aldri et bilde fra kilden (FR-46).
 
 ## 4. Funksjoner
 
@@ -114,6 +119,9 @@ Alle funksjonelle krav, med hvor de står og hva de er forpliktet til. **Bygget*
 | FR-37 | Installerbar app og handleliste uten nett | 4.7 | Bygget |
 | FR-38 | Deling av samlingen med en annen konto | 4.7 | Bygget |
 | FR-43 | Forside | 4.7 | Bygget |
+| FR-44 | Statistikk | 4.8 | Bygget |
+| FR-45 | Oversette engelske oppskrifter til norsk | 4.8 | Bygget |
+| FR-46 | Egne bilder | 4.8 | Bygget |
 | FR-39 | Glemt passord | 4.7 | Kandidat |
 | FR-41 | Offentlig lenke til én oppskrift | 4.7 | Kandidat |
 | FR-42 | Delt handleliste i husstanden | 4.7 | Kandidat |
@@ -506,17 +514,48 @@ Forsiden forklarer hva appen gjør og viser veien videre til import, oppskrifter
 
 - **FR-40 Stemmestyring i kokemodus:** «neste» og «forrige» med stemmen. Utsatt 2026-11-12: avhenger av hva nettleseren støtter, og er vanskelig å teste automatisk. Tidtakeren (FR-32) dekker det viktigste behovet om å slippe å ta på skjermen med skitne hender.
 
+### 4.8 Lagt til etter 12. november (Epic 6 og 7, skrevet inn 2026-12-11)
+
+**Beskrivelse:** Tre funksjoner ble bygget etter at PRD-en sist ble revidert. Kravene under er skrevet ut fra specene og testene, slik at alt som er bygget, kan spores til et krav. Hver har konsekvenser som er automatiske tester.
+
+#### FR-44: Statistikk
+Brukeren ser en oversikt over samlingen sin: hvor mye som er laget, hva som lages oftest, og hva som aldri blir laget. Alt regnes ut av det som allerede lagres. (Story 6.20b, 6.21b, 6.22b–6.24b)
+
+**Konsekvenser (testbare):**
+- Nøkkeltallene er antall oppskrifter, ganger laget til sammen, favoritter og planlagte middager, og snittvurdering og snittid vises med én desimal og hele minutter. Uten verdier vises ingen snitt.
+- «Laget oftest», «Sist laget» og «Best vurdert» viser høyst fem oppskrifter, og like verdier sorteres på tittel.
+- Perioden kan velges: siste 30 dager, i år (fra nyttårsnatt i norsk tid) eller alt. Hvert trykk på «Laget i dag» logges, og «Angre» fjerner det siste.
+- Statistikken viser bare brukerens egen samling, og uten oppskrifter vises en tom-tilstand med vei videre.
+
+#### FR-45: Oversette engelske oppskrifter til norsk
+En oppskrift som ser engelsk ut, kan vises på norsk. Oversettelsen gjøres av språkmodellen, lagres, og originalen endres aldri. (Story 6.36b, 6.37b)
+
+**Konsekvenser (testbare):**
+- «Oversett til norsk» vises bare på oppskrifter som ser engelske ut og som brukeren kan endre. Uten nøkkel sier knappen at oversettelse ikke er slått på; det finnes bevisst ingen falsk oversettelse.
+- Et svar med et annet antall ingredienser eller steg enn originalen avvises, og originalen vises som før.
+- Brukeren kan bytte mellom «Original» og «Norsk» uten nytt kall. Endres oppskriften etterpå, vises originalen til den oversettes på nytt.
+- Når den norske versjonen er slått på, bruker handlelisten, «Hva kan jeg lage?» og ukemenyen den norske tittelen og de norske ingrediensene, og mengdene skaleres som ellers.
+
+#### FR-46: Egne bilder
+Brukeren kan laste opp et bilde av retten. Bildet vises øverst på oppskriften og som et lite bilde på kortet. Bilder fra kildesidene lagres fortsatt aldri (NFR-7). (Story 7.5, 7.6)
+
+**Konsekvenser (testbare):**
+- JPG, PNG og WebP opptil 10 MB godtas; typen avgjøres av innholdet, ikke filnavnet. Andre filer gir en norsk melding og lagrer ingenting.
+- Bildet gjøres mindre (lengste side 1600 px), lagres som WebP, og EXIF-data som GPS-posisjon fjernes. Kortet får et utsnitt på 240 × 180 px.
+- Bildet kan bare ses av eieren og de eieren deler samlingen med; alle andre får «finnes ikke».
+- Bildet kan byttes og fjernes. Det følger med til «Nylig slettet», men ikke i sikkerhetskopien. Bilder ingen oppskrift bruker lenger, ryddes bort.
+
 ## 5. Tverrgående krav (NFR)
 
 - **NFR-1 Kjørbarhet:** Appen kan installeres og startes lokalt etter README med Node.js og npm, uten egen databaseserver, betalte kontoer eller nøkler. Hele kjerneflyten (import, visning, skalering, lagring, mapper, favoritter) virker uten nøkkel. Kontoer (FR-27) er lokale i appen og krever ingen ekstern tjeneste.
 - **NFR-2 Testbarhet:** Import testes mot lagrede testsider i `test/fixtures/`, ikke mot nettet. Forslag testes mot lagrede eksempelsvar. Alle eksemplene i FR-8 er automatiske tester.
 - **NFR-3 Ytelse:** Henting av en kilde avbrytes etter 10 sekunder, og svar over 2 MB avvises. Skalering oppdateres uten merkbar forsinkelse. Grensene for språkmodellen står i NFR-8.
-- **NFR-4 Sikkerhet:** Nøkler ligger bare i `.env`, som ikke versjoneres; `.env.example` følger med uten ekte verdier. Import henter bare http/https-adresser, begrenser størrelse på svaret, kjører ikke skript fra kilden og viser ikke HTML fra kilden ufiltrert. Adresser til lokal maskin og interne nett avvises `[ANTAKELSE: viktig selv om appen kjøres lokalt]`.
+- **NFR-4 Sikkerhet:** Nøkler ligger bare i `.env`, som ikke versjoneres; `.env.example` følger med uten ekte verdier. Import henter bare http/https-adresser, begrenser størrelse på svaret, kjører ikke skript fra kilden og viser ikke HTML fra kilden ufiltrert. Adresser til lokal maskin og interne nett avvises `[ANTAKELSE: viktig selv om appen kjøres lokalt]`. Fra Story 7.1: 10 feil passord per e-post eller 30 innloggingsforsøk per klient i løpet av 15 minutter gir en pause, og høyst 10 nye kontoer per klient i timen. Omdirigering etter innlogging går bare til sider i appen, og appen sender sikkerhetshoder mot innramming og filtype-gjetting. Opplastede bilder sjekkes på innhold og størrelse (FR-46).
 - **NFR-5 Tilgjengelighet og design:** Fungerer fra 360 px bredde (mobil) til desktop. Lesbar tekststørrelse på kjøkkenbenken. Kontrast etter WCAG 2.1 AA, alle handlinger kan nås med tastatur, og alle skjemafelt har etiketter.
 - **NFR-6 Språk:** Grensesnitt, meldinger og forslag er på norsk (bokmål).
-- **NFR-8 Grenser for språkmodellen (lagt til 2026-11-12):** Et kall til språkmodellen avbrytes etter 20 sekunder, og en feil eller et tidsavbrudd gir en norsk melding mens resten av oppskriften virker (FR-10). Maks 10 kall per minutt per app-prosess; over grensen får brukeren den samme norske meldingen som ved andre feil (FR-10), og oppskriften virker som før. Oppskriften som sendes, kuttes ved 8000 tegn, og svaret begrenses til 700 tokens. Standardmodellen er det billigste nivået hos leverandøren (`claude-haiku-5-5`); modellen kan byttes med `LLM_MODEL`. Kostnaden i testing er null: alle automatiske tester og ende-til-ende-tester kjører uten nøkkel mot lagrede svar (NFR-2), og funksjonen testes mot ekte modell bare manuelt.
+- **NFR-8 Grenser for språkmodellen (lagt til 2026-11-12):** Et kall til språkmodellen avbrytes etter 20 sekunder, og en feil eller et tidsavbrudd gir en norsk melding mens resten av oppskriften virker (FR-10). Maks 10 kall per minutt per app-prosess; over grensen får brukeren den samme norske meldingen som ved andre feil (FR-10), og oppskriften virker som før. Oppskriften som sendes, kuttes ved 8000 tegn, og svaret begrenses til 700 tokens. Standardmodellen er det billigste nivået hos leverandøren (`claude-haiku-5-5`); modellen kan byttes med `LLM_MODEL`. Oversettelse (FR-45) bruker samme nøkkel og modell, med frist 40 sekunder og samme grense på 10 kall per minutt. Kostnaden i testing er null: alle automatiske tester og ende-til-ende-tester kjører uten nøkkel mot lagrede svar (NFR-2), og funksjonen testes mot ekte modell bare manuelt.
 - **NFR-9 Lagring i nettleseren (lagt til 2026-11-12):** Det eneste som lagres i nettleseren, er den sist sette handlelisten (FR-37), og den slettes ved utlogging. Service workeren lagrer bare statiske filer og siden «Du er frakoblet», aldri oppskrifter eller svar fra serveren.
-- **NFR-7 Personvern og opphavsrett:** Ingen personopplysninger samles inn i v1. Fra versjon 2 lagres bare e-post og en hash av passordet (aldri passordet), lokalt i databasen. Oppskrifter er til personlig bruk, viser alltid kilde og lagrer ikke bilder fra kilden.
+- **NFR-7 Personvern og opphavsrett:** Ingen personopplysninger samles inn i v1. Fra versjon 2 lagres bare e-post og en hash av passordet (aldri passordet), lokalt i databasen. Oppskrifter er til personlig bruk, viser alltid kilde og lagrer ikke bilder fra kilden. Egne bilder (FR-46) lagres lokalt uten EXIF-data og vises bare for eieren og de eieren deler med.
 
 ## 6. Ikke-mål
 

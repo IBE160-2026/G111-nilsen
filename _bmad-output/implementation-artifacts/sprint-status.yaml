@@ -5,7 +5,7 @@
 # Tidsstempler: MM-DD-YYYY HH:MM.
 
 generated: 12-11-2026 19:00
-last_updated: 12-11-2026 19:00
+last_updated: 12-11-2026 19:30
 project: RecipeMate
 project_key: NOKEY
 tracking_system: file-system
@@ -163,15 +163,15 @@ action_items:
     action: "A8 Legg storien inn i epics.md før den bygges, og del store storier"
     owner: "Maja og Claude"
     status: in-progress
-    note: "Fulgt for de fleste storiene; fem specer mangler egen overskrift i epics.md (se E6-A1)."
+    note: "Fulgt for de fleste storiene; de fem som manglet i epics.md er lagt inn (E6-A1)."
   - epic: 6
     action: "E6-A1 Legg inn manglende stories i epics.md (6.4g, 6.26b–6.28b, 6.35b)"
     owner: "Claude"
-    status: open
+    status: done
   - epic: 6
     action: "E6-A2 Nye krav i PRD for statistikk og oversettelse, og PRD-status oppdatert"
     owner: "Claude"
-    status: open
+    status: done
   - epic: 6
     action: "E6-A3 Test oversettelse med ekte LLM_API_KEY"
     owner: "Maja"
@@ -180,11 +180,11 @@ action_items:
   - epic: 7
     action: "E7-A1 Krav i PRD for egne bilder, og arkitekturen oppdatert (bilder, oversettelse, innloggingsgrense, sikkerhetshoder)"
     owner: "Claude"
-    status: open
+    status: done
   - epic: 7
     action: "E7-A2 EXPERIENCE.md oppdatert etter den nye designen, og riktig navn på Epic 7 i epiclista"
     owner: "Claude"
-    status: open
+    status: done
   - epic: 7
     action: "E7-A3 Bildeopplasting og appikon på ekte iPhone, VoiceOver og 200 % tekst"
     owner: "Maja"
