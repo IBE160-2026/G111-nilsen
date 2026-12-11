@@ -10,7 +10,7 @@ Repoet inneholder applikasjonen og dokumentasjon av utvikling, testing og kvalit
 
 ## Om appen
 
-**RecipeMate** er en matlagingsassistent for oppskrifter fra nettet. Du limer inn en lenke (eller skriver inn oppskriften selv), og appen viser oppskriften i et fast og ryddig format der du kan velge antall porsjoner, slik at alle mengder regnes om med en gang. Oppskrifter kan lagres i Oppskrifter, i mapper og som favoritter.
+**RecipeMate** er en matlagingsassistent for oppskrifter fra nettet. Du limer inn en lenke (eller skriver inn oppskriften selv), og appen viser oppskriften i et fast og ryddig format der du kan velge antall porsjoner, slik at alle mengder regnes om med en gang. Oppskrifter kan lagres i Oppskrifter, i mapper og som favoritter, legges på dagene i en ukemeny og bli til én handleliste for hele uka. Hele oversikten over alt appen kan, står i [product brief](product-brief.md).
 
 ![Oppskriftssiden i RecipeMate: «Amerikanske pannekaker» skalert fra 4 til 6 porsjoner, med et valgt forslag merket inne i steget](docs/skjermbilde-oppskrift.png)
 
@@ -21,11 +21,15 @@ Repoet inneholder applikasjonen og dokumentasjon av utvikling, testing og kvalit
 - Importerer en oppskrift fra en lenke (JSON-LD på siden), eller du skriver den inn selv.
 - Viser den i fast format og regner om alle mengder når du velger antall porsjoner.
 - Lagrer oppskriftene på kontoen din (e-post og passord), i mapper og som favoritter, og du kan krysse av under matlaging.
+- Planlegger uka (ukemeny) og lager én sammenslått handleliste, med «Har hjemme» og avkrysning som virker uten nett.
+- Har kokemodus med ett steg om gangen i stor tekst og tidtakere fra tidene i stegene.
+- Lar deg laste opp egne bilder av retten, sette merkelapper, stjerner og notater, og se statistikk over hva du lager.
+- Lar deg dele samlingen med andre kontoer, og ta sikkerhetskopi som fil.
 - Gir 1–3 forslag til hvordan retten kan bli bedre. Uten nøkkel er det enkle forslag laget av regler ut fra ingrediensene og stegene (merket «Enkle forslag»); med nøkkel lager en språkmodell forslag til akkurat denne oppskriften. Forslag du tar i bruk lagres med oppskriften og vises i ingredienslisten eller ved riktig steg, merket «Forslag» (også i kokemodus og handlelisten); originalen endres ikke, og «Fjern» tar dem bort igjen.
 
 Å hente, vise og skalere oppskrifter virker uten konto; å lagre, mapper, favoritter og handleliste krever innlogging (se «Kontoer»). Ingenting krever nøkkel eller nett unntatt språkmodellen (importen kan kjøres mot lagrede sider, se «Importere fra lenke»).
 
-**Status:** versjon 1 (Epic 1–4), versjon 2 (Epic 5) og det meste av Epic 6 er bygget, se «Hva appen inneholder». Hva som er forpliktet, hva som er kandidat og hva som er utsatt, står i PRD §4.0. Åpne saker står i [`issues/`](issues/README.md) og i `_bmad-output/implementation-artifacts/deferred-work.md`.
+**Status:** Epic 1–7 er bygget: versjon 1 (Epic 1–4), versjon 2 (Epic 5), videre utvikling (Epic 6) og sikkerhet og ny design (Epic 7), se «Hva appen inneholder». Hva som er forpliktet, hva som er kandidat og hva som er utsatt, står i PRD §4.0. Åpne saker står i [`issues/`](issues/README.md) og i `_bmad-output/implementation-artifacts/deferred-work.md`.
 
 ## Innhold
 
@@ -37,7 +41,7 @@ Repoet inneholder applikasjonen og dokumentasjon av utvikling, testing og kvalit
 
 ## Hva appen inneholder
 
-Appen er bygget i seks epics, én story om gangen. Hver story har en spec i `_bmad-output/implementation-artifacts/` og står i [`epics.md`](_bmad-output/planning-artifacts/epics.md).
+Appen er bygget i sju epics, én story om gangen. Hver story har en spec i `_bmad-output/implementation-artifacts/` og står i [`epics.md`](_bmad-output/planning-artifacts/epics.md).
 
 ### Epic 1: Les og skaler en oppskrift
 
@@ -78,7 +82,7 @@ Versjon 2 (Epic 5) kom etter at v1 var levert. Endringene i planen står i [`spr
 
 Handlelisten slår sammen like varer fra flere oppskrifter («5 gulrøtter» fra to retter) og viser hvilke oppskrifter hver vare hører til.
 
-![Kokemodus på mobil: ett steg om gangen i stor tekst, ingrediensene steget bruker, og «Start tidtaker: 5 min»](docs/skjermbilde-kokemodus-mobil.png)
+![Kokemodus på mobil: ett steg om gangen i stor tekst, ingrediensene steget bruker, og «Start tidtaker: 15 min»](docs/skjermbilde-kokemodus-mobil.png)
 
 - **Halve porsjoner og glidebryter (5.1, 5.3):** 0,5–50 porsjoner i halve steg med «+ ½», feltet («4,5») eller glidebryteren.
 - **Søk og filtrering (5.2):** søk i tittel, kilde, mappe og ingredienser på Oppskrifter, med «Bare favoritter» og mappevalg.
@@ -95,9 +99,9 @@ Kravene står i PRD §4.7 (FR-28–FR-43), med status på hvert krav i PRD §4.0
 
 ![Oppskrifter: kort med kilde, mappe, stjerner, tid og merkelapper, med søk, filter og «Sorter etter»](docs/skjermbilde-oppskrifter.png)
 
-![Ukemeny: oppskrifter lagt på dagene i uke 46, med antall porsjoner per dag](docs/skjermbilde-ukemeny.png)
+![Ukemeny: oppskrifter lagt på dagene i uka, med antall porsjoner per dag](docs/skjermbilde-ukemeny.png)
 
-![«Hva kan jeg lage?»: det du har hjemme øverst, og oppskriftene gruppert i «Kan lages nå» og «Mangler flere ting»](docs/skjermbilde-hva-kan-jeg-lage.png)
+![«Hva kan jeg lage?»: det du har hjemme øverst, og oppskriftene gruppert etter hvor mye som mangler](docs/skjermbilde-hva-kan-jeg-lage.png)
 
 - **Ingrediensforslag i listen (6.1):** et forslag som innfører en ingrediens, gir også en linje i ingredienslisten.
 - **Tid (6.2):** total tid hentes fra kilden eller skrives inn selv, og vises ved hjertet og på kortene. «Hent tid fra kilden» for eldre importer.
@@ -139,18 +143,20 @@ Kravene står i PRD §4.7 (FR-28–FR-43), med status på hvert krav i PRD §4.0
 
 ### Epic 7: Sikkerhet og publisering
 
+Skjermbildene i denne fila er tatt etter designrunden (7.3–7.10).
+
 - **Sikkerhetsgjennomgang (7.1):** hele appen er gått gjennom for sikkerhet; oversikten står i [`docs/sikkerhet.md`](docs/sikkerhet.md). Rettet: åpen omdirigering etter innlogging (issue 012), grense for innloggingsforsøk (issue 014), sikkerhetshoder mot innramming og filtype-gjetting, og import av sikkerhetskopier over 1 MB (issue 013).
+- **Issues på GitHub (7.2):** sakene i `issues/` vises også under «Issues» på GitHub, og holdes oppdatert automatisk ved push.
 - **Nytt designsystem (7.3):** retningen «nordisk matbok»: lys grå bunn, hvite flater, furugrønn aksent og sennepsgul markering, i lys og mørk modus. Oppskriftsnavn og overskrifter står i Young Serif, resten i Inter. Skriftfilene ligger i `src/fonts` (SIL Open Font License), så appen bygger uten nett. Fargene er definert i `DESIGN.md` og `src/styles/tokens.css`, og alle tekstfarger er sjekket mot WCAG-kontrastkravene.
 - **Ny oppskriftsside (7.4):** bildet øverst, stor tittel og infolinje, og en samlet verktøylinje med Kokemodus som hovedknapp (Rediger, bilde, og «Mer» med Lag egen variant og Skriv ut). Porsjonsvelgeren står i ingredienskortet, valget av mål nederst i det. Deloverskrifter som «Deig» og «Fyll» er markert i sennepsgult, og stegene har store nummer. På stor skjerm står ingrediensene til venstre og stegene til høyre, med vurdering, merkelapper og notater på en egen rad under.
-- **Appikoner og finpuss (7.10):** nye grønne ikoner (hjemskjerm, favicon) med «R» i overskriftsfonten, og runde knapper og hvite felt i innlogging, ny konto og «Legg inn selv».
-- **Handleliste og Ukemeny (7.9):** lesbare hovedknapper i mørk modus, titler i overskriftsfonten og felt og knapper i samme form som resten av appen.
-- **Forsiden og Importer (7.8):** samme overskriftsfont, farger og runde knapper som resten av appen, også i mørk modus.
-- **Oppskrifter-siden og toppmenyen (7.7):** ved tittelen står Hva kan jeg lage?, Middagsforslag og Lag handleliste som knapper, og Statistikk, Deling og Nylig slettet i «Mer». Nedtrekkslistene har samme utseende i alle nettlesere. I toppmenyen står en rund forbokstav i stedet for hele e-posten (e-posten vises når man holder over og leses opp av skjermlesere).
 - **Egne bilder (7.5):** på en lagret oppskrift kan du laste opp et bilde av retten (JPG, PNG eller WebP, opptil 10 MB); det vises øverst på oppskriftssiden. Serveren sjekker hva fila faktisk er, gjør bildet mindre (lengste side 1600 px), lagrer det som WebP og fjerner skjulte data som GPS-posisjon. Bare du og de du deler samlingen med kan se bildet. Bilder fra kildesidene brukes ikke (NFR-7). Bildene ligger i `data/bilder` (eller `PHOTO_DIR`), og filer ingen oppskrift bruker lenger ryddes bort automatisk.
 - **Lite bilde på kortene (7.6):** har oppskriften et eget bilde, står et lite utsnitt (4:3, laget ved behov) like høyt som teksten mellom tittelen og hjertet i Oppskrifter, mapper og Favoritter.
-- **Issues på GitHub (7.2):** sakene i `issues/` vises også under «Issues» på GitHub, og holdes oppdatert automatisk ved push.
+- **Oppskrifter-siden og toppmenyen (7.7):** ved tittelen står Hva kan jeg lage?, Middagsforslag og Lag handleliste som knapper, og Statistikk, Deling og Nylig slettet i «Mer». Nedtrekkslistene har samme utseende i alle nettlesere. I toppmenyen står en rund forbokstav i stedet for hele e-posten (e-posten vises når man holder over og leses opp av skjermlesere).
+- **Forsiden og Importer (7.8):** samme overskriftsfont, farger og runde knapper som resten av appen, også i mørk modus.
+- **Handleliste og Ukemeny (7.9):** lesbare hovedknapper i mørk modus, titler i overskriftsfonten og felt og knapper i samme form som resten av appen.
+- **Appikoner og finpuss (7.10):** nye grønne ikoner (hjemskjerm, favicon) med «R» i overskriftsfonten, og runde knapper og hvite felt i innlogging, ny konto og «Legg inn selv».
 
-Ikke bygget ennå: offentlig lenke til én oppskrift, glemt passord og delt handleliste (kandidater), og stemmestyring i kokemodus (utsatt). Designrunden tas samlet til slutt.
+Ikke bygget ennå: offentlig lenke til én oppskrift, glemt passord og delt handleliste (kandidater), og stemmestyring i kokemodus (utsatt).
 
 ## Komme i gang
 
@@ -224,7 +230,7 @@ Menypunktet og overskriften heter «Oppskrifter». Adressen er fortsatt `/oppskr
 «Legg inn selv» lagrer oppskriften rett i samlingen: `savedAt` settes til lagringstidspunktet. Oppskrifter-siden (`/oppskrifter`) viser alle oppskrifter med `savedAt` satt som kort med tittel og kilde (kildenavn, ellers vertsnavnet fra lenken, ellers «Lagt inn selv»), sist lagret først. Hele kortet er én lenke til oppskriften. Er samlingen tom, vises en forklaring med knappene «Legg inn selv» og «Importer din første oppskrift».
 
 - En datamigrasjon (`drizzle/0001_move_manual_recipes_to_collection.sql`) legger manuelle oppskrifter som ble lagret før denne storyen (uten kilde-lenke) inn i samlingen. Den kjøres automatisk, endrer ikke skjemaet og er trygg å kjøre på nytt.
-- Rekkefølgen er «sist lagret først». Redigering endrer ikke `savedAt`, så plasseringen i listen er den samme. Sporing av «sist åpnet», sidedeling og søk er utsatt.
+- Standardrekkefølgen er «sist lagret først». Redigering endrer ikke `savedAt`, så plasseringen i listen er den samme. Søk og filter (Story 5.2, 6.7) og «Sorter etter» (Story 6.9) står over kortene. Sporing av «sist åpnet» og sidedeling er ikke med.
 - Siden leser databasen inne i `Suspense` etter `connection()`, og en databasefeil vises av `error.tsx` i stedet for en tom samling.
 - Koden ligger i `src/app/oppskrifter/`, `RecipeCard.tsx`, `listCollection` i `src/server/services/recipe-service.ts` og `listSavedRecipes` i `src/server/db/repositories/recipe-repository.ts`.
 
@@ -236,12 +242,12 @@ På oppskriftssiden er hver ingredienslinje og hvert steg en avkrysningsboks. Tr
 - Avkrysningen påvirker ikke skaleringen og består når du endrer antall porsjoner eller trykker «Tilbakestill til N».
 - Når du forlater oppskriften eller åpner «Rediger» og går tilbake, er alt tomt igjen. Next.js med Cache Components skjuler en side i stedet for å fjerne den, så `useCheckedSet` (`src/components/use-checked-set.ts`) tømmer avkrysningene i en `useLayoutEffect`-opprydding.
 - Ingredienser og steg har hvert sitt sett av id-er, så en ingrediens og et steg med samme id aldri påvirker hverandre.
-- Ved 1 og 50 porsjoner er −/+ merket med `aria-disabled` i stedet for `disabled`. Knappen beholder tastaturfokus, og et trykk gjør ingenting.
+- Ved laveste og høyeste antall (0,5 og 50) er −/+ merket med `aria-disabled` i stedet for `disabled`. Knappen beholder tastaturfokus, og et trykk gjør ingenting.
 - Koden ligger i `CheckRow.tsx` (rad, boks og hake med CSS), `IngredientList.tsx` og `StepList.tsx`. Fargene og størrelsene kommer fra `src/styles/tokens.css`.
 
 ### Lagre, slette og rydde
 
-Nederst på oppskriftssiden står en lagre-linje som følger med når du ruller. Er oppskriften ikke i samlingen (`savedAt` er `null`), står det «Lagre». Etter lagring sier «Lagret.» fra i tre sekunder (skjermleseren leser det opp), og linjen viser «Slett». «Slett» åpner dialogen «Slette oppskriften?» med «Avbryt» som startfokus; bekrefter du, slettes oppskriften med ingredienser og steg, og du sendes til Samlingen. «Avbryt» eller Escape lukker dialogen uten å endre noe, og fokus går tilbake til «Slett».
+Nederst på oppskriftssiden står en lagre-linje som følger med når du ruller. Er oppskriften ikke i samlingen (`savedAt` er `null`), står det «Lagre». Etter lagring sier «Lagret.» fra i tre sekunder (skjermleseren leser det opp), og linjen viser «Slett». «Slett» åpner dialogen «Slette oppskriften?» med «Avbryt» som startfokus; bekrefter du, flyttes oppskriften til «Nylig slettet» i 7 dager, og du sendes til Oppskrifter med en «Angre»-knapp (Story 6.11). «Avbryt» eller Escape lukker dialogen uten å endre noe, og fokus går tilbake til «Slett».
 
 - **Sist valgte antall:** for en lagret oppskrift huskes antall porsjoner ved hver endring (også «Tilbakestill»), og siden åpnes med sist valgte antall, også etter omstart. Skaleringen regner fortsatt fra originalmengdene. Et antall som velges før «Lagre» sendes med når oppskriften lagres (issue 009). Valgt antall og lagring i samlingen endrer ikke `updatedAt`, så avkrysningen står. Avkrysning lagres fortsatt aldri.
 - **Opprydding:** oppskrifter som aldri ble lagret i samlingen og er eldre enn et døgn slettes (med ingredienser og steg) når appen starter og deretter hver time mens den kjører (`src/instrumentation.ts`). Lagrede oppskrifter slettes aldri av dette, og rydding skjer ikke når en side vises.
@@ -266,7 +272,7 @@ Hver oppskrift i samlingen har et hjerte. Trykk på hjertet for å markere eller
 
 - **Favoritter-siden** (`/favoritter`) viser favorittene som kort i samme rutenett som Oppskrifter, sist lagret først, med mappenavnet i meta. Uten favoritter vises en tom-tilstand med «Gå til oppskriftene». Avmarkerer du en favoritt her, forsvinner kortet, endringen kunngjøres for skjermleser, og fokus flyttes til overskriften i stedet for å gå tapt.
 - **Hjerteknappen** er en av/på-knapp (`aria-pressed`) med en fast etikett («Favoritt: Pannekaker»). Fylt hjerte betyr favoritt og omriss betyr ikke, så tilstanden bæres ikke av farge alene. Hjertet skifter med en gang og rulles tilbake med en melding hvis lagringen feiler. Trykker du flere ganger raskt, sendes kallene ett om gangen, og det siste trykket vinner. Handlingen sender alltid en eksplisitt verdi («sett til favoritt»), aldri «bytt», så to faner kan ikke snu feil vei.
-- Favoritt er uavhengig av mappe: å bytte eller slette en mappe, redigere oppskriften eller lagre den på nytt beholder favoritten. Å markere eller avmarkere endrer ikke `updatedAt`, så avkrysning og valgt antall står. Sletter du oppskriften, forsvinner favoritten med den. Egen favorittrekkefølge, søk og filter er ikke med.
+- Favoritt er uavhengig av mappe: å bytte eller slette en mappe, redigere oppskriften eller lagre den på nytt beholder favoritten. Å markere eller avmarkere endrer ikke `updatedAt`, så avkrysning og valgt antall står. Sletter du oppskriften, forsvinner favoritten med den. Egen favorittrekkefølge er ikke med; «Bare favoritter» i Oppskrifter filtrerer på favoritter.
 - **Datamodell:** kolonnen `recipes.is_favorite` (heltall, `NOT NULL DEFAULT 0`). Migrasjonen `drizzle/0003_favorites.sql` er en ren `ALTER TABLE ... ADD COLUMN`; eksisterende oppskrifter får 0, og den kan kjøres på nytt.
 - Koden ligger i `setFavorite` i `src/app/oppskrift/[id]/actions.ts`, `FavoriteButton`, `FavoriteFeedback`, `RecipeCard` og `RecipeActions` i `src/components/`, `src/app/favoritter/page.tsx`, `setFavorite` og `listFavorites` i `src/server/services/recipe-service.ts` og `setRecipeFavorite` og `listFavoriteRecipes` i `recipe-repository.ts`. Tekstene står i `favoriteMessages` i `src/lib/messages.ts`.
 - Testes med `npm test`: repository og tjeneste mot en ekte SQLite-database i minnet (idempotens, ulagret oppskrift, `updatedAt` uendret, mappe og redigering beholder favoritten), migrasjonen fra 0002 med data, handlingen, hjerteknappen (optimistisk visning, tilbakerulling, raske trykk i kø, `<Activity>`), kort, lagre-linje og Favoritter-siden (fokus og kunngjøring).
@@ -276,7 +282,7 @@ Hver oppskrift i samlingen har et hjerte. Trykk på hjertet for å markere eller
 På oppskriftssiden (`/oppskrift/{id}`) står «Rediger» ved tittelen. Den åpner `/oppskrift/{id}/rediger` med samme skjema som «Legg inn selv», forhåndsutfylt med tittel, antall porsjoner, ingredienser (én per linje, slik de ble skrevet) og steg. «Lagre endringer» bruker samme validering og tolking som ny oppskrift, erstatter ingredienser og steg i én databasetransaksjon og sender deg tilbake til oppskriften. «Avbryt» går tilbake uten å endre noe.
 
 - Endres antall porsjoner, nullstilles et tidligere valgt antall. Kilde og samlingsstatus røres ikke.
-- Redigering virker på alle oppskrifter og beholder mappen. Kilde og seksjonsoverskrifter kan ikke redigeres ennå; mappe og favoritt velges fra lagre-linjen, og redigering beholder begge.
+- Redigering virker på alle oppskrifter og beholder mappe og favoritt, som velges fra lagre-linjen. Utbytte og tid redigeres i samme skjema, og deler som «Deig» og «Fyll» skrives med kolon på egen linje (Story 6.32b–6.34b). Kilden kan ikke redigeres.
 - Koden ligger i `src/app/oppskrift/[id]/rediger/` (side og Server Action), `updateManualRecipe` i `src/server/services/recipe-service.ts` og `updateRecipe` i `src/server/db/repositories/recipe-repository.ts`.
 - Testes med `npm test`: repository og tjeneste mot en ekte SQLite-database i minnet (blant annet tilbakerulling ved feil midt i oppdateringen), og skjema, side og handling med Testing Library.
 
@@ -305,7 +311,7 @@ Story 2.2 binder import sammen. På Importer-siden (`/importer`) limer du inn en
   - HTML fra kilden vises og lagres aldri; bare tekstfeltene fra oppskriftsdata brukes.
 - **Hva som avkortes:** tittel til 200 tegn, hver ingrediens til 300, hvert steg til 2000 (avkortet tekst ender på «…»), og bare de første 100 ingrediensene og 100 stegene lagres. Grensene er `LIMITS` i `src/lib/recipe-input.ts`.
 - **`IMPORT_SOURCE`:** miljøvariabelen velger hvor sidene hentes fra. `http` (standard) henter fra nettet; `fixtures` bruker de lagrede sidene i `test/fixtures/html/` slik de er listet i `test/fixtures/sources.md`, uten nett. Bruk den til demo og ende-til-ende-tester, for eksempel `IMPORT_SOURCE=fixtures npm run dev` og lim inn `https://www.matprat.no/oppskrifter/familien/rundstykker/`. Ingen variabel kan skru av adressebeskyttelsen.
-- **Oppskrift uten porsjonsantall:** finner ikke siden et tydelig antall, lagres `originalServings = null`. Oppskriftssiden viser da ingen porsjonsvelger og mengdene som i originalen (uskalert). Dialogen for å velge antall kommer i Story 2.4.
+- **Oppskrift uten porsjonsantall:** finner ikke siden et tydelig antall, lagres `originalServings = null`, og oppskriftssiden spør «Hvor mange er oppskriften laget for?» (Story 2.4). Til du svarer, vises mengdene som i originalen (uskalert).
 - **Testdata:** `scripts/fetch-fixtures.sh` henter sidene i `test/fixtures/sources.md` på nytt. Fixture-adapteren leser samme tabell; legg til en rad der når du lagrer en ny side.
 - Testes med `npm test`: adresseregler (tabeller for alle områdene, IPv6, IPv4-mappet og vertsnavn), HTTP-adapteren mot lokale 127.0.0.1-tjenere og falske oppslag (omdirigeringer, tidsfrist med falske timere, 2 MB-grense, tegnsett, statuskoder, ikke-HTML, selvsignert HTTPS-sertifikat avvises, ingen hengende sockets eller timere), fixture-adapteren, `importRecipe` mot en database i minnet (Tine, Matprat og Godt, duplikat uten henting, gjenbruk, avkorting, tilbakerulling), Server Action, skjema og side.
 
@@ -352,7 +358,7 @@ npm run test:e2e
 
 `npm run test:e2e` bygger appen og starter den på port 3100 med en midlertidig database (`.e2e/`, slettes ved hver kjøring), lagrede oppskriftssider i stedet for nettet (`IMPORT_SOURCE=fixtures`) og uten språkmodellnøkkel (eksempelforslag). Ingen test bruker nettverket. Stopp `npm run dev` først, siden bygget bruker samme `.next`-mappe.
 
-`e2e/kjerneflyt.spec.ts` kjører hver gang ved 360 px og 1280 px (24 tester per bredde, 48 til sammen). Hver test logger inn med en egen testkonto per skjermbredde (kontoen lages første gang):
+`e2e/kjerneflyt.spec.ts` kjører hver gang ved 360 px og 1280 px (31 tester per bredde, 62 til sammen). Hver test logger inn med en egen testkonto per skjermbredde (kontoen lages første gang):
 
 - **Innlogging:** hent en oppskrift uten konto, «Logg inn for å lagre», lag konto (med feil passord først), lagre, se at en annen nettleser ikke finner oppskriften, og logg ut.
 - **UJ-1:** importer en oppskrift, velg ett flere porsjoner, lagre i en ny mappe og gjør den til favoritt.
@@ -370,14 +376,20 @@ npm run test:e2e
 - **Installerbar app og uten nett:** manifest og ikoner finnes, nettet slås av, «Du er frakoblet» vises, og handlelisten kan krysses av uten nett også etter ny innlasting.
 - **Deling:** inviter en konto som ikke finnes ennå, lag den i en annen nettleser, godta invitasjonen, les den delte oppskriften uten å kunne endre den, kopier den til egen samling, og avslutt delingen.
 - **Sortering og forside:** sorter Oppskrifter alfabetisk og tilbake, og se at forsiden har snarveiene og «Hent en oppskrift».
+- **Statistikk:** en oppskrift som er laget flere ganger, står øverst under «Laget oftest».
+- **Deler og utbytte:** ingredienser delt i «Kanelboller» og «Fyll», og en kake uten porsjoner med utbytte og delt «Slik gjør du».
+- **Oversettelse:** en engelsk oppskrift får «Oversett til norsk», som forklarer at nøkkel mangler.
+- **Egne bilder:** et bilde lastes opp, vises øverst og på kortet, og kan ikke åpnes av andre kontoer.
+- **Angre mappe:** en slettet mappe kommer tilbake med oppskriftene sine.
 - **Gammel adresse:** `/samlingen` sendes videre til `/oppskrifter`.
+- **Sikkerhet:** sikkerhetshodene er satt, og innlogging sender aldri videre til en annen side.
 - **Tastatur:** Tab når «Færre porsjoner», «Flere porsjoner» og «Få forslag», og fokus er synlig overalt, i lys og mørk modus.
 
 Playwright-versjonen er låst i `package-lock.json`. Ligger nettleseren et annet sted enn Playwright forventer, eller lar `npx playwright install chromium` seg ikke fullføre, sett `E2E_CHROMIUM_PATH` til en Chrome du har fra før. På en Mac: `E2E_CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run test:e2e`.
 
 ### Hva testene dekker
 
-`npm test` kjører Vitest én gang og gir i dag 150 testfiler og 3124 tester (ende-til-ende-testene kommer i tillegg, se over). Ingen test bruker nettverket (bare lokale 127.0.0.1-tjenere) eller en ekte API-nøkkel.
+`npm test` kjører Vitest én gang og gir i dag 173 testfiler og 3356 tester (ende-til-ende-testene kommer i tillegg, se over). Ingen test bruker nettverket (bare lokale 127.0.0.1-tjenere) eller en ekte API-nøkkel.
 
 - **Domenet** (`src/domain/`): tolking av mengder og ingredienslinjer og skalering og formatering, med fasittabellen fra Epic 1 (400 g mel for 6 gir 600 g, «1 egg (ca.)», og så videre) som egne tester, og lesing av oppskriftsdata fra lagrede HTML-sider (JSON-LD, normalisering, tekstrensing, ytelse for 2 MB og aldri-kaster-egenskap).
 - **Server** (`src/server/`): repositorier og tjenester mot en ekte SQLite-database i minnet, blant annet tilbakerulling ved feil, redigering, samlingen, lagring, sletting og opprydding, og datamigrasjonen (en database med bare den første migrasjonen oppgraderes).
@@ -397,16 +409,19 @@ src/
   server/
     config.ts   Eneste sted som leser miljøvariabler
     services/   Tjenester som brukes av sider og Server Actions
-    ports/      Grensesnitt mot omverdenen (RecipeSourceFetcher, SuggestionProvider)
-    adapters/   Implementasjoner av portene (http-fetcher, fixture-fetcher, address-policy, mock-suggestions, llm-suggestions)
+    ports/      Grensesnitt mot omverdenen (RecipeSourceFetcher, SuggestionProvider, TranslationProvider, PhotoStore)
+    adapters/   Implementasjoner av portene (http-fetcher, fixture-fetcher, address-policy, mock-suggestions,
+                llm-suggestions, llm-translation, file-photo-store, photo-processing)
     db/         Databaseskjema, tilkobling, migrering og repositorier
   styles/       Designtokens (farger, typografi, avstander)
+  fonts/        Skriftfilene (Young Serif og Inter) med lisens
 drizzle/        Databasemigrasjoner (genereres med npm run db:generate)
 public/         Filer som serveres som de er: appikoner og service worker (sw.js)
 test/fixtures/  Lagrede eksempelsider, eksempelforslag og eksempelsvar fra språkmodell brukt som testdata
 e2e/           Ende-til-ende-tester (Playwright); konfigurasjon i playwright.config.ts
-docs/          Skjermbilder brukt i denne fila
-scripts/        Hjelpeskript; db-migrate.ts kjører migrasjonene, fetch-fixtures.sh henter testsidene
+docs/          Skjermbilder brukt i denne fila, og sikkerhetsoversikten (sikkerhet.md)
+scripts/        Hjelpeskript; db-migrate.ts kjører migrasjonene, fetch-fixtures.sh henter testsidene,
+                sync-issues.mts speiler issues/ som GitHub-issues
 issues/         Feil og problemer underveis, og hva som kan endres (én fil per sak)
 ```
 
@@ -417,5 +432,6 @@ issues/         Feil og problemer underveis, og hva som kan endres (én fil per 
 - [Arkitektur](_bmad-output/planning-artifacts/architecture/architecture-RecipeMate-2026-11-04/ARCHITECTURE-SPINE.md)
 - [UX: design](_bmad-output/planning-artifacts/ux-designs/ux-RecipeMate-2026-11-04/DESIGN.md) og [opplevelse](_bmad-output/planning-artifacts/ux-designs/ux-RecipeMate-2026-11-04/EXPERIENCE.md)
 - [Epics og stories](_bmad-output/planning-artifacts/epics.md)
+- [Sikkerhetsoversikt](docs/sikkerhet.md)
 - [Issues (feil underveis)](issues/README.md)
 
