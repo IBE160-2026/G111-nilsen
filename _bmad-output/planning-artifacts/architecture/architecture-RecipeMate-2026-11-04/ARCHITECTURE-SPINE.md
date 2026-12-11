@@ -154,6 +154,7 @@ Pilene viser lovlige avhengigheter. Alt annet er forbudt.
 | ID-er og datoer | Heltalls-ID-er fra SQLite. Tidspunkt lagres som ISO 8601-tekst i UTC. |
 | Mengder | `Quantity = { min: number; max?: number }` (område når `max` finnes). Enheter normaliseres til faste nøkler (`g`, `dl`, `ss`, `tbsp` …) via én tabell i domenet. |
 | Feil | `Result<T, AppError>` (AD-7). Klienten viser melding fra `messages.ts`. |
+| Ordmatching | Normalisering, ordsplitting, sammensatte ord og bøyning går gjennom `src/domain/word-match.ts` (Story 7.12). Hver modul bestemmer selv hvilke ord som kan være del av et sammensatt ord. |
 | Stil | Farger, typografi og avstander fra `DESIGN.md` som CSS-variabler i én global stilfil. Ingen hardkodede farger i komponenter. |
 | Kodeformat | Prettier og ESLint (Next.js-oppsett); `npm run lint` og `npm test` skal være grønne før commit. |
 

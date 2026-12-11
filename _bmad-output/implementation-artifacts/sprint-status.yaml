@@ -5,7 +5,7 @@
 # Tidsstempler: MM-DD-YYYY HH:MM.
 
 generated: 12-11-2026 19:00
-last_updated: 12-11-2026 19:30
+last_updated: 12-11-2026 20:00
 project: RecipeMate
 project_key: NOKEY
 tracking_system: file-system
@@ -122,6 +122,7 @@ development_status:
   7-9-handleliste-og-ukemeny: done
   7-10-appikoner-og-finpuss: done
   7-11-tilgjengelighetstest: done
+  7-12-felles-ordmatching: done
   epic-7-retrospective: done
 
   # Utenfor storiene: rettelsen for GitHub-issue 005 (spec-gh-005-enhet-klistret-pa-navn.md) er ferdig.
@@ -147,8 +148,9 @@ action_items:
     status: done
   - epic: 5
     action: "A5 Én felles ordmatching i domenet for mål, steg og forslag"
-    owner: "Utsatt"
-    status: open
+    owner: "Claude"
+    status: done
+    note: "Gjort i Story 7.12 (src/domain/word-match.ts)."
   - epic: 5
     action: "A6 Grense for innloggingsforsøk og glemt passord"
     owner: "Claude"

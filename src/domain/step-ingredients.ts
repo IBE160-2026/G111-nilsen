@@ -1,4 +1,5 @@
 import type { RecipeLine } from "./types";
+import { isCompoundEndingIn, isInflectionOf, splitWords, stemsWithoutEnding } from "./word-match";
 
 /** Småord og tilberedningsord i ingrediensnavn som ikke skal telle som treff alene. */
 const SKIP_WORDS: ReadonlySet<string> = new Set([
@@ -43,41 +44,23 @@ const SKIP_WORDS: ReadonlySet<string> = new Set([
   "for",
 ]);
 
-/** Endelser et ord kan ha i bestemt form eller flertall: «melken», «eggene», «løken». */
-const ENDINGS: ReadonlySet<string> = new Set(["", "en", "et", "a", "er", "ene", "ne", "e", "s"]);
-
-function words(text: string): string[] {
-  return text
-    .normalize("NFC")
-    .toLocaleLowerCase("nb")
-    .split(/[^\p{L}]+/u)
-    .filter(Boolean);
-}
-
 /** Ordene i ingrediensnavnet som kan gjenkjennes i en steg-tekst. */
 function keywords(line: RecipeLine): string[] {
-  return words(line.name || line.original).filter((w) => w.length >= 3 && !SKIP_WORDS.has(w));
+  return splitWords(line.name || line.original).filter((w) => w.length >= 3 && !SKIP_WORDS.has(w));
 }
 
+/**
+ * Om `word` fra steg-teksten viser til `keyword` fra ingrediensnavnet: samme ord bøyd («melken»
+ * for «melk»), eller del av en sammensetning den ene eller andre veien («mel» eller «melet» i
+ * steget for «hvetemel» i listen, «hvetemelet» for «mel»). Deler under 3 tegn teller ikke.
+ */
 function wordMatches(keyword: string, word: string): boolean {
-  if (word.startsWith(keyword) && ENDINGS.has(word.slice(keyword.length))) return true;
-  // Sammensetninger: «hvetemel» i ingredienslisten og «mel» i steget, og omvendt.
-  if (word.length >= 3 && keyword.length > word.length && keyword.endsWith(word)) return true;
-  for (const ending of ENDINGS) {
-    // «melet» i steget for «hvetemel» i listen: ordet minus endingen er slutten av ingrediensen.
-    const stem = ending === "" ? "" : word.slice(0, word.length - ending.length);
-    if (
-      ending !== "" &&
-      word.endsWith(ending) &&
-      stem.length >= 3 &&
-      keyword.length > stem.length &&
-      keyword.endsWith(stem)
-    ) {
-      return true;
-    }
-  }
-  if (keyword.length >= 3 && word.length > keyword.length && word.endsWith(keyword)) return true;
-  return false;
+  return (
+    isInflectionOf(word, keyword) ||
+    isCompoundEndingIn(keyword, word, 3) ||
+    stemsWithoutEnding(word).some((stem) => isCompoundEndingIn(keyword, stem, 3)) ||
+    isCompoundEndingIn(word, keyword, 3)
+  );
 }
 
 /**
@@ -88,7 +71,7 @@ function wordMatches(keyword: string, word: string): boolean {
  * aldri. Ren funksjon; kaster aldri.
  */
 export function ingredientsForStep(stepText: string, lines: readonly RecipeLine[]): RecipeLine[] {
-  const stepWords = words(stepText);
+  const stepWords = splitWords(stepText);
   if (stepWords.length === 0) return [];
   return [...lines]
     .sort((a, b) => a.position - b.position)

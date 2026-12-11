@@ -1,4 +1,5 @@
 import { normalizeSearch } from "./filter-collection";
+import { hasWordEndingWith, hasWordStartingWith } from "./word-match";
 import type { Suggestion } from "./types";
 
 /** Det forslagene bygger på: tittel, ingredienser og steg. */
@@ -29,8 +30,7 @@ type Group = { matches: (c: Context) => boolean; tips: readonly Tip[] };
 
 /** Ord som begynner med `stem` («kjøttdeig» treffer «kjøttdeig»), eller slutter med det når `compound`. */
 function word(text: string, stem: string, compound = false): boolean {
-  const pattern = compound ? `\\p{L}*${stem}(?![\\p{L}])` : `(?:^|[^\\p{L}])${stem}`;
-  return new RegExp(pattern, "u").test(text);
+  return compound ? hasWordEndingWith(text, stem) : hasWordStartingWith(text, stem);
 }
 const any = (text: string, stems: readonly string[], compound = false) =>
   stems.some((stem) => word(text, stem, compound));

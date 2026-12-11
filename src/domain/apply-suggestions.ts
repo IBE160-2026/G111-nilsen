@@ -1,6 +1,7 @@
 import { normalizeSearch } from "./filter-collection";
 import { parseLine } from "./parse-line";
 import { tipPlacement } from "./suggest-for-recipe";
+import { hasWordStartingWith } from "./word-match";
 import type { AppliedSuggestion, RecipeLine, Step } from "./types";
 
 /** Oppskriften slik den vises med forslagene brukeren har tatt i bruk. */
@@ -13,7 +14,7 @@ export type RecipeWithSuggestions = {
 
 function stepMatches(step: Step, stems: readonly string[]): boolean {
   const text = normalizeSearch(step.text);
-  return stems.some((stem) => new RegExp(`(?:^|[^\\p{L}])${stem}`, "u").test(text));
+  return stems.some((stem) => hasWordStartingWith(text, stem));
 }
 
 /** Gjør et forslag om til en setning som kan stå i stegteksten (punktum til slutt). */

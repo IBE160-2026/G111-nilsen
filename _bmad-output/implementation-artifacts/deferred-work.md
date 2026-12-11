@@ -239,6 +239,7 @@
 - source_spec: `epic-5-retro-2026-11-10.md`
   summary: Én felles ordmatching i domenet. I dag matcher `convert-units` (tettheter), `step-ingredients`, `suggest-for-recipe` og `apply-suggestions` ingrediensnavn på fire litt ulike måter.
   evidence: Retrospektiv Epic 5, funn K2.
+  status: Gjort i Story 7.12 (2026-12-11): byggesteinene ligger i `src/domain/word-match.ts`, og alle fem modulene (også `pantry-match`) bruker dem. Hver modul har fortsatt sin egen politikk, og forskjellene er låst i en test.
 - source_spec: `spec-5-7-handleliste.md`, `spec-5-8-har-hjemme.md`
   summary: Handlelisten: slå sammen beslektede navn («mel»/«hvetemel») og enheter (dl + ss), kg/l for store summer, huske utvalg og avkrysning, rader per avdeling, la «Har hjemme» matche beslektede navn.
   evidence: Utsatt i triageloggene til 5.7 og 5.8.

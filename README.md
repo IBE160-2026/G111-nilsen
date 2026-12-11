@@ -156,6 +156,7 @@ Skjermbildene i denne fila er tatt etter designrunden (7.3–7.10).
 - **Handleliste og Ukemeny (7.9):** lesbare hovedknapper i mørk modus, titler i overskriftsfonten og felt og knapper i samme form som resten av appen.
 - **Appikoner og finpuss (7.10):** nye grønne ikoner (hjemskjerm, favicon) med «R» i overskriftsfonten, og runde knapper og hvite felt i innlogging, ny konto og «Legg inn selv».
 - **Automatisk test av tilgjengelighet (7.11):** axe-core måler alle sidene mot WCAG 2.1 A og AA, i lys og mørk modus ved 360 og 1280 px, og sjekker at ingen side ruller sidelengs (124 målinger). Ett funn ble rettet: knappen «+ ½» heter nå «+ ½ porsjon». Resultatet står i [`docs/tilgjengelighet.md`](docs/tilgjengelighet.md).
+- **Felles ordmatching (7.12):** omregning mellom dl og gram, ingredienser per steg, forslagene og «Hva kan jeg lage?» bruker de samme byggesteinene for å matche ingrediensnavn (`src/domain/word-match.ts`). Ingen endring for brukeren.
 
 Ikke bygget ennå: offentlig lenke til én oppskrift, glemt passord og delt handleliste (kandidater), og stemmestyring i kokemodus (utsatt).
 
@@ -393,7 +394,7 @@ Playwright-versjonen er låst i `package-lock.json`. Ligger nettleseren et annet
 
 ### Hva testene dekker
 
-`npm test` kjører Vitest én gang og gir i dag 173 testfiler og 3356 tester (ende-til-ende-testene kommer i tillegg, se over). Ingen test bruker nettverket (bare lokale 127.0.0.1-tjenere) eller en ekte API-nøkkel.
+`npm test` kjører Vitest én gang og gir i dag 174 testfiler og 3372 tester (ende-til-ende-testene kommer i tillegg, se over). Ingen test bruker nettverket (bare lokale 127.0.0.1-tjenere) eller en ekte API-nøkkel.
 
 - **Domenet** (`src/domain/`): tolking av mengder og ingredienslinjer og skalering og formatering, med fasittabellen fra Epic 1 (400 g mel for 6 gir 600 g, «1 egg (ca.)», og så videre) som egne tester, og lesing av oppskriftsdata fra lagrede HTML-sider (JSON-LD, normalisering, tekstrensing, ytelse for 2 MB og aldri-kaster-egenskap).
 - **Server** (`src/server/`): repositorier og tjenester mot en ekte SQLite-database i minnet, blant annet tilbakerulling ved feil, redigering, samlingen, lagring, sletting og opprydding, og datamigrasjonen (en database med bare den første migrasjonen oppgraderes).

@@ -1,5 +1,6 @@
 import { normalizeSearch } from "./filter-collection";
 import type { ParsedLine } from "./types";
+import { isCompoundEndingIn, splitWords } from "./word-match";
 
 /** En oppskrift slik «Hva kan jeg lage?» trenger den: ingrediensene som tekster (se `ingredientLabel`). */
 export type PantryRecipe = { id: number; title: string; ingredients: readonly string[] };
@@ -23,11 +24,9 @@ export function ingredientLabel(line: Pick<ParsedLine, "parseable" | "name" | "o
   return line.parseable && name !== "" ? name : line.original.trim();
 }
 
-/** Ord i en tekst: små bokstaver, uten tegnsetting. */
+/** Ord i en tekst: små bokstaver og tall, uten tegnsetting. */
 function words(text: string): string[] {
-  return normalizeSearch(text)
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word !== "");
+  return splitWords(text, { digits: true });
 }
 
 /**
@@ -57,7 +56,7 @@ const COMPOUND_ENDINGS = new Set(["mel"]);
 
 /** Om `word` er et sammensatt ord som slutter på et av ordene i `COMPOUND_ENDINGS` som `ending`. */
 function endsWithCompound(word: string, ending: string): boolean {
-  return COMPOUND_ENDINGS.has(ending) && word.length > ending.length && word.endsWith(ending);
+  return COMPOUND_ENDINGS.has(ending) && isCompoundEndingIn(word, ending);
 }
 
 function isBasic(labelWords: ReadonlySet<string>): boolean {

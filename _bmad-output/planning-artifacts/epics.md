@@ -1615,3 +1615,14 @@ vil jeg at alle sidene følger WCAG 2.1 AA, og at det sjekkes automatisk hver ga
 **Så** kjøres axe-core på alle sidene, i lys og mørk modus, ved 360 og 1280 px, og testen feiler ved brudd på WCAG 2.1 A eller AA eller hvis en side ruller sidelengs
 
 **Og** resultatet står i `docs/tilgjengelighet.md`, med det verktøyene ikke kan sjekke
+
+### Story 7.12: felles ordmatching i domenet
+
+Som utvikler
+vil jeg at all matching av ingrediensnavn bruker de samme byggesteinene,
+slik at samme ord ikke behandles på ulike måter ved et uhell (tiltak A5 fra retrospektiven for Epic 5).
+
+**Gitt** omregning mellom dl og gram, ingredienser per steg, enkle forslag, forslag i stegene og «Hva kan jeg lage?»
+**Så** bruker alle `src/domain/word-match.ts` til normalisering, ordsplitting, sammensatte ord og bøyning, og oppførselen er uendret
+
+**Og** forskjellene som er med vilje (for eksempel at «mel» passer til «hvetemel», men «melk» ikke til «kokosmelk»), står i en test

@@ -1,3 +1,4 @@
+import { normalizeText } from "./word-match";
 import type { RecipeSummary } from "./types";
 
 /** En oppskrift i Samlingen med ferdig normalisert søketekst (Story 5.2). */
@@ -15,7 +16,7 @@ export type CollectionFilter = {
 
 /** NFC, små bokstaver og enkle mellomrom. Æ, ø og å beholdes som egne bokstaver. */
 export function normalizeSearch(text: string): string {
-  return text.normalize("NFC").toLocaleLowerCase("nb").replace(/\s+/g, " ").trim();
+  return normalizeText(text);
 }
 
 export const COLLECTION_SORTS = ["saved", "cooked", "mostCooked", "rating", "alpha"] as const;

@@ -1,4 +1,4 @@
-import { normalizeSearch } from "./filter-collection";
+import { isCompoundEndingIn, splitWords } from "./word-match";
 import { roundWeightVolume } from "./scale-line";
 import type { ScaledLine, UnitKey } from "./types";
 
@@ -89,14 +89,16 @@ const NOT_COMPOUNDS: ReadonlySet<string> = new Set(["caramel", "karamel"]);
  * ingredienser («salt og pepper») regnes ikke om.
  */
 export function gramsPerDl(name: string): number | null {
-  const words = normalizeSearch(name)
-    .split(/[^\p{L}]+/u)
-    .filter(Boolean);
+  const words = splitWords(name);
   if (words.includes("og") || words.includes("eller") || words.includes("and")) return null;
   for (const [keys, density] of GRAMS_PER_DL) {
     for (const word of words) {
       if (NOT_COMPOUNDS.has(word)) continue;
-      if (keys.some((key) => word === key || (COMPOUND_KEYS.has(key) && word.endsWith(key)))) {
+      if (
+        keys.some(
+          (key) => word === key || (COMPOUND_KEYS.has(key) && isCompoundEndingIn(word, key)),
+        )
+      ) {
         return density;
       }
     }
