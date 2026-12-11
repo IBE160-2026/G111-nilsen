@@ -145,7 +145,7 @@ describe("CookingMode", () => {
         />
       </SelectedServingsProvider>,
     );
-    await user.click(screen.getByRole("button", { name: "Legg til en halv porsjon" }));
+    await user.click(screen.getByRole("button", { name: "+ ½ porsjon", pressed: false }));
     await user.click(openButton());
     const d = within(dialog());
     expect(d.getByText("Ingredienser for 4,5 porsjoner")).toBeInTheDocument();

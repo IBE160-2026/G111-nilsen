@@ -316,7 +316,7 @@ test("Versjon 2: søk i Oppskrifter, halv porsjon og kokemodus", async ({ page }
   await expect(page.getByRole("heading", { level: 1, name: uj1.title })).toBeVisible();
 
   await setServings(page, 4);
-  await page.getByRole("button", { name: "Legg til en halv porsjon" }).click();
+  await page.getByRole("button", { name: "+ ½ porsjon", pressed: false }).click();
   await expect(page.getByLabel("Antall porsjoner", { exact: true })).toHaveValue("4,5");
 
   // Mål: gram og dl endrer mengdene, og «Som i oppskriften» gir tilbake originalen.

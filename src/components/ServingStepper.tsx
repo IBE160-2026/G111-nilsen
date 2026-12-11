@@ -187,9 +187,7 @@ export default function ServingStepper({
           type="button"
           className={styles.half}
           aria-pressed={value % 1 !== 0}
-          aria-label={
-            value % 1 !== 0 ? servingStepperMessages.halfOff : servingStepperMessages.halfOn
-          }
+          aria-label={servingStepperMessages.halfName}
           aria-disabled={value % 1 === 0 && value >= MAX ? true : undefined}
           onClick={() => {
             if (value % 1 !== 0 && value - 0.5 >= lowest) change(value - 0.5);

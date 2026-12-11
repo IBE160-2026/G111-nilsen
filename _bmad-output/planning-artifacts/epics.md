@@ -1553,3 +1553,13 @@ vil jeg at appikonet og skjemaene passer til den nye designen.
 **Så** har ikonet samme grønne farge og Young Serif-«R» som resten av appen
 
 **Og** innloggingsskjemaet og «Legg inn selv»-skjemaet har runde knapper og hvite felt som ellers
+
+### Story 7.11: automatisk test av tilgjengelighet
+
+Som bruker som har nedsatt syn eller styrer med tastatur, skjermleser eller stemme
+vil jeg at alle sidene følger WCAG 2.1 AA, og at det sjekkes automatisk hver gang appen endres.
+
+**Gitt** ende-til-ende-testene
+**Så** kjøres axe-core på alle sidene, i lys og mørk modus, ved 360 og 1280 px, og testen feiler ved brudd på WCAG 2.1 A eller AA eller hvis en side ruller sidelengs
+
+**Og** resultatet står i `docs/tilgjengelighet.md`, med det verktøyene ikke kan sjekke

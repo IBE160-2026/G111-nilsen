@@ -155,6 +155,7 @@ Skjermbildene i denne fila er tatt etter designrunden (7.3–7.10).
 - **Forsiden og Importer (7.8):** samme overskriftsfont, farger og runde knapper som resten av appen, også i mørk modus.
 - **Handleliste og Ukemeny (7.9):** lesbare hovedknapper i mørk modus, titler i overskriftsfonten og felt og knapper i samme form som resten av appen.
 - **Appikoner og finpuss (7.10):** nye grønne ikoner (hjemskjerm, favicon) med «R» i overskriftsfonten, og runde knapper og hvite felt i innlogging, ny konto og «Legg inn selv».
+- **Automatisk test av tilgjengelighet (7.11):** axe-core måler alle sidene mot WCAG 2.1 A og AA, i lys og mørk modus ved 360 og 1280 px, og sjekker at ingen side ruller sidelengs (124 målinger). Ett funn ble rettet: knappen «+ ½» heter nå «+ ½ porsjon». Resultatet står i [`docs/tilgjengelighet.md`](docs/tilgjengelighet.md).
 
 Ikke bygget ennå: offentlig lenke til én oppskrift, glemt passord og delt handleliste (kandidater), og stemmestyring i kokemodus (utsatt).
 
@@ -358,7 +359,7 @@ npm run test:e2e
 
 `npm run test:e2e` bygger appen og starter den på port 3100 med en midlertidig database (`.e2e/`, slettes ved hver kjøring), lagrede oppskriftssider i stedet for nettet (`IMPORT_SOURCE=fixtures`) og uten språkmodellnøkkel (eksempelforslag). Ingen test bruker nettverket. Stopp `npm run dev` først, siden bygget bruker samme `.next`-mappe.
 
-`e2e/kjerneflyt.spec.ts` kjører hver gang ved 360 px og 1280 px (31 tester per bredde, 62 til sammen). Hver test logger inn med en egen testkonto per skjermbredde (kontoen lages første gang):
+`e2e/kjerneflyt.spec.ts` kjører hver gang ved 360 px og 1280 px (31 tester per bredde, 62 til sammen), og `e2e/tilgjengelighet.spec.ts` legger til 2 per bredde (66 til sammen). Hver test logger inn med en egen testkonto per skjermbredde (kontoen lages første gang):
 
 - **Innlogging:** hent en oppskrift uten konto, «Logg inn for å lagre», lag konto (med feil passord først), lagre, se at en annen nettleser ikke finner oppskriften, og logg ut.
 - **UJ-1:** importer en oppskrift, velg ett flere porsjoner, lagre i en ny mappe og gjør den til favoritt.
@@ -383,6 +384,7 @@ npm run test:e2e
 - **Angre mappe:** en slettet mappe kommer tilbake med oppskriftene sine.
 - **Gammel adresse:** `/samlingen` sendes videre til `/oppskrifter`.
 - **Sikkerhet:** sikkerhetshodene er satt, og innlogging sender aldri videre til en annen side.
+- **Tilgjengelighet:** axe-core på alle sidene, uten og med innlogging, i lys og mørk modus, og ingen sidelengs rulling (se [`docs/tilgjengelighet.md`](docs/tilgjengelighet.md)).
 - **Tastatur:** Tab når «Færre porsjoner», «Flere porsjoner» og «Få forslag», og fokus er synlig overalt, i lys og mørk modus.
 
 Playwright-versjonen er låst i `package-lock.json`. Ligger nettleseren et annet sted enn Playwright forventer, eller lar `npx playwright install chromium` seg ikke fullføre, sett `E2E_CHROMIUM_PATH` til en Chrome du har fra før. På en Mac: `E2E_CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run test:e2e`.
@@ -396,7 +398,7 @@ Playwright-versjonen er låst i `package-lock.json`. Ligger nettleseren et annet
 - **Komponenter og sider** (Testing Library og user-event i jsdom): toppmeny, skjema for ny og redigert oppskrift, porsjonsvelger (grenser, ugyldig inntasting, `aria-disabled` og fokus), ingredienser (skalering fra originalen, seksjoner, utolkbare linjer), steg og avkrysning (klikk på teksten, mellomrom med tastatur, skalering og «Tilbakestill» beholder avkrysningen, ingen serverkall, nullstilling når `<Activity>` skjuler siden og ved avmontering, også i Strict Mode).
 - **Designtokens**: fargene i `tokens.css` er de samme som i `DESIGN.md`, og avkrysningsboksen bruker tokens uten hardkodede farger.
 
-Utseendet (oppsett, farger og kontrast) er ikke automatisk testet. Ende-til-ende-testene dekker kjerneflyten og synlig tastaturfokus; resten kontrolleres manuelt ved 360 og 1280 px, i lys og mørk modus og ved 200 % zoom.
+Tilgjengelighet og kontrast måles automatisk av axe-core på alle sidene (Story 7.11). Ende-til-ende-testene dekker også kjerneflyten og synlig tastaturfokus. Oppsett og skjermleser kontrolleres manuelt ved 360 og 1280 px, i lys og mørk modus og ved 200 % zoom.
 
 ## Mappestruktur
 
@@ -419,7 +421,8 @@ drizzle/        Databasemigrasjoner (genereres med npm run db:generate)
 public/         Filer som serveres som de er: appikoner og service worker (sw.js)
 test/fixtures/  Lagrede eksempelsider, eksempelforslag og eksempelsvar fra språkmodell brukt som testdata
 e2e/           Ende-til-ende-tester (Playwright); konfigurasjon i playwright.config.ts
-docs/          Skjermbilder brukt i denne fila, og sikkerhetsoversikten (sikkerhet.md)
+docs/          Skjermbilder brukt i denne fila, sikkerhetsoversikten (sikkerhet.md) og
+                tilgjengelighetsrapporten (tilgjengelighet.md)
 scripts/        Hjelpeskript; db-migrate.ts kjører migrasjonene, fetch-fixtures.sh henter testsidene,
                 sync-issues.mts speiler issues/ som GitHub-issues
 issues/         Feil og problemer underveis, og hva som kan endres (én fil per sak)
@@ -433,5 +436,6 @@ issues/         Feil og problemer underveis, og hva som kan endres (én fil per 
 - [UX: design](_bmad-output/planning-artifacts/ux-designs/ux-RecipeMate-2026-11-04/DESIGN.md) og [opplevelse](_bmad-output/planning-artifacts/ux-designs/ux-RecipeMate-2026-11-04/EXPERIENCE.md)
 - [Epics og stories](_bmad-output/planning-artifacts/epics.md)
 - [Sikkerhetsoversikt](docs/sikkerhet.md)
+- [Tilgjengelighetsrapport](docs/tilgjengelighet.md)
 - [Issues (feil underveis)](issues/README.md)
 

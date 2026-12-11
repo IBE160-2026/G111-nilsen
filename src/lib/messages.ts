@@ -277,9 +277,9 @@ export const servingStepperMessages = {
   invalid: `Skriv et helt tall fra ${LIMITS.servingsMin} til ${LIMITS.servingsMax}. Antallet er ikke endret.`,
   /** Når halve porsjoner er tillatt (Story 5.1). */
   invalidHalf: `Skriv et helt eller halvt tall fra 0,5 til ${LIMITS.servingsMax}, for eksempel 4,5. Antallet er ikke endret.`,
-  halfOn: "Legg til en halv porsjon",
-  halfOff: "Fjern den halve porsjonen",
   halfLabel: "+ ½",
+  /** Fast navn som begynner med teksten på knappen (WCAG 2.5.3); `aria-pressed` sier om den er på. */
+  halfName: "+ ½ porsjon",
   sliderLabel: "Skyv for å velge antall porsjoner",
 } as const;
 

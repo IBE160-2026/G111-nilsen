@@ -191,9 +191,7 @@ describe("ServingStepper", () => {
 
   describe("halve porsjoner (Story 5.1)", () => {
     const half = (pressed: boolean) =>
-      screen.getByRole("button", {
-        name: pressed ? servingStepperMessages.halfOff : servingStepperMessages.halfOn,
-      });
+      screen.getByRole("button", { name: servingStepperMessages.halfName, pressed });
 
     it.each([
       ["4,5", 4.5],
@@ -269,7 +267,7 @@ describe("ServingStepper", () => {
     it("uten allowHalf finnes ingen «+ ½»-knapp og komma avvises", async () => {
       const user = userEvent.setup();
       render(<Harness start={4} original={4} />);
-      expect(screen.queryByRole("button", { name: servingStepperMessages.halfOn })).toBeNull();
+      expect(screen.queryByRole("button", { name: servingStepperMessages.halfName })).toBeNull();
       await user.clear(field());
       await user.type(field(), "4,5");
       await user.tab();

@@ -288,7 +288,7 @@ Oversikten under er delt etter hvor i appen funksjonen finnes (19 deler). Alle f
 
 - Lys og mørk modus som følger enhetens innstilling. Overskrifter og oppskriftsnavn i Young Serif, resten i Inter.
 - Fungerer fra 360 px (mobil) og opp til stor skjerm.
-- Tastaturbruk og skjermleserstøtte: synlig fokus, tilstander som ikke bæres av farge alene, minst 44 px trykkflater og kontrast etter WCAG.
+- Tastaturbruk og skjermleserstøtte: synlig fokus, tilstander som ikke bæres av farge alene, minst 44 px trykkflater og kontrast etter WCAG. Alle sidene testes automatisk mot WCAG 2.1 AA med axe-core, i lys og mørk modus (se `docs/tilgjengelighet.md`).
 - Alle tekster er på norsk (bokmål).
 
 ## Skalering
@@ -356,7 +356,7 @@ Skalering er appens viktigste regel. Mengden multipliseres med nytt antall porsj
 
 ## Success Criteria
 
-Opprinnelig ble MVP-en vurdert med en brukertest med fem oppgaver og fem testbrukere, der minst 80 % skulle fullføre hver oppgave uten hjelp: importere en oppskrift, skalere den, bruke et forslag, lagre i mappe og favoritt, og finne den igjen. Ende-til-ende-testene dekker de samme brukerreisene (UJ-1 til UJ-3), og i tillegg ukemeny, handleliste, kokemodus og tidtaker, deling, sikkerhetskopi, frakoblet bruk og tastaturbruk, ved 360 og 1280 px.
+Opprinnelig ble MVP-en vurdert med en brukertest med fem oppgaver og fem testbrukere, der minst 80 % skulle fullføre hver oppgave uten hjelp: importere en oppskrift, skalere den, bruke et forslag, lagre i mappe og favoritt, og finne den igjen. Ende-til-ende-testene dekker de samme brukerreisene (UJ-1 til UJ-3), og i tillegg ukemeny, handleliste, kokemodus og tidtaker, deling, sikkerhetskopi, frakoblet bruk og tastaturbruk, ved 360 og 1280 px, og tilgjengelighet på alle sidene.
 
 ## Ikke bygget ennå
 

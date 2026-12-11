@@ -462,7 +462,7 @@ describe("IngredientList", () => {
     it("4,5 porsjoner gir 1,125 ganger mengdene, og tall med halv porsjon vises riktig", async () => {
       const user = userEvent.setup();
       render(<IngredientList ingredients={lines("400 g mel", "2 egg")} originalServings={4} />);
-      await user.click(screen.getByRole("button", { name: "Legg til en halv porsjon" }));
+      await user.click(screen.getByRole("button", { name: "+ ½ porsjon", pressed: false }));
       expect(field()).toHaveValue("4,5");
       expect(shown()).toEqual(["450 g Mel", "2 Egg ca."]);
     });
@@ -479,7 +479,7 @@ describe("IngredientList", () => {
         />,
       );
       expect(field()).toHaveValue("6,5");
-      await user.click(screen.getByRole("button", { name: "Fjern den halve porsjonen" }));
+      await user.click(screen.getByRole("button", { name: "+ ½ porsjon", pressed: true }));
       expect(onServingsChange).toHaveBeenLastCalledWith(6);
     });
   });
@@ -517,7 +517,7 @@ describe("IngredientList", () => {
     it("«+ ½» ved 0,5 gir 1", async () => {
       const user = userEvent.setup();
       render(<IngredientList ingredients={basic} originalServings={4} selectedServings={0.5} />);
-      await user.click(screen.getByRole("button", { name: "Fjern den halve porsjonen" }));
+      await user.click(screen.getByRole("button", { name: "+ ½ porsjon", pressed: true }));
       expect(field()).toHaveValue("1");
     });
   });
