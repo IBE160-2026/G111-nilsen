@@ -112,3 +112,4 @@
 - 896 Forsiden og Importer (7.8). Åpent: handleliste, ukemeny, appikoner.
 - 895 Handleliste og Ukemeny (7.9). Åpent: appikoner, siste mørk-modus-runde.
 - 894 Appikoner og finpuss (7.10). Åpent: test ikonet på iPhone (legg appen til på nytt).
+- 893 Ny product-brief med alle funksjoner (versjon 3).
