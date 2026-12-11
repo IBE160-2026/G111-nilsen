@@ -56,7 +56,7 @@ Konkurrentlandskapet er kartlagt i `_bmad-output/planning-artifacts/research-og-
 
 ## Alt du kan gjøre i RecipeMate
 
-Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner er bygget og testet. Hva som krever konto, står i avsnittet «Konto og innlogging».
+Oversikten under er delt etter hvor i appen funksjonen finnes (19 deler). Alle funksjoner er bygget og testet. Hva som krever konto, står i avsnittet «Konto og innlogging».
 
 ### 1. Forsiden (`/`)
 
@@ -64,7 +64,7 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 - Trykke på den store knappen «Hent en oppskrift».
 - Gå rett til Hent en oppskrift, Oppskrifter, Ukemeny, Handleliste, Mapper og Favoritter via kort.
 - Bruke raden «Og dessuten» med snarveier til «Hva kan jeg lage?», Middagsforslag, Statistikk, Deling, Eksport og import og Nylig slettet.
-- Velge selv hvilke snarveier som vises, med «Tilpass».
+- Velge selv hvilke snarveier som vises, med «Tilpass» og «Ferdig».
 - Uten innlogging står det øverst at man må lage konto eller logge inn.
 
 ### 2. Få en oppskrift inn i appen
@@ -74,7 +74,10 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 - Lenker uten `https://` (for eksempel «www.matprat.no/…») fungerer, og sporingsparametere (`utm_*`, `fbclid` og lignende) fjernes.
 - Er oppskriften allerede lagret, får du beskjed og en lenke til den i stedet for en ny henting.
 - Hvis siden ikke har oppskriftsdata, ikke kan hentes eller lenken er ugyldig, får du en tydelig norsk melding med årsak og en knapp til «Legg inn selv».
-- Oppgir siden ikke antall porsjoner, spør appen hvor mange oppskriften er laget for.
+- Lenken står igjen i feltet når noe feiler, så den kan rettes.
+- Oppgir siden ikke antall porsjoner, spør appen hvor mange oppskriften er laget for («Oppgi antall porsjoner»). Antallet kan endres senere med «endre».
+- Lange tekster avkortes (se «Grenser og regler»), og HTML, bilder og skript fra kildesiden tas aldri med.
+- Skjemaet virker også uten JavaScript.
 - Kilden vises som «Hentet fra …» med lenke til originalen.
 - Kan brukes uten konto. En import uten innlogging kan åpnes av alle med lenken til den lagres, og ryddes bort etter et døgn.
 
@@ -82,10 +85,14 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 - Skrive tittel, antall porsjoner, ingredienser (én per linje) og steg (ett per linje).
 - Dele ingredienser og steg i deler ved å skrive navnet med kolon på egen linje («Deig:», «Fyll:», «Kake:», «Glasur:»).
 - La antall porsjoner stå tomt og skrive «utbytte» i stedet («ca. 12 boller», «1 langpanne»).
-- Oppgi tid i minutter.
+- Oppgi tid i minutter (1–1440).
+- Ingredienslinjene tolkes til mengde, enhet og navn, så de kan skaleres. Hvert felt får en egen melding hvis noe må rettes.
+- Ingrediensnavn og hver setning i stegene får stor forbokstav automatisk, også i oppskrifter som er hentet fra nettet.
 
 **Lime inn tekst (`/lim-inn`).**
-- Lime inn en oppskrift fra en melding, en PDF eller en bok. Appen fyller ut tittel, porsjoner, tid, ingredienser og steg i skjemaet «Legg inn selv», som du leser over og lagrer.
+- Lime inn en oppskrift fra en melding, en PDF eller en bok og trykke «Lag utkast». Appen fyller ut tittel, porsjoner, tid, ingredienser og steg i skjemaet «Legg inn selv».
+- Under «Sjekk utkastet» retter du det som ikke stemmer og trykker «Lagre oppskrift». Finner appen ingen tittel eller ingredienser, sier den fra.
+- Overskriftene «Ingredienser» og «Fremgangsmåte» i teksten gir best resultat.
 
 **Importere en sikkerhetskopi.**
 - Legge inn en fil du har eksportert fra RecipeMate, også på en annen konto (se «Eksport og import»).
@@ -98,6 +105,8 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 - Deloverskrifter («Deig», «Fyll») i sennepsgult, og store stegnummer.
 - Kryss av ingredienser og steg mens du lager maten. Avkrysningen lagres ikke, og tømmes når du forlater siden.
 - Linjer appen ikke kan tolke («salt og pepper») vises som de står.
+- Kilden («Hentet fra Matprat») er en lenke som åpner originalen i ny fane. Oppskrifter du har skrevet selv, står som «Lagt inn selv».
+- Oppskrifter som ikke er lagret, kan åpnes og brukes fullt ut før du bestemmer deg for å lagre dem.
 
 **Porsjoner og mål.**
 - Velge 0,5 til 50 porsjoner med − og +, i halve steg, ved å skrive tallet, eller med glidebryteren. «Tilbakestill» går tilbake til oppskriftens eget antall.
@@ -111,20 +120,22 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 - Ta i bruk ett eller flere forslag, eller hopp over. De du tar i bruk lagres med oppskriften og vises merket «Forslag» i ingredienslisten og inne i riktig steg, også i kokemodus og handlelisten.
 - Et forslag som innfører en ny ingrediens, gir også en linje i ingredienslisten.
 - «Fjern» tar et forslag bort igjen. Originalen endres aldri.
-- Er språkmodellen opptatt, får du enkle forslag i stedet for en feil.
+- Er språkmodellen opptatt, får du enkle forslag i stedet for en feil. Feiler det likevel, kan du trykke «Prøv igjen».
+- Forslagene du har tatt i bruk, står samlet under «Dine valgte forslag». Råd som ikke hører til en bestemt ingrediens eller et steg, står under «Forslag til retten».
 
 **Verktøylinjen.**
 - **Kokemodus:** hovedknappen (se under).
-- **Rediger:** endre tittel, porsjoner, utbytte, tid, ingredienser og steg.
+- **Rediger:** endre tittel, porsjoner, utbytte, tid, ingredienser og steg i samme skjema som «Legg inn selv». Ingrediensene tolkes på nytt når du lagrer, og «Avbryt» går tilbake uten endringer. Mappe, favoritt og kilde beholdes.
 - **Bilde:** legge til, bytte eller fjerne et eget bilde.
 - **Mer:** «Lag egen variant» og «Skriv ut».
 - **Hent tid fra kilden:** for oppskrifter som ble importert uten tid.
 
 **Lagre og organisere (lagre-linjen nederst).**
+- Lagre-linjen følger med nederst på skjermen når du ruller, og bekrefter hver handling med en kort melding («Lagret.», «Lagret i Hverdag.», «Lagt til i favoritter.»).
 - **Lagre:** legge oppskriften i samlingen. Uten innlogging står det «Logg inn for å lagre», og du kommer tilbake til oppskriften etter innlogging.
 - **Favoritt:** hjerteknapp.
 - **Mappe:** «Lagre i mappe» med valg av eksisterende mappe, «Ingen mappe» eller «Ny mappe».
-- **Slett:** med en bekreftelsesdialog. Sletting kan angres (se «Nylig slettet»).
+- **Slett:** med en bekreftelsesdialog som sier at oppskriften kan hentes tilbake. Rett etter slettingen kommer en «Angre»-knapp (se også «Nylig slettet»).
 
 **Egne bilder.**
 - Laste opp et bilde av retten (JPG, PNG eller WebP, opptil 10 MB). Appen sjekker hva fila faktisk er, gjør bildet mindre (lengste side 1600 px), lagrer det som WebP og fjerner skjulte data som GPS-posisjon.
@@ -134,15 +145,19 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 **Egen informasjon på oppskriften.**
 - **Notater:** fritekst opptil 2000 tegn («brukte halv sukker»).
 - **Passer til:** din egen vurdering («2 sultne»), opptil 60 tegn. Endrer ikke mengdene.
-- **Merkelapper:** inntil 10 egne, hver opptil 30 tegn. De vises på kortene, finnes i søk og filter.
+- **Merkelapper:** inntil 10 egne, hver opptil 30 tegn. De vises på kortene og finnes i søk og filter. En merkelapp du fjerner, kan settes tilbake med «Angre».
 - **Vurdering:** 1–5 stjerner, med «Fjern vurdering».
 - **Laget i dag:** logger at du har laget retten. Appen teller hvor mange ganger og husker sist laget. «Angre» setter antall og dato tilbake.
 - **Se statistikk:** lenke fra «Sist laget».
 
 **Oversettelse.**
-- «Oversett til norsk» for engelske oppskrifter (krever språkmodellnøkkel). Tittel, ingredienser, steg og deloverskrifter oversettes, og cups, tbsp, tsp, oz, lb og Fahrenheit blir norske mål.
+- «Oversett til norsk» vises automatisk på oppskrifter som ser engelske ut (krever språkmodellnøkkel). Tittel, ingredienser, steg og deloverskrifter oversettes, og cups, tbsp, tsp, oz, lb og Fahrenheit blir norske mål.
 - Bytt mellom «Original» og «Norsk», og «Oversett på nytt». Originalen endres aldri.
 - Handleliste, «Hva kan jeg lage?» og ukemeny bruker den norske versjonen når den er slått på.
+
+**Oppskrifter som er delt med deg.**
+- Øverst står «Delt av …» og at du kan se oppskriften, men ikke endre den. Verktøy for å endre, lagre og slette vises ikke.
+- «Kopier til min samling» lager en «Kopi av …» i din egen samling, som du kan endre fritt.
 
 **Egen variant.**
 - «Lag egen variant» kopierer en lagret oppskrift til «Kopi av …» og åpner redigeringen, slik at originalen er uendret.
@@ -152,7 +167,8 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 
 ### 4. Kokemodus
 
-- Ett steg om gangen i stor tekst, med fremdrift («Steg 2 av 6»), «Forrige», «Neste» og «Ferdig».
+- Ett steg om gangen i stor tekst, med fremdrift («Steg 2 av 6»), «Forrige», «Neste» og «Ferdig». Piltastene til venstre og høyre blar også.
+- Forslag du har tatt i bruk, står merket i stegene og ingrediensene.
 - Viser ingrediensene som steget bruker («I dette steget») og alle ingredienser for valgt antall porsjoner.
 - Skjermen holdes våken.
 - **Tidtakere:** tider i stegteksten («10–15 minutter», «1 time og 30 minutter», «en halv time») blir knapper som starter en nedtelling. Flere tidtakere kan gå samtidig. Juster med −1/+1/+5 min, eller avbryt.
@@ -163,17 +179,19 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 
 - Se alle lagrede oppskrifter som kort med tittel, kilde (eller «Lagt inn selv»), mappe, tid, stjerner, merkelapper, et lite bilde og et hjerte.
 - Trykke på hjertet for å markere favoritt uten å åpne oppskriften.
-- **Søk** i tittel, kilde, mappe, merkelapper og ingredienser, med antall treff og «Nullstill søk».
+- **Søk** i tittel, kilde, mappe, merkelapper og ingredienser. Antall treff vises («3 av 12 oppskrifter»), og passer ingen, får du «Nullstill søk».
 - **Filtrere** på «Bare favoritter», mappe og merkelapp.
 - **Sortere** etter sist lagret, sist laget, mest laget, høyest vurdering og alfabetisk.
 - Ved tittelen: **Hva kan jeg lage?**, **Middagsforslag** og **Lag handleliste**. Under «Mer»: **Statistikk**, **Deling** og **Nylig slettet**.
 - Er samlingen tom, vises en forklaring med knappene «Legg inn selv» og «Importer din første oppskrift».
+- Den gamle adressen `/samlingen` sender deg videre hit.
 
 ### 6. Mapper (`/mapper`)
 
 - Opprette, gi nytt navn til og slette mapper (1–40 tegn, unike uten hensyn til store og små bokstaver, også æ, ø og å).
 - Se antall oppskrifter i hver mappe og åpne en mappe for å se oppskriftene.
-- En oppskrift ligger i høyst én mappe. Sletter du en mappe, blir oppskriftene liggende i samlingen uten mappe, og slettingen kan angres.
+- En oppskrift ligger i høyst én mappe, og legges i en mappe fra oppskriftssiden. Mappenavnet står på kortet etter kilden («Matprat · Hverdag»).
+- Sletter du en mappe, blir oppskriftene liggende i samlingen uten mappe. «Angre» rett etterpå gjenoppretter mappen med de samme oppskriftene.
 
 ### 7. Favoritter (`/favoritter`)
 
@@ -184,37 +202,42 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 
 - Se uka dag for dag, med «i dag» markert, og bla med «Forrige uke» og «Neste uke».
 - Søke etter en lagret oppskrift og legge den på en dag, med eget antall porsjoner om ønskelig. Flere retter per dag er mulig.
-- «Fjern» tar en rett bort, og «Angre» setter den tilbake.
+- «Fjern» tar en rett bort, og «Angre» setter den tilbake. Hver endring minner deg om å lagre uka.
 - **Lagre uka:** endringene samles til du trykker «Lagre uka». Ulagrede endringer vises tydelig.
 - «Lag handleliste for uka» lager handlelisten av det som er lagret.
 - **Alle uker:** oversikt over alle planlagte uker, nyeste først, med rettene. Hver uke har en egen side med menyen i korte trekk, «Se handlelisten for uka» og «Endre uka».
 
 ### 9. Handleliste (`/handleliste`)
 
-- Er satt opp for denne uka og bygges av ukemenyen. Bla mellom uker, eller velg oppskrifter selv.
+- Er satt opp for denne uka og bygges av ukemenyen. Bla mellom uker, eller velg oppskrifter selv. Er uka tom, lenker siden til «Planlegg uka».
 - Velg oppskrifter (med søk) og antall porsjoner for hver.
 - Listen «Du må kjøpe» slår sammen like varer fra flere oppskrifter og viser hvilke oppskrifter hver vare hører til. Velg mengder som i oppskriften, i dl eller i gram.
-- Krysse av varer og kopiere listen («Kopier listen»).
-- **Har hjemme:** merk en vare som «Har hjemme», eller skriv inn selv det du har (salt, olje). Slike varer skjules fra listen. «Tøm listen» fjerner alt etter en handletur.
+- Krysse av varer og kopiere listen («Kopier listen»), for eksempel til en melding eller et notat.
+- Valg og avkrysninger som ikke er lagret, nullstilles når du forlater siden. Lagrede uker, lagrede lister og «Har hjemme» beholdes.
+- **Har hjemme:** merk en vare som «Har hjemme», eller skriv inn selv det du har (salt, olje, opptil 60 tegn). Slike varer skjules fra listen, og appen viser hvor mange som er skjult. «Legg tilbake» setter en vare på listen igjen, og «Tøm listen» (med bekreftelse) fjerner alt etter en handletur.
 - **Lagre handlelisten:** gi den et navn (høyst 60 tegn, høyst 50 lagrede lister). Lagrede lister åpnes og slettes under «Lagrede handlelister».
-- **Uten nett:** mens du ser listen lagres varer og avkrysninger i nettleseren, og «Du er frakoblet»-siden viser listen med avkrysning. Listen slettes fra enheten når du logger ut.
+- **Uten nett:** mens du ser listen lagres varer og avkrysninger i nettleseren, og «Du er frakoblet»-siden viser listen med avkrysning, når den sist ble oppdatert og hvor mange varer som er igjen. Listen slettes fra enheten når du logger ut.
 - Avkrysninger for en uke lagres per uke.
 
 ### 10. Hva kan jeg lage? (`/hva-kan-jeg-lage`)
 
 - Skriv hva du har hjemme (samme liste som på handlelisten).
-- Oppskriftene grupperes som «Kan lages nå», «Mangler 1–2 ting» og «Mangler flere ting», med hva som mangler.
+- Legg til og fjern ting på listen direkte på siden.
+- Oppskriftene grupperes som «Kan lages nå», «Mangler 1–2 ting» og «Mangler flere ting». Hver oppskrift viser hvor mye du har («Har 5 av 7») og hva som mangler, eller «Du har alt du trenger».
 - Vann, salt og pepper regnes ikke som mangler, og «mel» passer også til «hvetemel» og «maismel».
 
 ### 11. Middagsforslag (`/middagsforslag`)
 
 - «Foreslå en middag» trekker en tilfeldig oppskrift fra samlingen. «Foreslå en annen» gir alltid en annen.
-- Filtrer på bare favoritter, eller på opptil 30 eller 60 minutter. Valgene huskes.
+- Filtrer på bare favoritter, på tid (alle, opptil 30 eller opptil 60 minutter) og på mapper (alle mapper, én eller flere mapper, eller «Uten mappe»). Valgene huskes.
+- Appen viser hvor mange oppskrifter den trekker blant, og sier fra hvis bare én eller ingen passer.
+- «Åpne oppskriften» går rett til forslaget.
 
 ### 12. Statistikk (`/statistikk`)
 
 - Nøkkeltall: antall oppskrifter, ganger laget, favoritter og planlagte middager.
-- «Laget oftest», «Sist laget», «Best vurdert» og hvor mange oppskrifter du aldri har laget.
+- «Laget oftest», «Sist laget», «Best vurdert», «Oftest i ukemenyen» og hvor mange oppskrifter du aldri har laget.
+- Snittvurdering, snittid og hvor mange av oppskriftene som er vurdert.
 - Fordeling på mapper, merkelapper og kilder.
 - Velg periode: siste 30 dager, i år eller alt.
 
@@ -240,7 +263,10 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 
 - Lag konto med e-post og passord (minst 8 tegn) på `/ny-konto`, og logg inn og ut.
 - Hver konto har egne oppskrifter, mapper, favoritter, handlelister, ukemeny og «Har hjemme». Bare eieren (og de eieren deler med) kan se dem.
-- Innloggingen varer i 30 dager. Feil e-post og feil passord gir samme melding.
+- Passordet må ha 8–200 tegn. Finnes e-posten fra før, får du beskjed om å logge inn i stedet.
+- Innloggingen varer i 30 dager. Feil e-post og feil passord gir samme melding, og for mange forsøk gir en pause på et kvarter.
+- Etter innlogging kommer du tilbake til siden du var på.
+- Den første kontoen som lages, overtar oppskriftene som lå i appen fra før kontoer fantes.
 - I toppmenyen vises en rund forbokstav (e-posten vises når man holder over).
 - Uten konto kan man hente en oppskrift, skalere den, bruke kokemodus og få forslag. Resten krever innlogging.
 - Det finnes ikke «glemt passord» ennå.
@@ -251,7 +277,14 @@ Oversikten under er delt etter hvor i appen funksjonen finnes. Alle funksjoner e
 - Uten nett vises «Du er frakoblet», og handlelisten kan krysses av.
 - Ingen oppskrifter eller brukerdata lagres på telefonen, bortsett fra handlelisten.
 
-### 18. Utseende og tilgjengelighet
+### 18. Feilmeldinger, tomme sider og opprydding
+
+- Alle feil har en norsk melding med årsak og hva du kan gjøre: ugyldig lenke, siden kunne ikke hentes, ingen oppskrift på siden, allerede lagret, noe i skjemaet må rettes, fant ikke oppskriften eller mappen, fikk ikke laget forslag eller oversatt, og må logge inn.
+- Tomme sider (ingen oppskrifter, mapper, favoritter, uker, handlelister eller slettede oppskrifter) forklarer hva som skal stå der, med en knapp videre.
+- Sider som krever konto, viser «Logg inn for å se dette» med knappene «Logg inn» og «Lag konto».
+- Appen rydder selv: oppskrifter som ble hentet men aldri lagret, slettes etter et døgn, bilder ingen oppskrift bruker lenger, fjernes, og oppskrifter i «Nylig slettet» er borte etter 7 dager.
+
+### 19. Utseende og tilgjengelighet
 
 - Lys og mørk modus som følger enhetens innstilling. Overskrifter og oppskriftsnavn i Young Serif, resten i Inter.
 - Fungerer fra 360 px (mobil) og opp til stor skjerm.
@@ -289,6 +322,9 @@ Skalering er appens viktigste regel. Mengden multipliseres med nytt antall porsj
 | Mappenavn | 1–40 tegn |
 | Merkelapper | 10 per oppskrift, 30 tegn hver |
 | Notater / «Passer til» | 2000 / 60 tegn |
+| Tid / utbytte | 1–1440 minutter / 100 tegn |
+| «Har hjemme» | 60 tegn per vare |
+| Passord | 8–200 tegn |
 | Vurdering | 1–5 stjerner |
 | Bilde | JPG, PNG eller WebP, opptil 10 MB |
 | Lagrede handlelister | 50, navn opptil 60 tegn |
@@ -298,6 +334,7 @@ Skalering er appens viktigste regel. Mengden multipliseres med nytt antall porsj
 | Import fra lenke | 10 sekunder, opptil 2 MB |
 | Forslag fra språkmodell | opptil 10 kall i minuttet |
 | Innlogging | 10 feil passord per e-post eller 30 forsøk per klient gir 15 minutters pause |
+| Nye kontoer | 10 forsøk per klient i timen |
 
 ## Sikkerhet og personvern
 
