@@ -1543,3 +1543,13 @@ vil jeg at Handleliste og Ukemeny har samme utseende som resten av appen.
 
 **Gitt** Handleliste, Ukemeny og kokemodus
 **Så** har hovedknappene lesbar tekst i lys og mørk modus, dagene og de lagrede listene har titler i overskriftsfonten, og felt og knapper har samme form som ellers
+
+### Story 7.10: appikoner og siste finpuss
+
+Som bruker
+vil jeg at appikonet og skjemaene passer til den nye designen.
+
+**Gitt** at appen legges på hjemskjermen
+**Så** har ikonet samme grønne farge og Young Serif-«R» som resten av appen
+
+**Og** innloggingsskjemaet og «Legg inn selv»-skjemaet har runde knapper og hvite felt som ellers
