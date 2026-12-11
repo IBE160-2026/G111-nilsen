@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createTestDb, TEST_USER_ID, type Db } from "../db/client";
 import { insertUser } from "../db/repositories/user-repository";
 import { isPhotoId, type PhotoStore, type StoredPhoto } from "../ports/photo-store";
@@ -124,6 +124,30 @@ describe("uploadRecipePhoto (Story 7.5)", () => {
     expect([...files.keys()]).toEqual([second.value.photoId]);
   });
 
+  it("bytte lykkes selv om det gamle bildet ikke kan slettes; ryddingen tar det senere (Story 7.13)", async () => {
+    const db = createTestDb();
+    const { store, files } = memoryStore();
+    const id = ownRecipe(db);
+    const first = await uploadRecipePhoto(TEST_USER_ID, id, await photoFile(), db, store);
+    if (!first.ok) throw new Error("feil");
+    const failing: PhotoStore = {
+      ...store,
+      remove: async () => {
+        throw Object.assign(new Error("ingen tilgang"), { code: "EPERM" });
+      },
+    };
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const second = await uploadRecipePhoto(TEST_USER_ID, id, await photoFile(), db, failing);
+    expect(second.ok).toBe(true);
+    expect(files.has(first.value.photoId)).toBe(true);
+    expect(await removeRecipePhoto(TEST_USER_ID, id, db, failing)).toEqual({
+      ok: true,
+      value: { id },
+    });
+    expect(error).toHaveBeenCalled();
+    error.mockRestore();
+  });
+
   it("en kopi deler bildet, og fila beholdes så lenge én oppskrift bruker den", async () => {
     const db = createTestDb();
     const { store, files } = memoryStore();
@@ -231,6 +255,25 @@ describe("purgeOrphanPhotos (Story 7.5)", () => {
     expect(files.has(fresh)).toBe(true);
     expect(files.has(used.value.photoId)).toBe(true);
     expect(files.has(inTrash.value.photoId)).toBe(true);
+  });
+
+  it("én fil som ikke kan slettes, stopper ikke ryddingen av de andre (Story 7.13)", async () => {
+    const db = createTestDb();
+    const { store, files } = memoryStore(() => NOW.getTime() - 2 * ORPHAN_PHOTO_MIN_AGE_MS);
+    const stuck = await store.save(new Uint8Array([1]));
+    const other = await store.save(new Uint8Array([2]));
+    const failing: PhotoStore = {
+      ...store,
+      remove: async (id) => {
+        if (id === stuck) throw Object.assign(new Error("ingen tilgang"), { code: "EACCES" });
+        await store.remove(id);
+      },
+    };
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    expect(await purgeOrphanPhotos(NOW, db, failing)).toBe(1);
+    expect(files.has(stuck)).toBe(true);
+    expect(files.has(other)).toBe(false);
+    error.mockRestore();
   });
 
   it("en oppskrift som hentes tilbake fra «Nylig slettet», har bildet sitt igjen", async () => {

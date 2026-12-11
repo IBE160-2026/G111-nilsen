@@ -708,7 +708,7 @@ describe("eierskap (Story 5.13)", () => {
     const other = secondUser(db);
     const anonymous = insertRecipe(db, { ...base, userId: null });
     expect(markRecipeSaved(db, anonymous, SAVED, TEST_USER_ID)).toBe(true);
-    expect(findRecipeOwner(db, anonymous)).toEqual({ userId: TEST_USER_ID });
+    expect(findRecipeOwner(db, anonymous)).toMatchObject({ userId: TEST_USER_ID });
     const theirs = insertRecipe(db, { ...base, userId: other });
     expect(markRecipeSaved(db, theirs, SAVED, TEST_USER_ID)).toBe(false);
     expect(findRecipeById(db, theirs)?.savedAt).toBeNull();

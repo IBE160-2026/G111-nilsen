@@ -80,14 +80,14 @@ Versjon 2 (Epic 5) kom etter at v1 var levert. Endringene i planen står i [`spr
 
 ![Handlelisten: ingrediensene fra ukas oppskrifter slått sammen til én liste med «Har hjemme» på hver vare](docs/skjermbilde-handleliste.png)
 
-Handlelisten slår sammen like varer fra flere oppskrifter («5 gulrøtter» fra to retter) og viser hvilke oppskrifter hver vare hører til.
+Handlelisten slår sammen like varer fra flere oppskrifter og viser hvilke oppskrifter hver vare hører til.
 
 ![Kokemodus på mobil: ett steg om gangen i stor tekst, ingrediensene steget bruker, og «Start tidtaker: 15 min»](docs/skjermbilde-kokemodus-mobil.png)
 
 - **Halve porsjoner og glidebryter (5.1, 5.3):** 0,5–50 porsjoner i halve steg med «+ ½», feltet («4,5») eller glidebryteren.
 - **Søk og filtrering (5.2):** søk i tittel, kilde, mappe og ingredienser på Oppskrifter, med «Bare favoritter» og mappevalg.
 - **Kokemodus (5.4, 5.6):** ett steg om gangen i stor tekst, med ingrediensene steget bruker og skjermen holdt våken.
-- **Velg mål (5.5, 5.9):** «Vis mengder i» som i oppskriften, volum (dl) eller vekt (gram). Kopper, unser og pund regnes om, og vanlige varer regnes mellom dl og gram (merket «ca.»).
+- **Velg mål (5.5, 5.9):** «Vis mengder i» som i oppskriften, volum (dl) eller vekt (gram). Cups, ounces (oz) og pounds (lb) regnes om, og vanlige varer regnes mellom dl og gram (merket «ca.»).
 - **Handleliste og «Har hjemme» (5.7, 5.8):** velg oppskrifter og antall, få én sammenslått liste å krysse av og kopiere, og skjul det du har hjemme.
 - **Forslag som passer (5.10):** uten nøkkel lages forslagene av regler ut fra oppskriften («Enkle forslag»).
 - **Forslag i oppskriften (5.11, 5.12):** et forslag du tar i bruk, står i ingredienslisten og inne i riktig steg, merket og uthevet. Originalen endres ikke.
@@ -157,6 +157,7 @@ Skjermbildene i denne fila er tatt etter designrunden (7.3–7.10).
 - **Appikoner og finpuss (7.10):** nye grønne ikoner (hjemskjerm, favicon) med «R» i overskriftsfonten, og runde knapper og hvite felt i innlogging, ny konto og «Legg inn selv».
 - **Automatisk test av tilgjengelighet (7.11):** axe-core måler alle sidene mot WCAG 2.1 A og AA, i lys og mørk modus ved 360 og 1280 px, og sjekker at ingen side ruller sidelengs (124 målinger). Ett funn ble rettet: knappen «+ ½» heter nå «+ ½ porsjon». Resultatet står i [`docs/tilgjengelighet.md`](docs/tilgjengelighet.md).
 - **Felles ordmatching (7.12):** omregning mellom dl og gram, ingredienser per steg, forslagene og «Hva kan jeg lage?» bruker de samme byggesteinene for å matche ingrediensnavn (`src/domain/word-match.ts`). Ingen endring for brukeren.
+- **Uavhengig gjennomgang (7.13):** tre agenter som ikke hadde sett koden, gikk gjennom innlogging, tilgang og deling, og bilder og import. 12 funn: 9 er rettet med tester (blant annet en åpen omdirigering og at den det deles med kunne se ulagrede importer), og 3 er dokumentert i [`docs/sikkerhet.md`](docs/sikkerhet.md). Se `issues/015`–`018`.
 
 Ikke bygget ennå: offentlig lenke til én oppskrift, glemt passord og delt handleliste (kandidater), og stemmestyring i kokemodus (utsatt).
 
@@ -394,7 +395,7 @@ Playwright-versjonen er låst i `package-lock.json`. Ligger nettleseren et annet
 
 ### Hva testene dekker
 
-`npm test` kjører Vitest én gang og gir i dag 174 testfiler og 3372 tester (ende-til-ende-testene kommer i tillegg, se over). Ingen test bruker nettverket (bare lokale 127.0.0.1-tjenere) eller en ekte API-nøkkel.
+`npm test` kjører Vitest én gang og gir i dag 175 testfiler og 3386 tester (ende-til-ende-testene kommer i tillegg, se over). Ingen test bruker nettverket (bare lokale 127.0.0.1-tjenere) eller en ekte API-nøkkel.
 
 - **Domenet** (`src/domain/`): tolking av mengder og ingredienslinjer og skalering og formatering, med fasittabellen fra Epic 1 (400 g mel for 6 gir 600 g, «1 egg (ca.)», og så videre) som egne tester, og lesing av oppskriftsdata fra lagrede HTML-sider (JSON-LD, normalisering, tekstrensing, ytelse for 2 MB og aldri-kaster-egenskap).
 - **Server** (`src/server/`): repositorier og tjenester mot en ekte SQLite-database i minnet, blant annet tilbakerulling ved feil, redigering, samlingen, lagring, sletting og opprydding, og datamigrasjonen (en database med bare den første migrasjonen oppgraderes).

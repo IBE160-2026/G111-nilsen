@@ -23,8 +23,14 @@ export function createFilePhotoStore(directory: string): PhotoStore {
       await mkdir(directory, { recursive: true });
       const id = randomBytes(16).toString("hex");
       const temporary = join(directory, `.${id}.tmp`);
-      await writeFile(temporary, webp, { flag: "wx" });
-      await rename(temporary, path(id));
+      try {
+        await writeFile(temporary, webp, { flag: "wx" });
+        await rename(temporary, path(id));
+      } catch (error) {
+        // Full disk eller lignende: den halvskrevne fila skal ikke bli liggende (Story 7.13).
+        await unlink(temporary).catch(() => undefined);
+        throw error;
+      }
       return id;
     },
 
@@ -62,7 +68,8 @@ export function createFilePhotoStore(directory: string): PhotoStore {
         try {
           photos.push({ id: match[1], modifiedMs: (await stat(join(directory, name))).mtimeMs });
         } catch (error) {
-          if (!isMissing(error)) throw error;
+          // Én fil som ikke kan leses, skal ikke stoppe ryddingen av de andre (Story 7.13).
+          if (!isMissing(error)) console.error(`Kunne ikke lese bildet ${match[1]}`, error);
         }
       }
       return photos;

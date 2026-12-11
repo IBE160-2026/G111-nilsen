@@ -258,3 +258,10 @@
 - Grense for antall rader per bruker (mapper, «Har hjemme», avkrysninger).
 - Tellerne for innloggingsforsøk ligger i minnet; flytt til databasen hvis appen kjører på flere servere.
 - 4 moderate funn i `drizzle-kit` (via `esbuild`) krever hovedversjonsbytte.
+
+## Fra Story 7.13 (uavhengig gjennomgang)
+
+- Utestengning: grensen per e-post kan brukes til å holde en kjent e-post ute. Tell per e-post og klient i tillegg, med høyere grense per e-post alene.
+- Lagre scrypt-parametrene i passord-hashen før kostnaden økes.
+- Flytt bildeopplastingen til en egen rute med egen grense, så `bodySizeLimit` for Server Actions kan settes ned igjen.
+- Ryddingen kan også fjerne gamle `.*.tmp`-filer i bildemappen (nå slettes de når skrivingen feiler).

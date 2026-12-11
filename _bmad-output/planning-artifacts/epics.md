@@ -1626,3 +1626,13 @@ slik at samme ord ikke behandles på ulike måter ved et uhell (tiltak A5 fra re
 **Så** bruker alle `src/domain/word-match.ts` til normalisering, ordsplitting, sammensatte ord og bøyning, og oppførselen er uendret
 
 **Og** forskjellene som er med vilje (for eksempel at «mel» passer til «hvetemel», men «melk» ikke til «kokosmelk»), står i en test
+
+### Story 7.13: uavhengig gjennomgang og rettinger
+
+Som utvikler
+vil jeg at de viktigste delene av appen er gjennomgått av noen som ikke skrev koden,
+slik at feil som egen gjennomgang overså, blir funnet og rettet.
+
+**Gitt** kontoer og innlogging, tilgang mellom kontoer og deling, og egne bilder og import
+**Når** tre uavhengige agenter går gjennom koden
+**Så** er hvert funn sjekket på nytt, rettet med test eller dokumentert, og står i triageloggen i spec-7-13 og i `issues/015`–`018`

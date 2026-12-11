@@ -5,7 +5,7 @@ import type { ScaledLine, UnitKey } from "./types";
 /**
  * Hvilke mål mengdene vises i. `original` viser linjen slik den står (etter skalering). `dl`
  * viser volum (dl, l) og `gram` vekt (g, kg) når ingrediensen er kjent; resten regnes om etter
- * de vanlige reglene (kopper, unser, pund).
+ * de vanlige reglene (cups, ounces, pounds).
  */
 export type UnitSystem = "original" | "dl" | "gram";
 
@@ -106,7 +106,7 @@ export function gramsPerDl(name: string): number | null {
   return null;
 }
 
-/** Har linjen en enhet som kan regnes om (kopper, unser, pund eller dl/gram for kjent vare)? */
+/** Har linjen en enhet som kan regnes om (cups, ounces, pounds eller dl/gram for kjent vare)? */
 export function hasConvertibleUnit(line: {
   unit: UnitKey | null;
   parseable: boolean;
@@ -162,7 +162,7 @@ function applyFactor(
 /**
  * Regner en (skalert) linje om til valgt målsystem. Ren visning: originalen røres aldri (AD-2).
  * `dl` gjør vekt om til volum og `gram` volum om til vekt for kjente ingredienser (ca.); alle
- * andre linjer med kopper, unser og pund regnes til norske mål. Ikke tolkbare linjer, linjer
+ * andre linjer med cups, ounces og pounds regnes til norske mål. Ikke tolkbare linjer, linjer
  * uten omregnbar enhet og `original` gir linjen uendret. Gram over 1000 vises som kg og dl
  * over 10 som l. Kaster aldri.
  */

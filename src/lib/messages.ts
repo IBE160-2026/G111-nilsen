@@ -485,7 +485,7 @@ export const unitMessages = {
   original: "Som i oppskriften",
   dl: "Volum (dl)",
   gram: "Vekt (gram)",
-  hint: "Kopper, unser og pund regnes om til norske mål. Mel, sukker, smør, melk og andre vanlige varer regnes mellom dl og gram (ca.).",
+  hint: "Cups, ounces (oz) og pounds (lb) regnes om til norske mål. Mel, sukker, smør, melk og andre vanlige varer regnes mellom dl og gram (ca.).",
 } as const;
 
 /** Ukemeny (Story 6.4). */

@@ -35,6 +35,13 @@ describe("safeNextPath", () => {
     ["/\t/evil.no", "/"],
     ["/\n/evil.no", "/"],
     ["/\t\\evil.no", "/"],
+    // Punkt-segmenter som nettleseren gjør om til «//evil.no» (Story 7.13).
+    ["/..//evil.no", "/"],
+    ["/.//evil.no", "/"],
+    ["/%2e%2e//evil.no", "/"],
+    ["/a/..//evil.no", "/"],
+    // Ufarlige punkt-segmenter gir stien nettleseren uansett ville gått til.
+    ["/a/../oppskrifter", "/oppskrifter"],
     ["/\u0000/evil.no", "/"],
     ["/ /evil.no", "/"],
     ["/%2F/evil.no", "/%2F/evil.no"],

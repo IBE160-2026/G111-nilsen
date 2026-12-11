@@ -119,6 +119,16 @@ describe("godta, se og avslutte", () => {
     expect(own.ok && own.value.sharedBy).toBeUndefined();
   });
 
+  it("eierens ulagrede importer er ikke en del av samlingen og kan ikke ses (Story 7.13)", () => {
+    const id = recipe(IDA, "Hentet, ikke lagret");
+    db.$client.prepare("update recipes set saved_at = null where id = ?").run(id);
+    const invited = inviteToCollection(IDA, "per@eksempel.no", db);
+    if (!invited.ok) throw new Error("feilet");
+    acceptInvitation(PER, invited.value.id, db);
+    expect(getRecipeFor(PER, id, db)).toEqual({ ok: false, error: { kind: "not_found" } });
+    expect(getRecipeFor(IDA, id, db).ok).toBe(true);
+  });
+
   it("bare mottakeren kan godta, og bare én gang", () => {
     const invited = inviteToCollection(IDA, "per@eksempel.no", db);
     if (!invited.ok) throw new Error("feilet");

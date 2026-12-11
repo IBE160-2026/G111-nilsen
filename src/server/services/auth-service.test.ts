@@ -199,6 +199,19 @@ describe("grenser mot gjetting (Story 7.1)", () => {
     expect(logIn("maja@eksempel.no", "hemmelig123", db, at(later), { limiters }).ok).toBe(true);
   });
 
+  it("en ugyldig eller svært lang e-post blir aldri nøkkel i tellerne (Story 7.13)", () => {
+    const db = createTestDb();
+    const limiters = createAuthLimiters();
+    const huge = `${"a".repeat(100_000)}@eksempel.no`;
+    for (const email of [huge, "ikke-en-epost", ""]) {
+      const result = logIn(email, "feil-passord", db, at(NOW), { client: "203.0.113.9", limiters });
+      expect(result.ok ? null : result.error.detail).toBe("wrong_credentials");
+      expect(limiters.failedLoginsPerEmail.count(email.toLowerCase(), NOW.getTime())).toBe(0);
+    }
+    // Forsøkene teller fortsatt for klienten.
+    expect(limiters.loginsPerClient.count("203.0.113.9", NOW.getTime())).toBe(3);
+  });
+
   it("gir samme svar for e-post uten konto, så grensen ikke avslører hvem som har konto", () => {
     const db = createTestDb();
     const limiters = createAuthLimiters();

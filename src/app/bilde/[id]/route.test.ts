@@ -38,6 +38,16 @@ describe("GET /bilde/[id] (Story 7.5)", () => {
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
 
+  it("en skadet fil eller lesefeil gir 500 som ikke mellomlagres (Story 7.13)", async () => {
+    readPhotoFor.mockRejectedValue(new Error("Input buffer has corrupt header"));
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const response = await call(ID, "?storrelse=liten");
+    expect(response.status).toBe(500);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(error).toHaveBeenCalled();
+    error.mockRestore();
+  });
+
   it("?storrelse=liten ber om det lille bildet til kortene (Story 7.6)", async () => {
     readPhotoFor.mockResolvedValue(new Uint8Array([9]));
     const response = await call(ID, "?storrelse=liten");

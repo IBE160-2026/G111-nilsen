@@ -466,15 +466,16 @@ export function canAccessRecipe(viewer: number | null, id: number, db: Db = getD
 }
 
 /**
- * Om `viewer` kan se oppskriften: sin egen, en import uten eier, eller en oppskrift fra en
+ * Om `viewer` kan se oppskriften: sin egen, en import uten eier, eller en lagret oppskrift fra en
  * samling noen deler med `viewer` (Story 6.19). Deling gir bare lesetilgang; `canAccessRecipe`
- * styrer fortsatt hva som kan endres.
+ * styrer fortsatt hva som kan endres. Eierens ulagrede importer er ikke en del av samlingen og
+ * kan ikke ses av den det deles med (Story 7.13).
  */
 export function canViewRecipe(viewer: number | null, id: number, db: Db = getDb()): boolean {
   if (canAccessRecipe(viewer, id, db)) return true;
   if (!isRecipeId(id)) return false;
   const owner = findRecipeOwner(db, id);
-  return owner !== null && mayViewShared(viewer, owner.userId, db);
+  return owner !== null && owner.savedAt !== null && mayViewShared(viewer, owner.userId, db);
 }
 
 /**

@@ -22,16 +22,23 @@ const APP_ORIGIN = "https://recipemate.invalid";
  * Hvor brukeren sendes etter innlogging. Bare stier i appen («/oppskrifter»), aldri en annen side
  * («//evil.no», «https://…»). Nettleseren fjerner tabulator og linjeskift i adresser og leser «\»
  * som «/», så «/<tab>/evil.no» ville blitt «//evil.no»: alle kontrolltegn, mellomrom og «\»
- * avvises, og stien må fortsatt peke til appen når den leses som en adresse. Alt annet gir forsiden.
+ * avvises, og stien må fortsatt peke til appen når den leses som en adresse. Punkt-segmenter
+ * («/..//evil.no», «/%2e%2e//evil.no») ville også blitt «//evil.no» (Story 7.13): derfor
+ * returneres stien slik nettleseren selv vil lese den, og den avvises hvis den da begynner med
+ * «//». Alt annet gir forsiden.
  */
 export function safeNextPath(next: unknown): string {
   if (typeof next !== "string" || next.length > 2000) return "/";
   if (!next.startsWith("/") || next.startsWith("//")) return "/";
   if (/[\u0000-\u0020\u007f\\]/.test(next)) return "/";
+  let url: URL;
   try {
-    if (new URL(next, APP_ORIGIN).origin !== APP_ORIGIN) return "/";
+    url = new URL(next, APP_ORIGIN);
   } catch {
     return "/";
   }
-  return next;
+  if (url.origin !== APP_ORIGIN) return "/";
+  const path = `${url.pathname}${url.search}${url.hash}`;
+  if (!path.startsWith("/") || path.startsWith("//")) return "/";
+  return path;
 }

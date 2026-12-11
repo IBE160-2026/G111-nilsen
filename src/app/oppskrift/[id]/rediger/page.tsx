@@ -5,7 +5,7 @@ import { cache, Suspense } from "react";
 import ManualRecipeForm from "@/components/ManualRecipeForm";
 import { editRecipeMessages } from "@/lib/messages";
 import { parseRecipeId } from "@/lib/recipe-id";
-import { getRecipeFor } from "@/server/services/recipe-service";
+import { canAccessRecipe, getRecipeFor } from "@/server/services/recipe-service";
 import { currentUserId } from "@/server/session";
 import { saveRecipeEdits } from "./actions";
 import { initialValuesOf } from "./initial-values";
@@ -16,8 +16,12 @@ type Params = Promise<{ id: string }>;
 /** Leser oppskriften én gang per forespørsel, selv om både metadata og side trenger den. */
 const loadRecipe = cache(async (rawId: string) => {
   const id = parseRecipeId(rawId);
-  // En annens oppskrift gir `not_found` (Story 5.13).
-  return id === null ? null : getRecipeFor(await currentUserId(), id);
+  if (id === null) return null;
+  const viewer = await currentUserId();
+  // En annens oppskrift gir `not_found` (Story 5.13), også en som er delt med deg: deling gir
+  // bare lesing, så redigeringssiden finnes ikke for den det deles med (Story 7.13).
+  if (!canAccessRecipe(viewer, id)) return null;
+  return getRecipeFor(viewer, id);
 });
 
 /** Fanetittel «Rediger · <tittel> · RecipeMate» (malen ligger i rotlayouten). */

@@ -10,13 +10,23 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   const { id } = await context.params;
   // `?storrelse=liten` gir det lille bildet på oppskriftskortene (Story 7.6).
   const small = new URL(request.url).searchParams.get("storrelse") === "liten";
-  const bytes = await readPhotoFor(
-    await currentUserId(),
-    id,
-    undefined,
-    undefined,
-    small ? "small" : "full",
-  );
+  let bytes: Uint8Array | null;
+  try {
+    bytes = await readPhotoFor(
+      await currentUserId(),
+      id,
+      undefined,
+      undefined,
+      small ? "small" : "full",
+    );
+  } catch (error) {
+    // En skadet fil eller en lesefeil gir et kort svar som ikke mellomlagres (Story 7.13).
+    console.error(`Kunne ikke vise bildet ${id}`, error);
+    return new Response("Kunne ikke vise bildet.", {
+      status: 500,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
   if (bytes === null) {
     return new Response("Fant ikke bildet.", {
       status: 404,

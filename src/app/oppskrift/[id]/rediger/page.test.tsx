@@ -126,9 +126,36 @@ describe("/oppskrift/[id]/rediger", () => {
     },
   );
 
+  it("en oppskrift som er delt med deg, gir notFound(): deling gir bare lesing (Story 7.13)", async () => {
+    const db = state.db!;
+    db.$client
+      .prepare(
+        "insert into users (id, email, password_hash, created_at) values (2, 'ida@eksempel.no', 'x', '2026-01-01T00:00:00.000Z')",
+      )
+      .run();
+    const created = createManualRecipe(
+      2,
+      { title: "Idas vafler", servings: 4, ingredients: ["2 egg"], steps: ["Stek."] },
+      db,
+    );
+    if (!created.ok) throw new Error("kunne ikke lagre");
+    db.$client
+      .prepare(
+        "insert into shares (owner_id, member_id, status, created_at) values (2, ?, 'accepted', '2026-01-01T00:00:00.000Z')",
+      )
+      .run(TEST_USER_ID);
+    await expect(renderPage(String(created.value.id))).rejects.toBeInstanceOf(NotFoundError);
+  });
+
   it("andre feil enn not_found kastes videre til error.tsx", async () => {
+    const created = createManualRecipe(
+      TEST_USER_ID,
+      { title: "Vafler", servings: 4, ingredients: ["2 egg"], steps: ["Stek."] },
+      state.db!,
+    );
+    if (!created.ok) throw new Error("kunne ikke lagre");
     state.forcedErrorKind = "validation";
-    const rendering = renderPage("1");
+    const rendering = renderPage(String(created.value.id));
     await expect(rendering).rejects.toThrow(/validation/);
     await expect(rendering).rejects.not.toBeInstanceOf(NotFoundError);
   });

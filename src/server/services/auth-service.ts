@@ -167,14 +167,22 @@ export function logIn(
   const limiters = source.limiters ?? authLimiters;
   const started = now().getTime();
   const clean = normalizeEmail(typeof email === "string" ? email : "");
+  // En ugyldig e-post (for eksempel flere MB tekst) blir aldri nøkkel i tellerne, så den kan
+  // ikke fylle minnet eller skyve ut andres tellere (Story 7.13). Den kan heller ikke ha konto.
+  const validEmail = isValidEmail(clean);
   if (
-    limiters.failedLoginsPerEmail.limited(clean, started) ||
+    (validEmail && limiters.failedLoginsPerEmail.limited(clean, started)) ||
     (source.client !== undefined && limiters.loginsPerClient.limited(source.client, started))
   ) {
     return err(appError("validation", "too_many_attempts"));
   }
   if (source.client !== undefined) limiters.loginsPerClient.add(source.client, started);
   const pass = typeof password === "string" ? password : "";
+  if (!validEmail) {
+    // Samme arbeid som ellers, så svartiden ikke avslører noe.
+    verifyPassword(pass.slice(0, ACCOUNT_LIMITS.passwordMaxLength), DUMMY_HASH);
+    return err(appError("validation", "wrong_credentials"));
+  }
   const row = findUserByEmail(db, clean);
   const matches = verifyPassword(
     pass.slice(0, ACCOUNT_LIMITS.passwordMaxLength),

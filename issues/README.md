@@ -29,3 +29,7 @@ Her dokumenterer vi feil og problemer som oppstår underveis i prosjektet, og hv
 | 012 | [Åpen omdirigering etter innlogging](012-apen-omdirigering-etter-innlogging.md) | Løst | 2026-12-02 | 2026-12-02 |
 | 013 | [Sikkerhetskopier over 1 MB kunne ikke importeres](013-sikkerhetskopi-over-1-mb.md) | Løst | 2026-12-02 | 2026-12-02 |
 | 014 | [Ingen grense for innloggingsforsøk](014-ingen-grense-for-innloggingsforsok.md) | Løst | 2026-12-02 | 2026-12-02 |
+| 015 | [Punkt-segmenter ga åpen omdirigering etter innlogging](015-punkt-segmenter-i-omdirigering.md) | Løst | 2026-12-11 | 2026-12-11 |
+| 016 | [En svært lang «e-post» ved innlogging ble liggende i minnet](016-lang-epost-i-innlogging.md) | Løst | 2026-12-11 | 2026-12-11 |
+| 017 | [Den det deles med, kunne se eierens ulagrede importer og redigeringssiden](017-delt-mottaker-sa-ulagrede-importer.md) | Løst | 2026-12-11 | 2026-12-11 |
+| 018 | [Klientadressen kunne velges av klienten også bak en mellomtjener](018-klientadresse-bak-mellomtjener.md) | Løst | 2026-12-11 | 2026-12-11 |

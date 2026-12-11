@@ -2,6 +2,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { connection } from "next/server";
 import { logOut, userForToken, type SignedIn, type User } from "./services/auth-service";
+import { clientAddress } from "./client-address";
 
 /** Navnet på innloggingscookien. Verdien er et tilfeldig token; databasen har bare hashen. */
 export const SESSION_COOKIE = "recipemate_session";
@@ -40,16 +41,15 @@ export async function startSession(signedIn: SignedIn): Promise<void> {
 }
 
 /**
- * Hvem forespørselen kommer fra, til grensene for innlogging (Story 7.1): den første adressen i
- * `x-forwarded-for` (Next setter den, og en mellomtjener foran appen legger klientens adresse
- * først), ellers `x-real-ip`, ellers «ukjent». Uten mellomtjener kan klienten selv skrive
- * `x-forwarded-for`; da gjelder fortsatt grensen per e-post.
+ * Hvem forespørselen kommer fra, til grensene for innlogging (Story 7.1). Se `clientAddress`: den
+ * bakerste adressen i `x-forwarded-for`, fordi en vanlig mellomtjener (for eksempel nginx med
+ * `$proxy_add_x_forwarded_for`) legger klientens adresse bakerst, etter det klienten selv har
+ * skrevet (Story 7.13; den første var fritt valgt). Uten mellomtjener setter Next headeren bare
+ * når den mangler, så da kan klienten fortsatt skrive den selv; grensen per e-post gjelder uansett.
  */
 export async function currentClient(): Promise<string> {
   const list = await headers();
-  const forwarded = list.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const client = forwarded || list.get("x-real-ip")?.trim() || "ukjent";
-  return client.slice(0, 100);
+  return clientAddress(list.get("x-forwarded-for"), list.get("x-real-ip"));
 }
 
 /** Logger ut: sletter økten i databasen og cookien i nettleseren. */

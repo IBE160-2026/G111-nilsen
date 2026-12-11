@@ -16,7 +16,7 @@ Mange som lager mat hjemme bruker oppskrifter fra ulike nettsider. Det gir flere
 
 - **Ulik oppbygging:** Oppskrifter fra ulike nettsider er satt opp på forskjellige måter, ofte med lange tekster og reklame. Brukeren må lete etter ingrediensene og fremgangsmåten hver gang.
 - **Feil antall porsjoner:** Oppskriften er laget for et annet antall personer enn brukeren trenger. Da må mengdene regnes om for hånd, noe som tar tid og lett gir feil.
-- **Ulike mål:** Amerikanske oppskrifter bruker cups, unser og pund, som må regnes om til dl og gram.
+- **Ulike mål:** Amerikanske oppskrifter bruker cups, ounces (oz) og pounds (lb), som må regnes om til dl og gram.
 - **Usikkerhet om forbedringer:** Brukeren lurer på om retten kunne blitt bedre, men vet ikke hva som passer til akkurat denne oppskriften.
 - **Oppskrifter blir borte:** Gode oppskrifter lagres som bokmerker, skjermbilder eller åpne faner, eller de glemmes.
 - **Planlegging og handling:** Å bestemme hva man skal ha til middag, og å finne ut hva man må kjøpe til hele uka, gjøres for hånd.
@@ -111,7 +111,7 @@ Oversikten under er delt etter hvor i appen funksjonen finnes (19 deler). Alle f
 **Porsjoner og mål.**
 - Velge 0,5 til 50 porsjoner med − og +, i halve steg, ved å skrive tallet, eller med glidebryteren. «Tilbakestill» går tilbake til oppskriftens eget antall.
 - Alle mengder regnes om med faste regler (se «Skalering»).
-- Velge «Vis mengder i»: som i oppskriften, volum (dl) eller vekt (gram). Cups, unser og pund regnes om, og vanlige varer regnes mellom dl og gram (merket «ca.»).
+- Velge «Vis mengder i»: som i oppskriften, volum (dl) eller vekt (gram). Cups, ounces (oz) og pounds (lb) regnes om, og vanlige varer regnes mellom dl og gram (merket «ca.»).
 - Sist valgte antall huskes på lagrede oppskrifter.
 
 **Forslag (`Få forslag`).**
@@ -295,7 +295,7 @@ Oversikten under er delt etter hvor i appen funksjonen finnes (19 deler). Alle f
 
 Skalering er appens viktigste regel. Mengden multipliseres med nytt antall porsjoner delt på oppskriftens antall. Regnestykket går alltid ut fra originalmengdene.
 
-- Enheten beholdes, med mindre brukeren velger «Vis mengder i» dl eller gram. Da regnes cups, unser og pund om, og vanlige varer regnes mellom dl og gram (merket «ca.»).
+- Enheten beholdes, med mindre brukeren velger «Vis mengder i» dl eller gram. Da regnes cups, ounces og pounds om, og vanlige varer regnes mellom dl og gram (merket «ca.»).
 - Brøker vises som ½, ¼, ¾, ⅓ og ⅔ når verdien ligger innenfor ca. 5 %. Ellers vises desimaltall med komma og høyst én desimal.
 - Udelelige ingredienser (egg, løk, hvitløksfedd) rundes til nærmeste hele tall, minst 1, og merkes «ca.».
 - Gram og milliliter over 100 avrundes til to gjeldende sifre, og under 100 til hele tall.

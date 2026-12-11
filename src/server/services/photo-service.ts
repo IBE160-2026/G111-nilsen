@@ -43,8 +43,16 @@ function ownsRecipe(userId: number | null, recipeId: number, db: Db): boolean {
 }
 
 /** Sletter fila når ingen oppskrift (eller «Nylig slettet») bruker den lenger. */
+/**
+ * Sletter fila når ingen bruker den lenger. Feiler slettingen, logges det bare: databasen er
+ * allerede oppdatert, og den timevise ryddingen tar fila senere (Story 7.13).
+ */
 async function removeIfUnused(photoId: string, db: Db, store: PhotoStore): Promise<void> {
-  if (!referencedPhotoIds(db).has(photoId)) await store.remove(photoId);
+  try {
+    if (!referencedPhotoIds(db).has(photoId)) await store.remove(photoId);
+  } catch (error) {
+    console.error(`Kunne ikke slette bildet ${photoId}`, error);
+  }
 }
 
 /**
@@ -130,8 +138,13 @@ export async function purgeOrphanPhotos(
   let removed = 0;
   for (const photo of await store.list()) {
     if (used.has(photo.id) || now.getTime() - photo.modifiedMs < ORPHAN_PHOTO_MIN_AGE_MS) continue;
-    await store.remove(photo.id);
-    removed += 1;
+    try {
+      await store.remove(photo.id);
+      removed += 1;
+    } catch (error) {
+      // Én fil som ikke kan slettes, skal ikke stoppe resten av ryddingen (Story 7.13).
+      console.error(`Kunne ikke slette bildet ${photo.id}`, error);
+    }
   }
   return removed;
 }

@@ -597,9 +597,16 @@ export function markRecipeSaved(db: Db, id: number, savedAt: string, userId: num
  * Eieren av oppskriften (Story 5.13): `{ userId: null }` for en import uten innlogging, og `null`
  * når id-en ikke finnes.
  */
-export function findRecipeOwner(db: Db, id: number): { userId: number | null } | null {
+export function findRecipeOwner(
+  db: Db,
+  id: number,
+): { userId: number | null; savedAt: string | null } | null {
   return (
-    db.select({ userId: recipes.userId }).from(recipes).where(eq(recipes.id, id)).get() ?? null
+    db
+      .select({ userId: recipes.userId, savedAt: recipes.savedAt })
+      .from(recipes)
+      .where(eq(recipes.id, id))
+      .get() ?? null
   );
 }
 
