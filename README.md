@@ -187,6 +187,8 @@ npm run build    # produksjonsbygg
 npm start        # kjør produksjonsbygget
 ```
 
+Ser stilen gammel ut etter en endring, har nettleseren gamle filer lagret: åpne siden i et privat vindu eller last den inn på nytt med Cmd+Shift+R.
+
 ### Database
 
 Appen bruker én SQLite-fil, som standard `data/recipemate.db` i prosjektmappen (mappen `data/` er ikke med i git). Du trenger ikke gjøre noe for å komme i gang: mappen, fila og tabellene opprettes automatisk første gang appen trenger databasen, for eksempel når du lagrer en oppskrift. `npm run build` lager ingen database.
@@ -435,6 +437,9 @@ issues/         Feil og problemer underveis, og hva som kan endres (én fil per 
 - [Arkitektur](_bmad-output/planning-artifacts/architecture/architecture-RecipeMate-2026-11-04/ARCHITECTURE-SPINE.md)
 - [UX: design](_bmad-output/planning-artifacts/ux-designs/ux-RecipeMate-2026-11-04/DESIGN.md) og [opplevelse](_bmad-output/planning-artifacts/ux-designs/ux-RecipeMate-2026-11-04/EXPERIENCE.md)
 - [Epics og stories](_bmad-output/planning-artifacts/epics.md)
+- [Klarhetssjekk: krav, stories og tester](_bmad-output/planning-artifacts/implementation-readiness.md)
+- [Sprintstatus](_bmad-output/implementation-artifacts/sprint-status.yaml)
+- Retrospektiver: [Epic 5](_bmad-output/implementation-artifacts/epic-5-retro-2026-11-10.md), [Epic 6](_bmad-output/implementation-artifacts/epic-6-retro-2026-12-11.md), [Epic 7](_bmad-output/implementation-artifacts/epic-7-retro-2026-12-11.md)
 - [Sikkerhetsoversikt](docs/sikkerhet.md)
 - [Tilgjengelighetsrapport](docs/tilgjengelighet.md)
 - [Issues (feil underveis)](issues/README.md)

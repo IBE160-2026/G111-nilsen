@@ -1,0 +1,191 @@
+# Sprintstatus for RecipeMate (BMAD sprint-planning-format).
+# Laget 2026-12-11 i etterkant: prosjektet hadde ikke denne fila mens epicene ble bygget
+# (se epic-5-retro-2026-11-10.md). Statusen er hentet fra specene, sesjonsloggene og commitene.
+# Én linje per spec i story_location. Storier med b-nummer (6.18b–6.37b) kom fra Majas bruk av appen.
+# Tidsstempler: MM-DD-YYYY HH:MM.
+
+generated: 12-11-2026 19:00
+last_updated: 12-11-2026 19:00
+project: RecipeMate
+project_key: NOKEY
+tracking_system: file-system
+story_location: "_bmad-output/implementation-artifacts"
+
+development_status:
+  # Epic 1: Les og skaler en oppskrift
+  epic-1: done
+  1-1-oppsett-toppmeny-visuell-profil: done
+  1-2-tolk-mengder-og-ingredienslinjer: done
+  1-3-skaler-og-formater-mengder: done
+  1-4-legg-inn-oppskrift-manuelt: done
+  1-5-se-oppskrift-og-velg-antall: done
+  1-6-kryss-av-under-matlaging: done
+  epic-1-retrospective: optional
+
+  # Epic 2: Importer oppskrift fra lenke
+  epic-2: done
+  2-1-les-oppskriftsdata: done
+  2-2-importer-fra-lenke: done
+  2-3-forsta-hvorfor-import-feilet: done
+  2-4-oppgi-porsjonsantall: done
+  epic-2-retrospective: optional
+
+  # Epic 3: Ta vare på og finn igjen
+  epic-3: done
+  3-1-se-samlingen: done
+  3-2-lagre-og-slett: done
+  3-3-mapper: done
+  3-4-favoritter: done
+  3-5-rediger-oppskrift: done
+  epic-3-retrospective: optional
+
+  # Epic 4: Forbedringsforslag
+  epic-4: done
+  4-1-forslag-i-demomodus: done
+  4-2-ta-i-bruk-forslag: done
+  4-3-forslag-fra-sprakmodell: done
+  4-4-test-kjerneflyt-og-readme: done
+  epic-4-retrospective: optional
+
+  # Epic 5: Versjon 2
+  epic-5: done
+  5-1-halve-porsjoner: done
+  5-2-sok-og-filter: done
+  5-3-glidebryter-for-porsjoner: done
+  5-4-kokemodus: done
+  5-5-metriske-mal: done
+  5-6-ingredienser-per-steg: done
+  5-7-handleliste: done
+  5-8-har-hjemme: done
+  5-9-mal-dl-og-gram: done
+  5-10-forslag-som-passer: done
+  5-11-forslag-i-oppskriften: done
+  5-12-forslag-i-stegteksten: done
+  5-13-innlogging: done
+  epic-5-retrospective: done
+
+  # Epic 6: Videre utvikling
+  epic-6: done
+  6-1-forslag-i-ingredienslisten: done
+  6-2-tid-for-oppskriften: done
+  6-3-notater-og-sist-laget: done
+  6-4-ukemeny: done
+  6-4b-toem-har-hjemme: done
+  6-4c-alle-uker: done
+  6-4d-lagre-uka: done
+  6-4e-forside: done
+  6-4f-handleliste-sok-nullstill: done
+  6-4g-lagre-handlelisten: done
+  6-5-tidtaker-i-kokemodus: done
+  6-6-utskriftsvennlig-oppskrift: done
+  6-6b-passer-til: done
+  6-7-merkelapper: done
+  6-8-vurdering: done
+  6-9-sortering: done
+  6-10-egen-variant: done
+  6-11-nylig-slettet: done
+  6-12-hva-kan-jeg-lage: done
+  6-13-middagsforslag: done
+  6-14-lim-inn-tekst: done
+  6-15-eksport-import: done
+  6-16-pwa: done
+  6-17-handleliste-uten-nett: done
+  6-18b-snarveier-forsiden: done
+  6-19-dele-samlingen: done
+  6-20b-statistikk: done
+  6-21b-angre-laget-og-statistikklenke: done
+  6-22b-forbedringer-etter-statistikk: done
+  6-26b-rettinger-011-og-basisvarer: done
+  6-27b-sammensatte-ord-i-hva-kan-jeg-lage: done
+  6-28b-stor-forbokstav: done
+  6-29b-stor-forbokstav-overalt: done
+  6-30b-angre-mappesletting: done
+  6-31b-velg-snarveier: done
+  6-32b-delelister-i-ingredienser: done
+  6-33b-valgfritt-antall-og-utbytte: done
+  6-34b-delt-slik-gjor-du: done
+  6-35b-hentet-fra: done
+  6-36b-oversett-til-norsk: done
+  6-37b-norsk-i-handleliste-og-ukemeny: done
+  epic-6-retrospective: done
+
+  # Epic 7: Sikkerhet, design og tilgjengelighet
+  epic-7: done
+  7-1-sikkerhetsgjennomgang: done
+  7-2-issues-pa-github: done
+  7-3-designsystem: done
+  7-4-ny-oppskriftsside: done
+  7-5-egne-bilder: done
+  7-6-bilde-pa-kort: done
+  7-7-oppskrifter-og-toppmeny: done
+  7-8-forside-og-importer: done
+  7-9-handleliste-og-ukemeny: done
+  7-10-appikoner-og-finpuss: done
+  7-11-tilgjengelighetstest: done
+  epic-7-retrospective: done
+
+  # Utenfor storiene: rettelsen for GitHub-issue 005 (spec-gh-005-enhet-klistret-pa-navn.md) er ferdig.
+
+# Tiltak fra retrospektivene (epic-5-retro-2026-11-10.md, epic-6-retro-2026-12-11.md, epic-7-retro-2026-12-11.md).
+action_items:
+  - epic: 5
+    action: "A1 Uavhengig sikkerhetsgjennomgang av kontoer og tilgang"
+    owner: "Claude"
+    status: done
+    note: "Gjort som Story 7.1 (egen gjennomgang, issues 012–014)."
+  - epic: 5
+    action: "A2 Regelen for gyldig opprinnelig antall i src/lib/recipe-input.ts"
+    owner: "Claude"
+    status: done
+  - epic: 5
+    action: "A3 useId() i ManualRecipeForm"
+    owner: "Claude"
+    status: done
+  - epic: 5
+    action: "A4 Merk erstattede specer og samle utsatte punkter i deferred-work.md"
+    owner: "Claude"
+    status: done
+  - epic: 5
+    action: "A5 Én felles ordmatching i domenet for mål, steg og forslag"
+    owner: "Utsatt"
+    status: open
+  - epic: 5
+    action: "A6 Grense for innloggingsforsøk og glemt passord"
+    owner: "Claude"
+    status: in-progress
+    note: "Grensen er gjort i Story 7.1; glemt passord er fortsatt kandidat (FR-39)."
+  - epic: 5
+    action: "A7 Test på ekte mobil og i mørk modus"
+    owner: "Maja"
+    status: in-progress
+    note: "Mørk modus er gjennomgått (7.8–7.10) og målt med axe (7.11); ekte iPhone gjenstår."
+  - epic: 5
+    action: "A8 Legg storien inn i epics.md før den bygges, og del store storier"
+    owner: "Maja og Claude"
+    status: in-progress
+    note: "Fulgt for de fleste storiene; fem specer mangler egen overskrift i epics.md (se E6-A1)."
+  - epic: 6
+    action: "E6-A1 Legg inn manglende stories i epics.md (6.4g, 6.26b–6.28b, 6.35b)"
+    owner: "Claude"
+    status: open
+  - epic: 6
+    action: "E6-A2 Nye krav i PRD for statistikk og oversettelse, og PRD-status oppdatert"
+    owner: "Claude"
+    status: open
+  - epic: 6
+    action: "E6-A3 Test oversettelse med ekte LLM_API_KEY"
+    owner: "Maja"
+    status: open
+    note: "Utsatt av Maja 2026-12-11."
+  - epic: 7
+    action: "E7-A1 Krav i PRD for egne bilder, og arkitekturen oppdatert (bilder, oversettelse, innloggingsgrense, sikkerhetshoder)"
+    owner: "Claude"
+    status: open
+  - epic: 7
+    action: "E7-A2 EXPERIENCE.md oppdatert etter den nye designen, og riktig navn på Epic 7 i epiclista"
+    owner: "Claude"
+    status: open
+  - epic: 7
+    action: "E7-A3 Bildeopplasting og appikon på ekte iPhone, VoiceOver og 200 % tekst"
+    owner: "Maja"
+    status: open

@@ -1,0 +1,95 @@
+# Klarhetssjekk (implementation readiness): RecipeMate
+
+**Dato:** 11. desember 2026
+**Metode:** BMAD sprint-planning, «readiness gate» (`.claude/skills/bmad-sprint-planning/references/readiness-gate.md`)
+**Resultat:** CONCERNS: planen kan bygges, og alt som er forpliktet, er bygget. Planleggingsdokumentene henger etter det som er bygget i Epic 6 og 7 (se «Funn»).
+
+## Gjort i etterkant
+
+BMAD-metoden har en klarhetssjekk før bygging begynner. Den ble ikke gjort for RecipeMate. Epic 1–4 ble planlagt før bygging, men Epic 5 og 6 ble skrevet inn i planen underveis (`sprint-change-proposal-2026-11-10.md`, retrospektiven for Epic 5). Denne sjekken er derfor gjort etter at alle sju epics er bygget. Den svarer på det samme spørsmålet: kan hvert krav spores til en story og en test, og kan hver story spores tilbake til et krav? Den kan ikke vise at planen var klar før byggingen.
+
+## Dokumentene som finnes
+
+| Dokument | Sist oppdatert | Status |
+|---|---|---|
+| `product-brief.md` | 2026-12-11 | Versjon 3, alle funksjoner |
+| `prds/prd-RecipeMate-2026-11-04/prd.md` | 2026-11-12 | `active`; FR-1–FR-38, FR-43, kandidatene FR-39, FR-41, FR-42 og «ikke nå» FR-40; NFR-1–NFR-9 |
+| `architecture/architecture-RecipeMate-2026-11-04/ARCHITECTURE-SPINE.md` | 2026-11-10 | `draft`; AD-1–AD-12 |
+| `ux-designs/ux-RecipeMate-2026-11-04/DESIGN.md` | 2026-12-09 | Nytt designsystem (Story 7.3) |
+| `ux-designs/ux-RecipeMate-2026-11-04/EXPERIENCE.md` | 2026-11-10 | Før designrunden |
+| `epics.md` | 2026-12-11 | Epic 1–7, 76 story-overskrifter |
+| `implementation-artifacts/spec-*.md` | løpende | 84 specer og én rettelse (`spec-gh-005`) |
+| `implementation-artifacts/sprint-status.yaml` | 2026-12-11 | Laget i etterkant; godkjent av `sprint_plan.py validate` |
+
+## Sporbarhet: krav til story og test
+
+«Storier» viser specene som bygger kravet. «Ende-til-ende» viser testen i `e2e/kjerneflyt.spec.ts` som dekker kravet; «–» betyr at kravet bare er dekket av enhets- og komponenttester (se «Tester» i specene).
+
+| Krav | Kort | Storier | Ende-til-ende |
+|---|---|---|---|
+| FR-1 | Importere fra lenke | 2.1, 2.2 | UJ-1 |
+| FR-2 | Feilmelding når import feiler | 2.3 | UJ-2 (oversiktsside) |
+| FR-3 | Porsjonsantall som mangler | 2.4, 6.33b | Kake uten porsjoner |
+| FR-4 | Legge inn selv | 1.4, 6.32b–6.34b | Delelister, kake med utbytte |
+| FR-5, FR-6 | Fast format, utolkbare linjer | 1.5, 6.28b–6.29b, 6.35b | UJ-1 |
+| FR-7, FR-8, FR-9 | Porsjonsvalg, skalering, tolking | 1.2, 1.3, 1.5 | UJ-1, UJ-3 |
+| FR-10, FR-11, FR-12 | Forslag, ta i bruk, uten nøkkel | 4.1, 4.2, 4.3 | UJ-2 |
+| FR-13 | Lagre og slette | 3.2 | UJ-1, slettet oppskrift |
+| FR-14 | Mapper | 3.3, 6.30b | UJ-1, angre mappe |
+| FR-15 | Favoritter | 3.4 | UJ-1, UJ-3 |
+| FR-16 | Finne igjen | 3.1 | UJ-3 |
+| FR-17 | Avkrysning | 1.6 | – |
+| FR-18 | Redigere | 3.5 | Egen variant |
+| FR-19 | Halve porsjoner og glidebryter | 5.1, 5.3 | Søk, halv porsjon og kokemodus |
+| FR-20 | Søk og filtrering | 5.2 | Søk; merkelapper |
+| FR-21 | Kokemodus | 5.4, 5.6 | Søk, halv porsjon og kokemodus |
+| FR-22 | Velge mål | 5.5, 5.9 | – |
+| FR-23 | Handleliste | 5.7, 6.4f, 6.4g | Handleliste fra lagret oppskrift |
+| FR-24 | Har hjemme | 5.8, 6.4b | Handleliste; Hva kan jeg lage? |
+| FR-25, FR-26 | Forslag uten nøkkel og i oppskriften | 5.10, 5.11, 5.12 | UJ-2 |
+| FR-27 | Kontoer | 5.13 | Innlogging |
+| FR-28 | Forslag i ingredienslisten | 6.1 | UJ-2 |
+| FR-29 | Tid | 6.2 | – |
+| FR-30 | Notater, «passer til», sist laget | 6.3, 6.6b, 6.21b | Statistikk (Laget i dag) |
+| FR-31 | Ukemeny | 6.4, 6.4c, 6.4d | Ukemeny og handleliste |
+| FR-32 | Tidtaker | 6.5 | Tidtaker i kokemodus |
+| FR-33 | Utskrift | 6.6 | – |
+| FR-34 | Organisering | 6.7, 6.8, 6.9, 6.10, 6.11 | Merkelapper, stjerner, sortering, variant, slettet |
+| FR-35 | Finne noe å lage | 6.12, 6.13, 6.26b, 6.27b | Hva kan jeg lage?, middagsforslag |
+| FR-36 | Import og eksport | 6.14, 6.15 | Lim inn tekst; eksport og import |
+| FR-37 | Mobil | 6.16, 6.17 | Installerbar app; handleliste uten nett |
+| FR-38 | Deling | 6.19 | Dele samlingen |
+| FR-43 | Forside | 6.4e, 6.18b, 6.31b | Forsiden har snarveier |
+| NFR-1 | Kjørbarhet | 1.1, 4.4 | CI (`ci.yml`) |
+| NFR-2 | Testbarhet | 2.1, 4.4 | Alle bruker lagrede testsider |
+| NFR-3 | Ytelse | 2.2 | – |
+| NFR-4 | Sikkerhet | 2.2, 5.13, 7.1 | Sikkerhet; innlogging |
+| NFR-5 | Tilgjengelighet og design | 1.1, 7.3–7.11 | Tastatur; `tilgjengelighet.spec.ts` |
+| NFR-6 | Språk | alle | Alle |
+| NFR-7 | Personvern og opphavsrett | 2.1, 5.13, 7.5 | Eget bilde er privat |
+| NFR-8 | Grenser for språkmodellen | 4.3, 6.36b | – |
+| NFR-9 | Lagring i nettleseren | 6.17 | Handleliste uten nett |
+
+Kandidatene FR-39 (glemt passord), FR-41 (offentlig lenke) og FR-42 (delt handleliste), og FR-40 (stemmestyring, «ikke nå»), har ingen story. Det stemmer med PRD-en.
+
+## Storier uten krav
+
+| Storier | Hva | Mangler |
+|---|---|---|
+| 6.20b, 6.22b | Statistikk | Krav i PRD |
+| 6.36b, 6.37b | Oversette engelske oppskrifter til norsk | Krav i PRD og beslutning i arkitekturen (`TranslationProvider`) |
+| 7.5, 7.6 | Egne bilder | Krav i PRD og beslutning i arkitekturen (`PhotoStore`, ruten `/bilde/<id>`) |
+| 7.2 | Issues speilet på GitHub | Prosess, ikke produktkrav. I orden. |
+| gh-005 | Rettelse: enhet klistret på navnet | Feilretting under FR-9. I orden. |
+
+## Funn
+
+| # | Alvor | Funn | Hvor | Rettes med |
+|---|---|---|---|---|
+| R1 | Middels | Tre funksjoner er bygget uten krav i PRD-en: statistikk, oversettelse og egne bilder. | `prd.md` (2026-11-12) | `bmad-prd`, oppdatering (tiltak E6-A2 og E7-A1) |
+| R2 | Middels | Arkitekturen mangler beslutninger fra Epic 6–7: oversettelse, egne bilder, grense for innloggingsforsøk og sikkerhetshoder. | `ARCHITECTURE-SPINE.md` (2026-11-10) | `bmad-architecture`, oppdatering (E7-A1) |
+| R3 | Lav | `EXPERIENCE.md` beskriver grensesnittet før designrunden. | `EXPERIENCE.md` (2026-11-10) | `bmad-ux`, oppdatering (E7-A2) |
+| R4 | Lav | Fem specer har ingen egen overskrift i `epics.md` (6.4g, 6.26b, 6.27b, 6.28b, 6.35b). Epiclista sier «FR-28 til FR-39» for Epic 6 (FR-39 er ikke bygget, FR-43 mangler) og «Design (planlagt)» for Epic 7. | `epics.md` linje 135 og 137 | Rett direkte (E6-A1, E7-A2) |
+| R5 | Lav | UX-DR2 og UX-DR3 i `epics.md` beskriver den gamle designen (Georgia, «Samlingen» i menyen). Designsystemet i 7.3 har erstattet dem. | `epics.md`, «UX-designkrav» | Merk dem som erstattet av `DESIGN.md` (E7-A2) |
+
+Ingen funn hindrer bygging. Hvert forpliktet krav har minst én story, og hver story har spec, tester og commit.
