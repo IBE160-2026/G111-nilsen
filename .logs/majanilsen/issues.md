@@ -114,3 +114,4 @@
 - 894 Appikoner og finpuss (7.10). Åpent: test ikonet på iPhone (legg appen til på nytt).
 - 893 Ny product-brief med alle funksjoner (versjon 3).
 - 892 Oppdatert README med nye skjermbilder. Åpent: skjermbilde med eget bilde av en rett.
+- 891 Tilgjengelighetstest med axe (7.11). Åpent: VoiceOver og 200 %/400 % zoom for hånd.
