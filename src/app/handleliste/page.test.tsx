@@ -38,8 +38,10 @@ beforeEach(() => {
 
 type AsyncComponent = (props: unknown) => Promise<ReactElement>;
 
-async function renderPage(uke?: string, liste?: string) {
-  const page = HandlelistePage({ searchParams: Promise.resolve({ uke, liste }) }) as ReactElement<{
+async function renderPage(uke?: string, liste?: string, eier?: string) {
+  const page = HandlelistePage({
+    searchParams: Promise.resolve({ uke, liste, eier }),
+  }) as ReactElement<{
     children: ReactElement[];
   }>;
   const [heading, suspense] = page.props.children as [
@@ -294,6 +296,119 @@ describe("uten innlogging (Story 5.13)", () => {
       );
     } finally {
       session.userId = 1;
+    }
+  });
+});
+
+describe("delt handleliste, ?eier= (Story 7.14)", () => {
+  const IDA = 2;
+  const T = "2026-11-09T10:00:00.000Z";
+  beforeEach(() => {
+    state
+      .db!.$client.prepare(
+        "insert into users (id, email, password_hash, created_at) values (?, 'ida@eksempel.no', 'x', ?)",
+      )
+      .run(IDA, T);
+  });
+  function share(status = "accepted") {
+    state
+      .db!.$client.prepare(
+        "insert into shares (owner_id, member_id, status, created_at) values (?, ?, ?, ?)",
+      )
+      .run(IDA, TEST_USER_ID, status, T);
+  }
+  function idaRecipe(title: string) {
+    return insertRecipe(state.db!, { ...recipe(title, T), userId: IDA });
+  }
+
+  it("viser eierens uke med avkrysningene hennes, uten lenke til ukemenyen", async () => {
+    share();
+    const waffles = idaRecipe("Idas vafler");
+    insertRecipe(state.db!, recipe("Min taco", T));
+    addToWeek(IDA, waffles, "2026-11-10", 2, state.db!);
+    setCheck(IDA, "2026-11-09", "melk|dl", true, state.db!);
+    render((await renderPage("2026-11-11", undefined, String(IDA))).content);
+    expect(screen.getByText(/Handlelisten til ida@eksempel\.no/)).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Idas vafler" })).toBeChecked();
+    expect(screen.queryByRole("checkbox", { name: "Min taco" })).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /dl Melk/ })).toBeChecked();
+    expect(screen.queryByRole("link", { name: "Ukemeny" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Forrige uke/ })).toHaveAttribute(
+      "href",
+      `/handleliste?eier=${IDA}&uke=2026-11-02`,
+    );
+  });
+
+  it("viser «Delt med deg» med eierens uke og lagrede lister", async () => {
+    share();
+    const waffles = idaRecipe("Idas vafler");
+    const saved = saveSavedList(IDA, "Helg", [{ recipeId: waffles, servings: 2 }], state.db!);
+    if (!saved.ok) throw new Error("feil");
+    insertRecipe(state.db!, recipe("Min taco", T));
+    render((await renderPage()).content);
+    const section = screen
+      .getByRole("heading", { level: 2, name: "Delt med deg" })
+      .closest("section")!;
+    expect(within(section).getByText("Fra ida@eksempel.no")).toBeInTheDocument();
+    expect(
+      within(section).getByRole("link", {
+        name: "Åpne handlelisten for uka fra ida@eksempel.no",
+      }),
+    ).toHaveAttribute("href", `/handleliste?eier=${IDA}`);
+    expect(
+      within(section).getByRole("link", { name: "Åpne Helg fra ida@eksempel.no" }),
+    ).toHaveAttribute("href", `/handleliste?eier=${IDA}&liste=${saved.value.id}`);
+  });
+
+  it("åpner eierens lagrede liste med avkrysningene", async () => {
+    share();
+    const waffles = idaRecipe("Idas vafler");
+    const saved = saveSavedList(IDA, "Helg", [{ recipeId: waffles, servings: 2 }], state.db!);
+    if (!saved.ok) throw new Error("feil");
+    state
+      .db!.$client.prepare("insert into list_checks (list_id, item_key) values (?, 'melk|dl')")
+      .run(saved.value.id);
+    render((await renderPage(undefined, String(saved.value.id), String(IDA))).content);
+    expect(screen.getByText("Lagret liste: Helg.")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /dl Melk/ })).toBeChecked();
+  });
+
+  it("uten godtatt deling sier den fra, og viser brukerens egen liste", async () => {
+    share("pending");
+    idaRecipe("Idas vafler");
+    insertRecipe(state.db!, recipe("Min taco", T));
+    render((await renderPage(undefined, undefined, String(IDA))).content);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Fant ikke handlelisten. Kanskje delingen er avsluttet.",
+    );
+    expect(screen.getByRole("checkbox", { name: "Min taco" })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: "Idas vafler" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Delt med deg" })).not.toBeInTheDocument();
+  });
+
+  it("sier også fra når brukeren ikke har egne oppskrifter", async () => {
+    share("pending");
+    idaRecipe("Idas vafler");
+    render((await renderPage(undefined, undefined, String(IDA))).content);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Fant ikke handlelisten. Kanskje delingen er avsluttet.",
+    );
+    expect(screen.getByText("Du har ingen lagrede oppskrifter ennå.")).toBeInTheDocument();
+  });
+
+  it("eieren får vite hvem som ser og krysser av i de samme listene", async () => {
+    share();
+    session.userId = IDA;
+    try {
+      idaRecipe("Idas vafler");
+      render((await renderPage()).content);
+      expect(
+        screen.getByText(
+          "Delt med test@example.com: dere ser og krysser av i de samme handlelistene.",
+        ),
+      ).toBeInTheDocument();
+    } finally {
+      session.userId = TEST_USER_ID;
     }
   });
 });

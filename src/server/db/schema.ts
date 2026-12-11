@@ -241,6 +241,23 @@ export const shoppingListItems = sqliteTable(
 );
 
 /**
+ * Avkrysninger i en lagret handleliste (Story 7.14): hvilke varer (`itemKey`, som i handlelisten)
+ * som er krysset av. Hører til listen, så eieren og de eieren deler med, ser det samme. Slettes
+ * med listen.
+ */
+export const listChecks = sqliteTable(
+  "list_checks",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    listId: integer("list_id")
+      .notNull()
+      .references(() => shoppingLists.id, { onDelete: "cascade" }),
+    itemKey: text("item_key").notNull(),
+  },
+  (table) => [uniqueIndex("list_checks_unique_idx").on(table.listId, table.itemKey)],
+);
+
+/**
  * Nylig slettede oppskrifter (Story 6.11): et øyeblikksbilde (`snapshot`, JSON) av oppskriften med
  * innhold, mappe, merkelapper, forslag og plass i ukemeny og handlelister. Slettes av eieren, etter
  * en uke og med brukeren.

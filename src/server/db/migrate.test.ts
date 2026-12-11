@@ -158,6 +158,7 @@ describe("migrasjon 0001 (Story 3.1: manuelle oppskrifter i samlingen)", () => {
       "0018_yield_note",
       "0019_recipe_translations",
       "0020_recipe_photo",
+      "0021_list_checks",
     ]);
     expect(existsSync(join(migrationsFolder(), "meta", "0001_snapshot.json"))).toBe(true);
   });

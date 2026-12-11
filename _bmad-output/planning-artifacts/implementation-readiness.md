@@ -13,7 +13,7 @@ BMAD-metoden har en klarhetssjekk før bygging begynner. Den ble ikke gjort for 
 | Dokument | Sist oppdatert | Status |
 |---|---|---|
 | `product-brief.md` | 2026-12-11 | Versjon 3, alle funksjoner |
-| `prds/prd-RecipeMate-2026-11-04/prd.md` | 2026-12-11 | `active`; FR-1–FR-38, FR-43–FR-46, kandidatene FR-39, FR-41, FR-42 og «ikke nå» FR-40; NFR-1–NFR-9 |
+| `prds/prd-RecipeMate-2026-11-04/prd.md` | 2026-12-11 | `active`; FR-1–FR-38, FR-42–FR-46, kandidatene FR-39 og FR-41 og «ikke nå» FR-40; NFR-1–NFR-9 |
 | `architecture/architecture-RecipeMate-2026-11-04/ARCHITECTURE-SPINE.md` | 2026-12-11 | `draft`; AD-1–AD-16 |
 | `ux-designs/ux-RecipeMate-2026-11-04/DESIGN.md` | 2026-12-09 | Nytt designsystem (Story 7.3) |
 | `ux-designs/ux-RecipeMate-2026-11-04/EXPERIENCE.md` | 2026-12-11 | Etter designrunden |
@@ -60,6 +60,7 @@ BMAD-metoden har en klarhetssjekk før bygging begynner. Den ble ikke gjort for 
 | FR-37 | Mobil | 6.16, 6.17 | Installerbar app; handleliste uten nett |
 | FR-38 | Deling | 6.19 | Dele samlingen |
 | FR-43 | Forside | 6.4e, 6.18b, 6.31b | Forsiden har snarveier |
+| FR-42 | Delt handleliste (bygget 2026-12-11) | 7.14 | Delt handleliste |
 | FR-44 | Statistikk (lagt til 2026-12-11) | 6.20b, 6.21b, 6.22b | Statistikk viser hva som er laget oftest |
 | FR-45 | Oversettelse (lagt til 2026-12-11) | 6.36b, 6.37b | Engelsk oppskrift får «Oversett til norsk» |
 | FR-46 | Egne bilder (lagt til 2026-12-11) | 7.5, 7.6 | Eget bilde kan lastes opp og er privat |
@@ -73,7 +74,7 @@ BMAD-metoden har en klarhetssjekk før bygging begynner. Den ble ikke gjort for 
 | NFR-8 | Grenser for språkmodellen | 4.3, 6.36b | – |
 | NFR-9 | Lagring i nettleseren | 6.17 | Handleliste uten nett |
 
-Kandidatene FR-39 (glemt passord), FR-41 (offentlig lenke) og FR-42 (delt handleliste), og FR-40 (stemmestyring, «ikke nå»), har ingen story. Det stemmer med PRD-en.
+Kandidatene FR-39 (glemt passord) og FR-41 (offentlig lenke), og FR-40 (stemmestyring, «ikke nå»), har ingen story. FR-42 var kandidat da sjekken ble gjort, og ble bygget samme dag i Story 7.14. Det stemmer med PRD-en.
 
 ## Storier uten krav
 

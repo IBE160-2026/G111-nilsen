@@ -158,8 +158,9 @@ Skjermbildene i denne fila er tatt etter designrunden (7.3–7.10).
 - **Automatisk test av tilgjengelighet (7.11):** axe-core måler alle sidene mot WCAG 2.1 A og AA, i lys og mørk modus ved 360 og 1280 px, og sjekker at ingen side ruller sidelengs (124 målinger). Ett funn ble rettet: knappen «+ ½» heter nå «+ ½ porsjon». Resultatet står i [`docs/tilgjengelighet.md`](docs/tilgjengelighet.md).
 - **Felles ordmatching (7.12):** omregning mellom dl og gram, ingredienser per steg, forslagene og «Hva kan jeg lage?» bruker de samme byggesteinene for å matche ingrediensnavn (`src/domain/word-match.ts`). Ingen endring for brukeren.
 - **Uavhengig gjennomgang (7.13):** tre agenter som ikke hadde sett koden, gikk gjennom innlogging, tilgang og deling, og bilder og import. 12 funn: 9 er rettet med tester (blant annet en åpen omdirigering og at den det deles med kunne se ulagrede importer), og 3 er dokumentert i [`docs/sikkerhet.md`](docs/sikkerhet.md). Se `issues/015`–`018`.
+- **Delt handleliste (7.14, FR-42):** den du deler samlingen med, får handlelisten din for uka og de lagrede handlelistene under «Delt med deg». Dere krysser av i den samme listen, og den andres avkrysninger kommer fram av seg selv innen noen sekunder. Den andre kan endre og lagre listen hos deg, med oppskrifter fra samlingen din. Lagrede lister husker nå også avkrysningene.
 
-Ikke bygget ennå: offentlig lenke til én oppskrift, glemt passord og delt handleliste (kandidater), og stemmestyring i kokemodus (utsatt).
+Ikke bygget ennå: offentlig lenke til én oppskrift og glemt passord (kandidater), og stemmestyring i kokemodus (utsatt).
 
 ## Komme i gang
 
@@ -363,7 +364,7 @@ npm run test:e2e
 
 `npm run test:e2e` bygger appen og starter den på port 3100 med en midlertidig database (`.e2e/`, slettes ved hver kjøring), lagrede oppskriftssider i stedet for nettet (`IMPORT_SOURCE=fixtures`) og uten språkmodellnøkkel (eksempelforslag). Ingen test bruker nettverket. Stopp `npm run dev` først, siden bygget bruker samme `.next`-mappe.
 
-`e2e/kjerneflyt.spec.ts` kjører hver gang ved 360 px og 1280 px (31 tester per bredde, 62 til sammen), og `e2e/tilgjengelighet.spec.ts` legger til 2 per bredde (66 til sammen). Hver test logger inn med en egen testkonto per skjermbredde (kontoen lages første gang):
+`e2e/kjerneflyt.spec.ts` kjører hver gang ved 360 px og 1280 px (32 tester per bredde, 64 til sammen), og `e2e/tilgjengelighet.spec.ts` legger til 2 per bredde (68 til sammen). Hver test logger inn med en egen testkonto per skjermbredde (kontoen lages første gang):
 
 - **Innlogging:** hent en oppskrift uten konto, «Logg inn for å lagre», lag konto (med feil passord først), lagre, se at en annen nettleser ikke finner oppskriften, og logg ut.
 - **UJ-1:** importer en oppskrift, velg ett flere porsjoner, lagre i en ny mappe og gjør den til favoritt.
@@ -386,6 +387,7 @@ npm run test:e2e
 - **Oversettelse:** en engelsk oppskrift får «Oversett til norsk», som forklarer at nøkkel mangler.
 - **Egne bilder:** et bilde lastes opp, vises øverst og på kortet, og kan ikke åpnes av andre kontoer.
 - **Angre mappe:** en slettet mappe kommer tilbake med oppskriftene sine.
+- **Delt handleliste:** to kontoer i hver sin nettleser; den ene krysser av i den andres lagrede liste, og det kommer fram hos eieren uten omlasting. Etter at delingen er avsluttet, finnes listen ikke lenger.
 - **Gammel adresse:** `/samlingen` sendes videre til `/oppskrifter`.
 - **Sikkerhet:** sikkerhetshodene er satt, og innlogging sender aldri videre til en annen side.
 - **Tilgjengelighet:** axe-core på alle sidene, uten og med innlogging, i lys og mørk modus, og ingen sidelengs rulling (se [`docs/tilgjengelighet.md`](docs/tilgjengelighet.md)).

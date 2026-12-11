@@ -37,7 +37,7 @@ Dette dokumentet deler kravene fra PRD, UX (DESIGN.md og EXPERIENCE.md) og arkit
 - FR-17: Avkrysning av ingredienslinjer og steg under matlaging; påvirker ikke skalering; lagres ikke.
 - FR-18: Redigere tittel, opprinnelig porsjonsantall, ingredienser og steg i en lagret oppskrift med samme skjema og tolking som FR-4 (lagt til 2026-11-09).
 - FR-19 til FR-27 (versjon 2, lagt til 2026-11-10, se `sprint-change-proposal-2026-11-10.md` og PRD §4.6): halve porsjoner og glidebryter (FR-19), søk og filtrering (FR-20), kokemodus (FR-21), velge mål dl/gram (FR-22), handleliste (FR-23), «Har hjemme» (FR-24), forslag som passer oppskriften uten nøkkel (FR-25), forslag i oppskriften (FR-26), kontoer og egne oppskrifter (FR-27).
-- FR-28 til FR-38 og FR-43 (Epic 6, PRD §4.7): forslag i ingredienslisten (FR-28), tid (FR-29), notater og sist laget (FR-30), ukemeny (FR-31), tidtaker (FR-32), utskrift (FR-33), organisering (FR-34), finne noe å lage (FR-35), import og eksport (FR-36), mobil (FR-37), deling (FR-38) og forside (FR-43). FR-39, FR-41 og FR-42 er kandidater, og FR-40 er «ikke nå».
+- FR-28 til FR-38 og FR-43 (Epic 6, PRD §4.7): forslag i ingredienslisten (FR-28), tid (FR-29), notater og sist laget (FR-30), ukemeny (FR-31), tidtaker (FR-32), utskrift (FR-33), organisering (FR-34), finne noe å lage (FR-35), import og eksport (FR-36), mobil (FR-37), deling (FR-38) og forside (FR-43). FR-39 og FR-41 er kandidater, og FR-40 er «ikke nå». FR-42 (delt handleliste) ble bygget i Story 7.14.
 - FR-44 til FR-46 (lagt til 2026-12-11 etter klarhetssjekken, PRD §4.8): statistikk (FR-44), oversette engelske oppskrifter til norsk (FR-45) og egne bilder (FR-46).
 
 ### Ikke-funksjonelle krav
@@ -113,6 +113,7 @@ Dette dokumentet deler kravene fra PRD, UX (DESIGN.md og EXPERIENCE.md) og arkit
 - FR-28–FR-38, FR-43: Epic 6 – videre utvikling
 - FR-44, FR-45: Epic 6 – statistikk og oversettelse
 - FR-46: Epic 7 – egne bilder
+- FR-42: Epic 7 – delt handleliste (Story 7.14)
 
 ## Epic-liste
 
@@ -142,7 +143,7 @@ Flere funksjoner fra Majas ønskeliste: forslag i ingredienslisten, tid, notater
 
 ### Epic 7: Sikkerhet, design og tilgjengelighet
 Sikkerhetsgjennomgang, issues på GitHub, en samlet designrunde der `DESIGN.md` ble oppdatert først (BMAD UX) og deretter sidene, egne bilder og automatisk test av tilgjengelighet. Publisering (hosting) ble ikke gjort; det er ikke et krav.
-**Krav:** FR-46, NFR-4, NFR-5
+**Krav:** FR-42, FR-46, NFR-4, NFR-5
 
 NFR og UX-DR dekkes i storiene som trenger dem. README oppdateres i siste story i hver epic.
 
@@ -1636,3 +1637,29 @@ slik at feil som egen gjennomgang overså, blir funnet og rettet.
 **Gitt** kontoer og innlogging, tilgang mellom kontoer og deling, og egne bilder og import
 **Når** tre uavhengige agenter går gjennom koden
 **Så** er hvert funn sjekket på nytt, rettet med test eller dokumentert, og står i triageloggen i spec-7-13 og i `issues/015`–`018`
+
+### Story 7.14: delt handleliste (FR-42)
+
+Som Ida, som deler samlingen med Per,
+vil jeg at vi handler fra de samme listene,
+slik at vi kan dele på handlingen og se hva den andre allerede har lagt i kurven.
+
+**Akseptansekriterier:**
+
+**Gitt** at Ida deler samlingen med Per, og Per har godtatt
+**Når** Per åpner Handleliste
+**Så** står Idas handleliste for uka og Idas lagrede handlelister under «Delt med deg»
+
+**Gitt** at Per har åpnet en av Idas handlelister
+**Når** han krysser av en vare
+**Så** er den krysset av for Ida også, og Ida ser det etter noen sekunder uten å laste siden på nytt
+
+**Gitt** at Per har åpnet en av Idas handlelister
+**Når** han endrer oppskrifter eller porsjoner og lagrer listen
+**Så** lagres den hos Ida; han kan bare velge oppskrifter fra Idas samling, og bare Ida kan slette listen
+
+**Gitt** en lagret handleliste
+**Så** huskes avkrysningene, også når listen ikke er delt
+
+**Gitt** at delingen avsluttes, eller at noen som ikke har fått en godtatt deling prøver
+**Så** finnes ikke Idas lister for dem

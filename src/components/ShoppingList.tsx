@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   buildShoppingList,
   capitalizeFirst,
@@ -59,12 +59,20 @@ type Props = {
   listName?: string;
   /** Oppskrifter som er valgt fra start, med antall porsjoner (fra ukemenyen, Story 6.4). */
   initialSelection?: Readonly<Record<number, number>>;
-  /** Avkrysninger som huskes for en uke i ukemenyen (Story 6.4c); uten den huskes de ikke. */
-  weekChecks?: {
+  /**
+   * Avkrysninger som huskes: for en uke i ukemenyen (Story 6.4c) eller en lagret liste (Story
+   * 7.14). Uten den huskes de ikke. Med `poll` hentes avkrysningene på nytt hvert 5. sekund mens
+   * fanen er synlig, så det den andre krysser av i en delt liste, kommer fram av seg selv.
+   */
+  savedChecks?: {
     initial: readonly string[];
     onChange: (key: string, checked: boolean) => Promise<ActionResult>;
+    poll?: () => Promise<readonly string[] | null>;
   };
 };
+
+/** Hvor ofte avkrysningene hentes på nytt (Story 7.14). */
+export const CHECKS_POLL_MS = 5000;
 
 export default function ShoppingList({
   recipes,
@@ -73,7 +81,7 @@ export default function ShoppingList({
   onRemovePantry,
   onClearPantry,
   initialSelection = {},
-  weekChecks,
+  savedChecks,
   onSaveList,
   listName = "",
 }: Props) {
@@ -96,8 +104,10 @@ export default function ShoppingList({
   );
   const [system, setSystem] = useState<UnitSystem>("original");
   const [checked, setChecked] = useState<ReadonlySet<string>>(
-    () => new Set(weekChecks?.initial ?? []),
+    () => new Set(savedChecks?.initial ?? []),
   );
+  // Avkrysninger som er sendt, men ikke bekreftet ennå; de overskrives ikke av en henting.
+  const pendingChecks = useRef(new Map<string, boolean>());
   const [status, setStatus] = useState("");
   const [query, setQuery] = useState("");
   const [name, setName] = useState(listName);
@@ -133,7 +143,7 @@ export default function ShoppingList({
         ),
       );
       setSystem("original");
-      setChecked(new Set(weekChecks?.initial ?? []));
+      setChecked(new Set(savedChecks?.initial ?? []));
       setQuery("");
       setName(listName);
       setSaveError("");
@@ -174,6 +184,35 @@ export default function ShoppingList({
     () => splitByPantry(allItems, pantry),
     [allItems, pantry],
   );
+
+  // Delt handleliste (Story 7.14): hent avkrysningene på nytt mens fanen er synlig.
+  const poll = savedChecks?.poll;
+  useEffect(() => {
+    if (!poll) return;
+    let active = true;
+    const timer = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      poll().then(
+        (keys) => {
+          if (!active || keys === null) return;
+          setChecked((previous) => {
+            const next = new Set(keys);
+            for (const [key, value] of pendingChecks.current) {
+              if (value) next.add(key);
+              else next.delete(key);
+            }
+            const same = next.size === previous.size && [...next].every((key) => previous.has(key));
+            return same ? previous : next;
+          });
+        },
+        () => undefined,
+      );
+    }, CHECKS_POLL_MS);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [poll]);
 
   // Handlelisten uten nett (Story 6.17): et utdrag av det som skal kjøpes og avkrysningene lagres i
   // nettleseren, så «Du er frakoblet»-siden kan vise listen i butikken.
@@ -311,16 +350,19 @@ export default function ShoppingList({
         return next;
       });
     apply(nowChecked);
-    if (!weekChecks) return;
+    if (!savedChecks) return;
+    pendingChecks.current.set(key, nowChecked);
     // Lagres uten å vente; feiler det, rulles avkrysningen tilbake og Ida får beskjed.
-    weekChecks.onChange(key, nowChecked).then(
+    savedChecks.onChange(key, nowChecked).then(
       (result) => {
+        pendingChecks.current.delete(key);
         if (!result.ok) {
           apply(!nowChecked);
           setStatus(result.message);
         }
       },
       (error: unknown) => {
+        pendingChecks.current.delete(key);
         console.error("Kunne ikke lagre avkrysningen", error);
         apply(!nowChecked);
         setStatus(`${fallbackMessage.title} ${fallbackMessage.body}`);

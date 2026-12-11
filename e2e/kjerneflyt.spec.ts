@@ -826,6 +826,84 @@ test("Versjon 2: dele samlingen med en annen konto", async ({ page, browser }, t
   await context.close();
 });
 
+test("Versjon 2: delt handleliste – begge krysser av i samme liste (Story 7.14)", async ({
+  page,
+  browser,
+}, testInfo) => {
+  test.setTimeout(90_000);
+  const project = testInfo.project.name;
+  const title = `Handletur ${project}`;
+  const listName = `Felles ${project}`;
+  const friend = `handel-${project}@e2e.recipemate.no`;
+  const owner = accountFor(project);
+
+  // Ida lager en oppskrift og lagrer en handleliste med den.
+  await page.goto("/ny");
+  await page.waitForLoadState("networkidle");
+  await field(page, "Tittel").fill(title);
+  await field(page, "Antall porsjoner").fill("2");
+  await field(page, "Ingredienser").fill("2 dl fløte\n3 egg");
+  await page.getByRole("button", { name: "Lagre oppskrift" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+  await page.goto("/handleliste");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("checkbox", { name: title }).check();
+  await page.getByLabel("Navn på listen").fill(listName);
+  await page.getByRole("button", { name: "Lagre handlelisten" }).click();
+  await expect(page.getByText(`Handlelisten «${listName}» er lagret.`)).toBeVisible();
+
+  // Vennen lager konto, Ida deler samlingen, og vennen godtar.
+  const context = await browser.newContext();
+  const friendPage = await context.newPage();
+  await friendPage.goto(`${new URL(page.url()).origin}/ny-konto`);
+  await field(friendPage, "E-post").fill(friend);
+  await field(friendPage, "Passord").fill(PASSWORD);
+  await friendPage.getByRole("button", { name: "Lag konto" }).click();
+  await expect(friendPage.getByRole("button", { name: "Logg ut" })).toBeVisible();
+  await page.goto("/delt");
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel("E-posten til den du vil dele med").fill(friend);
+  await page.getByRole("button", { name: "Inviter" }).click();
+  await expect(page.getByText(`Invitasjonen er sendt til ${friend}.`)).toBeVisible();
+  await friendPage.goto("/delt");
+  await friendPage.waitForLoadState("networkidle");
+  await friendPage.getByRole("button", { name: `Godta invitasjonen fra ${owner}` }).click();
+  await expect(
+    friendPage.getByRole("link", { name: `Se oppskriftene til ${owner}` }),
+  ).toBeVisible();
+
+  // Vennen finner Idas liste under «Delt med deg» og krysser av egg.
+  await friendPage.goto("/handleliste");
+  await friendPage.waitForLoadState("networkidle");
+  await friendPage.getByRole("link", { name: `Åpne ${listName} fra ${owner}` }).click();
+  await expect(friendPage.getByText(`Handlelisten til ${owner}`, { exact: false })).toBeVisible();
+  await friendPage.waitForLoadState("networkidle");
+  await friendPage.getByRole("checkbox", { name: /3 Egg/ }).check();
+
+  // Ida åpner listen og ser avkrysningen; mens hun har den åpen, krysser vennen av fløte,
+  // og det kommer fram hos Ida uten at hun laster siden på nytt.
+  await page.goto("/handleliste");
+  await page.getByRole("link", { name: `Åpne ${listName}` }).click();
+  await expect(page.getByText(`Lagret liste: ${listName}.`)).toBeVisible();
+  await expect(
+    page.getByText(`Delt med ${friend}: dere ser og krysser av i de samme handlelistene.`),
+  ).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: /3 Egg/ })).toBeChecked();
+  await friendPage.getByRole("checkbox", { name: /dl Fløte/ }).check();
+  await expect(page.getByRole("checkbox", { name: /dl Fløte/ })).toBeChecked({ timeout: 12_000 });
+
+  // Når delingen avsluttes, finnes ikke listen lenger for vennen.
+  await page.goto("/delt");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: `Avslutt delingen med ${friend}` }).click();
+  await expect(page.getByText(`Delingen med ${friend} er avsluttet.`)).toBeVisible();
+  await friendPage.reload();
+  await expect(
+    friendPage.getByText("Fant ikke handlelisten. Kanskje delingen er avsluttet."),
+  ).toBeVisible();
+  await context.close();
+});
+
 test("Versjon 2: handlelisten kan brukes uten nett", async ({ page, context }, testInfo) => {
   const title = `Butikk ${testInfo.project.name}`;
   await page.goto("/ny");

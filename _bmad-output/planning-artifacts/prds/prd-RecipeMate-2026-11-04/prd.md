@@ -124,10 +124,10 @@ Alle funksjonelle krav, med hvor de står og hva de er forpliktet til. **Bygget*
 | FR-46 | Egne bilder | 4.8 | Bygget |
 | FR-39 | Glemt passord | 4.7 | Kandidat |
 | FR-41 | Offentlig lenke til én oppskrift | 4.7 | Kandidat |
-| FR-42 | Delt handleliste i husstanden | 4.7 | Kandidat |
+| FR-42 | Delt handleliste i husstanden | 4.8 | Bygget |
 | FR-40 | Stemmestyring i kokemodus | 4.7 | Ikke nå |
 
-Kandidatene bygges ikke før alt som er bygget, er testet og designrunden er gjort. Rekkefølgen på kandidatene er FR-41, FR-39, FR-42.
+Kandidatene bygges ikke før alt som er bygget, er testet og designrunden er gjort. Rekkefølgen på kandidatene er FR-41, FR-39. FR-42 ble prioritert av Maja og bygget 2026-12-11 (§4.8).
 
 ### 4.1 Import
 
@@ -402,7 +402,7 @@ Brukeren kan lage konto med e-post og passord, logge inn og ut. Lagring, mapper,
 
 ### 4.7 Epic 6 (lagt til 2026-11-10, delt i forpliktet og kandidat 2026-11-12)
 
-**Beskrivelse:** Ønsker fra Maja etter versjon 2, prioritert av henne. Fra 2026-11-12 er de delt i tre: **bygget** (FR-28–FR-38, FR-43), **kandidat** (FR-39, FR-41, FR-42) og **ikke nå** (FR-40). Kandidatene bygges ikke før det som er bygget, er testet og designrunden er gjort; da får de konsekvenser og en spec. Hver story som bygges, har en spec i `_bmad-output/implementation-artifacts/`.
+**Beskrivelse:** Ønsker fra Maja etter versjon 2, prioritert av henne. Fra 2026-11-12 er de delt i tre: **bygget** (FR-28–FR-38, FR-43), **kandidat** (FR-39, FR-41, og FR-42 fram til den ble bygget 2026-12-11, se §4.8) og **ikke nå** (FR-40). Kandidatene bygges ikke før det som er bygget, er testet og designrunden er gjort; da får de konsekvenser og en spec. Hver story som bygges, har en spec i `_bmad-output/implementation-artifacts/`.
 
 #### Bygget
 
@@ -508,7 +508,7 @@ Forsiden forklarer hva appen gjør og viser veien videre til import, oppskrifter
 
 - **FR-41 Offentlig lenke:** en hemmelig lenke som viser én oppskrift i bare lesing, uten konto. Avklares: hvordan lenken trekkes tilbake, og at ingen personopplysninger følger med.
 - **FR-39 Glemt passord:** tilbakestilling med engangslenke; uten e-postnøkkel skrives lenken i terminalen.
-- **FR-42 Delt handleliste:** to kontoer som deler samling (FR-38), ser og krysser av i samme handleliste.
+- ~~**FR-42 Delt handleliste**~~: bygget 2026-12-11, se §4.8.
 
 #### Ikke nå
 
@@ -516,7 +516,17 @@ Forsiden forklarer hva appen gjør og viser veien videre til import, oppskrifter
 
 ### 4.8 Lagt til etter 12. november (Epic 6 og 7, skrevet inn 2026-12-11)
 
-**Beskrivelse:** Tre funksjoner ble bygget etter at PRD-en sist ble revidert. Kravene under er skrevet ut fra specene og testene, slik at alt som er bygget, kan spores til et krav. Hver har konsekvenser som er automatiske tester.
+**Beskrivelse:** Tre funksjoner ble bygget etter at PRD-en sist ble revidert, og kandidaten FR-42 ble bygget 2026-12-11. Kravene under er skrevet ut fra specene og testene, slik at alt som er bygget, kan spores til et krav. Hver har konsekvenser som er automatiske tester.
+
+#### FR-42: Delt handleliste
+Den som eieren deler samlingen med (FR-38), handler fra de samme listene: eierens handleliste for uka og eierens lagrede handlelister. Begge ser og krysser av i samme liste, og mottakeren kan endre og lagre listen. Maja valgte omfanget 2026-12-11. (Story 7.14)
+
+**Konsekvenser (testbare):**
+- Med en godtatt deling står eierens handleliste for uka og eierens lagrede lister under «Delt med deg» på Handleliste hos mottakeren. Uten godtatt deling, eller etter at den er avsluttet, finnes de ikke, og siden sier fra.
+- En vare mottakeren krysser av, er krysset av for eieren også, og omvendt. Mens listen er åpen, kommer den andres avkrysninger fram innen 5 sekunder uten at siden lastes på nytt.
+- Mottakeren kan velge oppskrifter og porsjoner og lagre listen; den lagres hos eieren. Bare eierens lagrede oppskrifter kan være med, og bare eieren kan slette en liste. Eierens ukemeny endres ikke.
+- Avkrysningene i en lagret handleliste huskes, også når listen ikke er delt.
+- Hver bruker har sin egen «Har hjemme».
 
 #### FR-44: Statistikk
 Brukeren ser en oversikt over samlingen sin: hvor mye som er laget, hva som lages oftest, og hva som aldri blir laget. Alt regnes ut av det som allerede lagres. (Story 6.20b, 6.21b, 6.22b–6.24b)
@@ -579,7 +589,7 @@ Brukeren kan laste opp et bilde av retten. Bildet vises øverst på oppskriften 
 - Konvertering mellom enheter (f.eks. ss til dl). Omregning mellom dl og gram og fra amerikanske mål kom i versjon 2 (FR-22).
 - KI som reserve for import fra sider uten oppskriftsdata.
 
-**Hvis tid (oppdatert 2026-11-12):** 1) ~~søk og filtrering i samlingen~~ levert i versjon 2 (FR-20). 2) KI som reserve for import fra sider uten oppskriftsdata — fortsatt ikke bygget, og ikke prioritert foran kandidatene i §4.7. 3) Ingredienssubstitusjoner — fortsatt ikke bygget. Kandidatene i §4.7 (FR-41, FR-39, FR-42) står foran disse.
+**Hvis tid (oppdatert 2026-11-12):** 1) ~~søk og filtrering i samlingen~~ levert i versjon 2 (FR-20). 2) KI som reserve for import fra sider uten oppskriftsdata — fortsatt ikke bygget, og ikke prioritert foran kandidatene i §4.7. 3) Ingredienssubstitusjoner — fortsatt ikke bygget. Kandidatene i §4.7 (FR-41, FR-39) står foran disse.
 
 ## 8. Suksessmål
 

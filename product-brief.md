@@ -52,7 +52,7 @@ Konkurrentlandskapet er kartlagt i `_bmad-output/planning-artifacts/research-og-
 
 **Typisk bruker:** En student som lager mat til seg selv og noen få andre, ofte på mobil eller nettbrett på kjøkkenbenken, og som har liten erfaring med å justere krydder og smak på egen hånd.
 
-**Sekundærbrukere:** Personer som lager mat sammen og deler oppskriftssamlingen (se «Deling»).
+**Sekundærbrukere:** Personer som lager mat sammen, deler oppskriftssamlingen og handler fra de samme handlelistene (se «Deling» og «Handleliste»).
 
 ## Alt du kan gjøre i RecipeMate
 
@@ -217,7 +217,8 @@ Oversikten under er delt etter hvor i appen funksjonen finnes (19 deler). Alle f
 - **Har hjemme:** merk en vare som «Har hjemme», eller skriv inn selv det du har (salt, olje, opptil 60 tegn). Slike varer skjules fra listen, og appen viser hvor mange som er skjult. «Legg tilbake» setter en vare på listen igjen, og «Tøm listen» (med bekreftelse) fjerner alt etter en handletur.
 - **Lagre handlelisten:** gi den et navn (høyst 60 tegn, høyst 50 lagrede lister). Lagrede lister åpnes og slettes under «Lagrede handlelister».
 - **Uten nett:** mens du ser listen lagres varer og avkrysninger i nettleseren, og «Du er frakoblet»-siden viser listen med avkrysning, når den sist ble oppdatert og hvor mange varer som er igjen. Listen slettes fra enheten når du logger ut.
-- Avkrysninger for en uke lagres per uke.
+- Avkrysninger for en uke lagres per uke, og avkrysninger i en lagret liste huskes for listen.
+- **Delt med deg:** handlelistene til dem som deler samlingen med deg, både handlelisten for uka og de lagrede listene. Dere ser og krysser av i den samme listen, og den andres avkrysninger kommer fram av seg selv innen noen sekunder. Du kan endre oppskrifter og porsjoner og lagre listen hos eieren, men bare med oppskrifter fra eierens samling, og bare eieren kan slette den. Hver av dere har sin egen «Har hjemme».
 
 ### 10. Hva kan jeg lage? (`/hva-kan-jeg-lage`)
 
@@ -251,6 +252,7 @@ Oversikten under er delt etter hvor i appen funksjonen finnes (19 deler). Alle f
 
 - Invitere en annen RecipeMate-konto på e-post (høyst 20 personer) til å se samlingen din.
 - Mottakeren godtar eller avslår under «Delt med deg», ser oppskriftene dine og kan **kopiere** dem til sin egen samling, men ikke endre dine.
+- Mottakeren får også tilgang til handlelistene dine og kan krysse av og lagre dem (se «Handleliste»).
 - Begge parter kan avslutte delingen. Personen må ha en konto fra før.
 
 ### 15. Eksport og import (`/sikkerhetskopi`)
@@ -362,7 +364,6 @@ Opprinnelig ble MVP-en vurdert med en brukertest med fem oppgaver og fem testbru
 
 - Offentlig lenke til én oppskrift (uten at mottakeren har konto).
 - «Glemt passord» (krever e-postutsending).
-- Delt handleliste.
 - Stemmestyring i kokemodus (utsatt).
 - Import av oppskrifter fra bilder, kostholdspreferanser og allergier, og ingredienssubstitusjoner.
 - Oversettelse til andre språk enn norsk, og et grensesnitt på andre språk enn norsk.

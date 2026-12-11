@@ -3,7 +3,7 @@ import { createTestDb, type Db, TEST_USER_ID } from "@/server/db/client";
 import { listChecks } from "@/server/services/meal-plan-service";
 import { listPantry } from "@/server/services/pantry-service";
 import { insertRecipe } from "@/server/db/repositories/recipe-repository";
-import { listSavedLists } from "@/server/services/shopping-list-service";
+import { listSavedListChecks, listSavedLists } from "@/server/services/shopping-list-service";
 
 const session = vi.hoisted(() => ({ userId: 1 as number | null }));
 vi.mock("@/server/session", () => ({
@@ -26,8 +26,11 @@ const {
   addToPantry,
   clearPantryItems,
   deleteShoppingList,
+  fetchChecks,
   removeFromPantry,
+  saveSharedShoppingList,
   saveShoppingList,
+  setListItemChecked,
   setWeekItemChecked,
 } = await import("./actions");
 
@@ -109,21 +112,25 @@ describe("clearPantryItems", () => {
 
 describe("setWeekItemChecked", () => {
   it("lagrer og fjerner en avkrysning for uka", async () => {
-    expect(await setWeekItemChecked("2026-11-09", "melk|dl", true)).toEqual({ ok: true });
+    expect(await setWeekItemChecked(null, "2026-11-09", "melk|dl", true)).toEqual({ ok: true });
     const stored = () => {
       const result = listChecks(TEST_USER_ID, "2026-11-09", state.db!);
       return result.ok ? result.value : [];
     };
     expect(stored()).toEqual(["melk|dl"]);
-    expect(await setWeekItemChecked("2026-11-09", "melk|dl", false)).toEqual({ ok: true });
+    expect(await setWeekItemChecked(null, "2026-11-09", "melk|dl", false)).toEqual({ ok: true });
     expect(stored()).toEqual([]);
   });
 
   it("avviser ugyldig input og krever innlogging", async () => {
-    expect(await setWeekItemChecked("i-morgen", "melk|dl", true)).toMatchObject({ ok: false });
-    expect(await setWeekItemChecked("2026-11-09", "", true)).toMatchObject({ ok: false });
+    expect(await setWeekItemChecked(null, "i-morgen", "melk|dl", true)).toMatchObject({
+      ok: false,
+    });
+    expect(await setWeekItemChecked(null, "2026-11-09", "", true)).toMatchObject({ ok: false });
     session.userId = null;
-    expect(await setWeekItemChecked("2026-11-09", "melk|dl", true)).toMatchObject({ ok: false });
+    expect(await setWeekItemChecked(null, "2026-11-09", "melk|dl", true)).toMatchObject({
+      ok: false,
+    });
     session.userId = TEST_USER_ID;
   });
 });
@@ -209,4 +216,144 @@ describe("saveShoppingList og deleteShoppingList (Story 6.4g)", () => {
     expect(await deleteShoppingList(saved.id)).toEqual({ ok: true });
     expect(lists()).toEqual([]);
   });
+});
+
+describe("delt handleliste (Story 7.14)", () => {
+  const T = "2026-11-09T10:00:00.000Z";
+  const IDA = 2;
+  const OLA = 3;
+  let idaRecipe = 0;
+  let perRecipe = 0;
+
+  function addUser(id: number, email: string) {
+    state
+      .db!.$client.prepare(
+        "insert into users (id, email, password_hash, created_at) values (?, ?, 'x', '2026-01-01T00:00:00.000Z')",
+      )
+      .run(id, email);
+  }
+  function recipeOf(userId: number, title: string): number {
+    return insertRecipe(state.db!, {
+      title,
+      sourceUrl: null,
+      sourceName: null,
+      originalServings: 4,
+      selectedServings: null,
+      savedAt: T,
+      createdAt: T,
+      updatedAt: T,
+      ingredients: [],
+      steps: [],
+      userId,
+    });
+  }
+  function share(owner: number, member: number, status = "accepted") {
+    state
+      .db!.$client.prepare(
+        "insert into shares (owner_id, member_id, status, created_at) values (?, ?, ?, ?)",
+      )
+      .run(owner, member, status, T);
+  }
+
+  beforeEach(() => {
+    addUser(IDA, "ida@eksempel.no");
+    addUser(OLA, "ola@eksempel.no");
+    idaRecipe = recipeOf(IDA, "Idas vafler");
+    perRecipe = recipeOf(TEST_USER_ID, "Pers taco");
+    session.userId = TEST_USER_ID;
+  });
+
+  it("med godtatt deling kan mottakeren krysse av i eierens uke, og eieren ser det", async () => {
+    share(IDA, TEST_USER_ID);
+    expect(await setWeekItemChecked(IDA, "2026-11-09", "egg|", true)).toEqual({ ok: true });
+    const ida = listChecks(IDA, "2026-11-09", state.db!);
+    expect(ida.ok && ida.value).toEqual(["egg|"]);
+    expect(await fetchChecks(IDA, { week: "2026-11-09" })).toEqual(["egg|"]);
+    session.userId = IDA;
+    expect(await fetchChecks(null, { week: "2026-11-09" })).toEqual(["egg|"]);
+  });
+
+  it("mottakeren kan lagre og krysse av i eierens lagrede liste, men bare med eierens oppskrifter", async () => {
+    share(IDA, TEST_USER_ID);
+    const saved = await saveSharedShoppingList(IDA, {
+      name: "Helg",
+      items: [{ recipeId: idaRecipe, servings: 2 }],
+    });
+    if (!saved.ok) throw new Error("feil");
+    const idaLists = listSavedLists(IDA, state.db!);
+    expect(idaLists.ok && idaLists.value.map((list) => list.name)).toEqual(["Helg"]);
+    expect(lists()).toEqual([]);
+    // Egen oppskrift kan ikke legges i eierens liste.
+    expect(
+      (
+        await saveSharedShoppingList(IDA, {
+          name: "Helg",
+          items: [{ recipeId: perRecipe, servings: 2 }],
+        })
+      ).ok,
+    ).toBe(false);
+    expect(await setListItemChecked(IDA, saved.id, "melk|dl", true)).toEqual({ ok: true });
+    const checks = listSavedListChecks(IDA, saved.id, state.db!);
+    expect(checks.ok && checks.value).toEqual(["melk|dl"]);
+    expect(await fetchChecks(IDA, { listId: saved.id })).toEqual(["melk|dl"]);
+    // Bare eieren kan slette.
+    expect((await deleteShoppingList(saved.id)).ok).toBe(false);
+  });
+
+  it("uten godtatt deling, eller etter at den er avsluttet, finnes ikke eierens lister", async () => {
+    share(IDA, TEST_USER_ID, "pending");
+    session.userId = IDA;
+    const saved = await saveShoppingList({
+      name: "Idas",
+      items: [{ recipeId: idaRecipe, servings: 2 }],
+    });
+    if (!saved.ok) throw new Error("feil");
+    for (const user of [TEST_USER_ID, OLA]) {
+      session.userId = user;
+      expect((await setWeekItemChecked(IDA, "2026-11-09", "egg|", true)).ok).toBe(false);
+      expect((await setListItemChecked(IDA, saved.id, "egg|", true)).ok).toBe(false);
+      expect(await fetchChecks(IDA, { listId: saved.id })).toBeNull();
+      expect(await fetchChecks(IDA, { week: "2026-11-09" })).toBeNull();
+      expect(
+        (
+          await saveSharedShoppingList(IDA, {
+            name: "Idas",
+            items: [{ recipeId: idaRecipe, servings: 3 }],
+          })
+        ).ok,
+      ).toBe(false);
+    }
+    const ida = listChecks(IDA, "2026-11-09", state.db!);
+    expect(ida.ok && ida.value).toEqual([]);
+  });
+
+  it("avviser ugyldig eier, liste og mål, og krever innlogging", async () => {
+    share(IDA, TEST_USER_ID);
+    for (const owner of [0, -1, 1.5, "2" as unknown as number])
+      expect((await setWeekItemChecked(owner, "2026-11-09", "egg|", true)).ok).toBe(false);
+    expect((await setListItemChecked(IDA, 0, "egg|", true)).ok).toBe(false);
+    expect((await setListItemChecked(IDA, 999, "egg|", true)).ok).toBe(false);
+    expect(await fetchChecks(IDA, { week: "x".repeat(50) } as never)).toBeNull();
+    expect(await fetchChecks(IDA, { listId: "1" } as never)).toBeNull();
+    session.userId = null;
+    expect(await fetchChecks(null, { week: "2026-11-09" })).toBeNull();
+    expect((await setListItemChecked(null, 1, "egg|", true)).ok).toBe(false);
+  });
+
+  it("egne lagrede lister husker også avkrysningene", async () => {
+    const saved = await saveShoppingList({
+      name: "Min",
+      items: [{ recipeId: perRecipe, servings: 2 }],
+    });
+    if (!saved.ok) throw new Error("feil");
+    expect(await setListItemChecked(null, saved.id, "egg|", true)).toEqual({ ok: true });
+    expect(await fetchChecks(null, { listId: saved.id })).toEqual(["egg|"]);
+    expect(await setListItemChecked(null, saved.id, "egg|", false)).toEqual({ ok: true });
+    expect(await fetchChecks(null, { listId: saved.id })).toEqual([]);
+  });
+
+  function lists() {
+    const result = listSavedLists(TEST_USER_ID, state.db!);
+    return result.ok ? result.value.map((list) => list.name) : [];
+  }
 });

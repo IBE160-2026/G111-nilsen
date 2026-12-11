@@ -3,12 +3,15 @@ import { cleanPantryName, pantryNameKey } from "@/lib/pantry-name";
 import { isSelectedServings } from "@/lib/recipe-input";
 import { appError, err, ok, type Result } from "@/lib/result";
 import { getDb, type Db } from "../db/client";
+import { listSharesWithMe, mayViewShared } from "./share-service";
 import {
   countShoppingLists,
   deleteShoppingListRow,
   findShoppingList,
+  listListChecks,
   listShoppingLists,
   saveShoppingListRow,
+  setListCheck,
   type SavedList,
   type SavedListSummary,
 } from "../db/repositories/shopping-list-repository";
@@ -83,4 +86,68 @@ export function removeSavedList(
   if (typeof id !== "number" || !Number.isSafeInteger(id) || id < 1)
     return err(appError("not_found"));
   return deleteShoppingListRow(db, userId, id) ? ok({ id }) : err(appError("not_found"));
+}
+
+/** Lengste nøkkel for en vare i handlelisten (samme som for ukene). */
+export const LIST_CHECK_KEY_MAX_LENGTH = 200;
+
+/**
+ * Om `viewer` kan bruke handlelistene til `owner` (Story 7.14): sine egne, eller listene til en
+ * som deler samlingen med `viewer` og der delingen er godtatt. Deling gir her både lesing,
+ * avkrysning og lagring, men ikke sletting.
+ */
+export function canUseListsOf(viewer: number | null, owner: unknown, db: Db = getDb()): boolean {
+  if (viewer === null || typeof owner !== "number" || !Number.isSafeInteger(owner) || owner < 1)
+    return false;
+  return viewer === owner || mayViewShared(viewer, owner, db);
+}
+
+/** Avkrysningene i en lagret liste, eller `not_found` (ukjent liste eller en annens). */
+export function listSavedListChecks(
+  userId: number,
+  listId: unknown,
+  db: Db = getDb(),
+): Result<string[]> {
+  const list = getSavedList(userId, listId, db);
+  if (!list.ok) return list;
+  return ok(listListChecks(db, list.value.id));
+}
+
+/**
+ * Krysser av (eller fjerner avkrysningen for) en vare i en av `userId` sine lagrede lister
+ * (Story 7.14). Ukjent liste gir `not_found`; tom eller for lang nøkkel og ugyldig verdi gir
+ * `validation`.
+ */
+export function setSavedListCheck(
+  userId: number,
+  listId: unknown,
+  key: unknown,
+  checked: unknown,
+  db: Db = getDb(),
+): Result<{ checked: boolean }> {
+  if (typeof key !== "string" || key === "" || key.length > LIST_CHECK_KEY_MAX_LENGTH)
+    return err(appError("validation", "key"));
+  if (typeof checked !== "boolean") return err(appError("validation", "checked"));
+  const list = getSavedList(userId, listId, db);
+  if (!list.ok) return list;
+  setListCheck(db, list.value.id, key, checked);
+  return ok({ checked });
+}
+
+/** En som deler samlingen sin med brukeren, med listene sine (Story 7.14). */
+export type SharedListsOwner = { ownerId: number; email: string; lists: SavedListSummary[] };
+
+/** Eierne som deler med `viewer` (godtatt deling), med sine lagrede lister, i delingsrekkefølge. */
+export function listSharedListOwners(viewer: number, db: Db = getDb()): Result<SharedListsOwner[]> {
+  const shares = listSharesWithMe(viewer, db);
+  if (!shares.ok) return shares;
+  return ok(
+    shares.value
+      .filter((share) => share.status === "accepted")
+      .map((share) => ({
+        ownerId: share.ownerId,
+        email: share.email,
+        lists: listShoppingLists(db, share.ownerId),
+      })),
+  );
 }

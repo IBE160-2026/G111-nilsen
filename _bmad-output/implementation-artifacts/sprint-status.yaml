@@ -5,7 +5,7 @@
 # Tidsstempler: MM-DD-YYYY HH:MM.
 
 generated: 12-11-2026 19:00
-last_updated: 12-11-2026 20:30
+last_updated: 12-11-2026 21:30
 project: RecipeMate
 project_key: NOKEY
 tracking_system: file-system
@@ -124,6 +124,7 @@ development_status:
   7-11-tilgjengelighetstest: done
   7-12-felles-ordmatching: done
   7-13-uavhengig-gjennomgang: done
+  7-14-delt-handleliste: done
   epic-7-retrospective: done
 
   # Utenfor storiene: rettelsen for GitHub-issue 005 (spec-gh-005-enhet-klistret-pa-navn.md) er ferdig.

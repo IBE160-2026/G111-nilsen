@@ -68,6 +68,7 @@ describe("getDb", () => {
     db.$client.exec("drop table shares");
     db.$client.exec("drop table deleted_recipes");
     db.$client.exec("drop table recipe_labels");
+    db.$client.exec("drop table list_checks");
     db.$client.exec("drop table shopping_list_items");
     db.$client.exec("drop table shopping_lists");
     db.$client.exec("drop table week_checks");

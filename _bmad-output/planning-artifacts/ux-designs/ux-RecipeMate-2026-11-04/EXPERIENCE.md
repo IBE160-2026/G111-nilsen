@@ -31,7 +31,7 @@ Toppmenyen har seks punkter: Importer, Oppskrifter, Mapper, Favoritter, Ukemeny 
 | **Mappe** | Oppskriftene i én mappe | Mapper | FR-14, FR-16 |
 | **Favoritter** | Alle favoritter | Toppmeny | FR-15, FR-16 |
 | **Ukemeny** (6.4) | Én boks per dag med oppskrifter og antall porsjoner; søk etter lagret oppskrift, og den legges på dagen med en gang den velges (ingen «Legg til»-knapp); forrige/neste uke; «Lag handleliste for uka» | Toppmeny | FR-31 |
-| **Handleliste** (v2) | Velg oppskrifter og antall, sammenslått liste med avkrysning og «Kopier listen», «Har hjemme» | Toppmeny, Oppskrifter, Ukemeny | FR-23, FR-24, FR-31 |
+| **Handleliste** (v2) | Velg oppskrifter og antall, sammenslått liste med avkrysning og «Kopier listen», «Har hjemme», «Lagrede handlelister» og «Delt med deg» (7.14): handlelistene til dem som deler samlingen med deg | Toppmeny, Oppskrifter, Ukemeny | FR-23, FR-24, FR-31, FR-42 |
 | **Kokemodus** (v2) | Fullskjerm over oppskriften: ett steg om gangen, ingrediensene i steget | Oppskrift | FR-21 |
 | **Alle uker** (6.4c–6.4d) | Lagrede uker, nyeste først, og en egen side per uke | Ukemeny | FR-31 |
 | **Hva kan jeg lage?** (6.12) | «Har hjemme» og oppskriftene gruppert etter hvor mye som mangler | Oppskrifter, forside | FR-35 |
@@ -149,6 +149,7 @@ Mønstrene over gjelder fortsatt. Det som kom i Epic 6 og 7:
 - **Tidtaker i kokemodus:** tider i stegteksten blir knapper («Start tidtaker: 15 min»). Flere kan gå samtidig, og når tiden er ute, kommer beskjed, lyd, vibrasjon og blinkende fanetittel (FR-32).
 - **Oversettelse:** på oppskrifter som ser engelske ut, står «Oversett til norsk» over ingrediensene; etterpå byttes det mellom «Original» og «Norsk» (FR-45).
 - **Delt oppskrift:** «Delt av …» øverst, ingen verktøy for å endre, og «Kopier til min samling» (FR-38).
+- **Delt handleliste (7.14):** «Delt med deg» nederst på Handleliste, med eierens uke og lagrede lister. I en delt liste står «Handlelisten til …» øverst, lenken til ukemenyen vises ikke, og den andres avkrysninger kommer fram av seg selv innen noen sekunder. Eieren ser «Delt med …» over listen (FR-42).
 - **Design (7.3–7.10):** farger, skrift og knapper fra `DESIGN.md`. Overskrifter og oppskriftsnavn i Young Serif, resten i Inter. Hovedknapper er fylte og runde, sekundærknapper har omriss, nedtrekkslister har egen pil, og felt er hvite mot den lyse bakgrunnen.
 - **Appikon:** grønn bunn med «R» i Young Serif (7.10).
 

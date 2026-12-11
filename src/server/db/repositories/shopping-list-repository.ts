@@ -1,7 +1,7 @@
 import "server-only";
 import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import type { Db } from "../client";
-import { recipes, shoppingListItems, shoppingLists } from "../schema";
+import { listChecks, recipes, shoppingListItems, shoppingLists } from "../schema";
 
 export type SavedListSummary = { id: number; name: string; recipes: number };
 export type SavedList = {
@@ -106,4 +106,26 @@ export function deleteShoppingListRow(db: Db, userId: number, id: number): boole
       .where(and(eq(shoppingLists.id, id), eq(shoppingLists.userId, userId)))
       .run().changes > 0
   );
+}
+
+/** Avkrysningene i en lagret liste (Story 7.14), i den rekkefølgen de ble krysset av. */
+export function listListChecks(db: Db, listId: number): string[] {
+  return db
+    .select({ key: listChecks.itemKey })
+    .from(listChecks)
+    .where(eq(listChecks.listId, listId))
+    .orderBy(asc(listChecks.id))
+    .all()
+    .map((row) => row.key);
+}
+
+/** Krysser av (eller fjerner avkrysningen for) en vare i en lagret liste. */
+export function setListCheck(db: Db, listId: number, key: string, checked: boolean): void {
+  if (checked) {
+    db.insert(listChecks).values({ listId, itemKey: key }).onConflictDoNothing().run();
+  } else {
+    db.delete(listChecks)
+      .where(and(eq(listChecks.listId, listId), eq(listChecks.itemKey, key)))
+      .run();
+  }
 }

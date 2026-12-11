@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Activity } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -245,7 +245,7 @@ describe("ShoppingList", () => {
         <ShoppingList
           recipes={recipes}
           initialSelection={{ 1: 4 }}
-          weekChecks={{ initial: ["egg|"], onChange }}
+          savedChecks={{ initial: ["egg|"], onChange }}
         />,
       );
       expect(screen.getByRole("checkbox", { name: /3 Egg/ })).toBeChecked();
@@ -256,6 +256,62 @@ describe("ShoppingList", () => {
       expect(onChange).toHaveBeenLastCalledWith("egg|", false);
       expect(await screen.findByText("Kunne ikke lagre.")).toBeInTheDocument();
       expect(screen.getByRole("checkbox", { name: /3 Egg/ })).toBeChecked();
+    });
+
+    it("henter avkrysningene hvert 5. sekund, uten å overskrive en som ikke er lagret ennå (Story 7.14)", async () => {
+      vi.useFakeTimers();
+      try {
+        let resolveSave: (value: { ok: true }) => void = () => undefined;
+        const onChange = vi.fn(
+          () =>
+            new Promise<{ ok: true }>((resolve) => {
+              resolveSave = resolve;
+            }),
+        );
+        const poll = vi.fn().mockResolvedValue(["egg|"]);
+        render(
+          <ShoppingList
+            recipes={recipes}
+            initialSelection={{ 1: 4 }}
+            savedChecks={{ initial: [], onChange, poll }}
+          />,
+        );
+        expect(screen.getByRole("checkbox", { name: /3 Egg/ })).not.toBeChecked();
+        // Ola krysser av melk; lagringen er ikke ferdig når hentingen kommer.
+        fireEvent.click(screen.getByRole("checkbox", { name: /4 dl Melk/ }));
+        await act(() => vi.advanceTimersByTimeAsync(5000));
+        expect(poll).toHaveBeenCalledTimes(1);
+        expect(screen.getByRole("checkbox", { name: /3 Egg/ })).toBeChecked();
+        expect(screen.getByRole("checkbox", { name: /4 dl Melk/ })).toBeChecked();
+        await act(async () => resolveSave({ ok: true }));
+        // Neste henting sier at Ida har fjernet egg og ikke kjenner melk (lagret hos henne nå).
+        poll.mockResolvedValue(["melk|dl"]);
+        await act(() => vi.advanceTimersByTimeAsync(5000));
+        expect(screen.getByRole("checkbox", { name: /3 Egg/ })).not.toBeChecked();
+        expect(screen.getByRole("checkbox", { name: /4 dl Melk/ })).toBeChecked();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("henter ikke når fanen er skjult (Story 7.14)", async () => {
+      vi.useFakeTimers();
+      const visibility = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+      try {
+        const poll = vi.fn().mockResolvedValue(["egg|"]);
+        render(
+          <ShoppingList
+            recipes={recipes}
+            initialSelection={{ 1: 4 }}
+            savedChecks={{ initial: [], onChange: vi.fn(), poll }}
+          />,
+        );
+        await vi.advanceTimersByTimeAsync(10_000);
+        expect(poll).not.toHaveBeenCalled();
+      } finally {
+        visibility.mockRestore();
+        vi.useRealTimers();
+      }
     });
 
     it("knappen på varen veksler ikke avkryssingen", async () => {
@@ -457,7 +513,7 @@ describe("ShoppingList", () => {
           mode="visible"
           recipes={recipes}
           initialSelection={{ 2: 6 }}
-          weekChecks={{ initial: ["egg|"], onChange: vi.fn() }}
+          savedChecks={{ initial: ["egg|"], onChange: vi.fn() }}
         />,
       );
       await userEvent.setup().click(pick("Pannekaker"));
@@ -466,7 +522,7 @@ describe("ShoppingList", () => {
           mode={mode}
           recipes={recipes}
           initialSelection={{ 2: 6 }}
-          weekChecks={{ initial: ["egg|"], onChange: vi.fn() }}
+          savedChecks={{ initial: ["egg|"], onChange: vi.fn() }}
         />
       );
       rerender(again("hidden"));

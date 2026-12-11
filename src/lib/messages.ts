@@ -477,6 +477,20 @@ export const shoppingMessages = {
   weekEmptyHint: "Ingen retter er lagt i ukemenyen for denne uka.",
   planWeek: "Planlegg uka",
   copyFailed: "Kunne ikke kopiere. Marker teksten og kopier selv.",
+  // Delt handleliste (Story 7.14).
+  sharedHeading: "Delt med deg",
+  sharedHint:
+    "Handlelister fra dem som deler samlingen sin med deg. Dere krysser av i den samme listen.",
+  sharedOwner: (email: string) => `Fra ${email}`,
+  sharedWeek: "Handlelisten for uka",
+  sharedOpenWeek: (email: string) => `Åpne handlelisten for uka fra ${email}`,
+  sharedOpenList: (name: string, email: string) => `Åpne ${name} fra ${email}`,
+  sharedFrom: (email: string) =>
+    `Handlelisten til ${email}. Dere ser og krysser av i den samme listen, og du kan lagre endringer.`,
+  sharedWith: (emails: string) =>
+    `Delt med ${emails}: dere ser og krysser av i de samme handlelistene.`,
+  sharedNotFound: "Fant ikke handlelisten. Kanskje delingen er avsluttet.",
+  backToOwn: "Til din egen handleliste",
 } as const;
 
 /** Metriske mål (Story 5.5). */

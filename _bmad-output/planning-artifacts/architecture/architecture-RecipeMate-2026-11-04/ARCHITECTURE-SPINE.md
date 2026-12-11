@@ -8,7 +8,7 @@ scope: 'RecipeMate v1: import, visning, skalering, forslag, lagring og organiser
 status: draft
 created: '2026-11-04'
 updated: '2026-12-11'
-binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-37, FR-38, FR-45, FR-46, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
+binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-37, FR-38, FR-42, FR-45, FR-46, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9]
 sources:
   - ../../prds/prd-RecipeMate-2026-11-04/prd.md
   - ../../prds/prd-RecipeMate-2026-11-04/addendum.md
@@ -118,7 +118,7 @@ Pilene viser lovlige avhengigheter. Alt annet er forbudt.
 
 - **Binds:** FR-27, FR-13–FR-16, FR-23, FR-24, NFR-4, NFR-7
 - **Prevents:** At en bruker ser eller endrer en annens oppskrifter, mapper eller «Har hjemme»; passord eller innloggingsnøkler som kan leses fra databasen; innlogging som avhenger av en ekstern tjeneste eller nøkkel (NFR-1).
-- **Rule:** Tabellene `users` og `sessions` og kolonnen `user_id` på `recipes`, `folders` og `pantry_items` (migrasjon `0006_accounts`). Passord hashes med scrypt og eget salt; økten er et tilfeldig token i en httpOnly-cookie, og databasen har bare SHA-256 av tokenet. Cookien leses og skrives bare i `src/server/session.ts`. Tjenester for lister, mapper og «Har hjemme» tar `userId` som første parameter; enkeltoppskrifter sjekkes med `canAccessRecipe(viewer, id)` i hver Server Action og med `getRecipeFor` på sidene. En lagret oppskrift har alltid eier; en import uten innlogging har ingen eier og kan åpnes av alle med lenken til den lagres eller ryddes bort. En annens data gir `not_found`, aldri en egen «ingen tilgang»-feil. Deling (FR-38, Epic 6) gir bare lesing: `canViewRecipe` åpner for oppskrifter i en godtatt deling (tabellen `shares`), mens `canAccessRecipe` styrer alle endringer og er uendret.
+- **Rule:** Tabellene `users` og `sessions` og kolonnen `user_id` på `recipes`, `folders` og `pantry_items` (migrasjon `0006_accounts`). Passord hashes med scrypt og eget salt; økten er et tilfeldig token i en httpOnly-cookie, og databasen har bare SHA-256 av tokenet. Cookien leses og skrives bare i `src/server/session.ts`. Tjenester for lister, mapper og «Har hjemme» tar `userId` som første parameter; enkeltoppskrifter sjekkes med `canAccessRecipe(viewer, id)` i hver Server Action og med `getRecipeFor` på sidene. En lagret oppskrift har alltid eier; en import uten innlogging har ingen eier og kan åpnes av alle med lenken til den lagres eller ryddes bort. En annens data gir `not_found`, aldri en egen «ingen tilgang»-feil. Deling (FR-38, Epic 6) gir bare lesing: `canViewRecipe` åpner for oppskrifter i en godtatt deling (tabellen `shares`), mens `canAccessRecipe` styrer alle endringer og er uendret. Handlelister (FR-42, Story 7.14) er unntaket: `canUseListsOf(viewer, owner)` gir den det deles med, både lesing, avkrysning og lagring av eierens handlelister (men ikke sletting). Avkrysningene lagres hos eieren (`week_checks` med eierens id og tabellen `list_checks` per lagret liste), og hver Server Action sjekker `canUseListsOf` på nytt. Klienten henter avkrysningene hvert 5. sekund mens listen er åpen.
 
 ### AD-13 — Oversettelse bak egen port, lagret ved siden av originalen (Epic 6)
 
@@ -240,7 +240,7 @@ Kjøring: kun lokalt (`npm install`, `npm run db:migrate`, `npm run dev`). Ingen
 | Forslag uten nøkkel og i oppskriften (FR-25, FR-26) | `domain/suggest-for-recipe`, `domain/apply-suggestions`, `adapters/mock-suggestions` | AD-2, AD-5 |
 | Kontoer og eierskap (FR-27) | `services/auth-service`, `server/session.ts`, `app/account-actions.ts`, `app/logg-inn`, `app/ny-konto` | AD-3, AD-7, AD-12 |
 | Epic 6: tid, notater, ukemeny, tidtaker, utskrift, organisering, «Hva kan jeg lage?», import og eksport, forside, statistikk (FR-29–FR-36, FR-43, FR-44) | `domain/` (ren logikk, for eksempel `collection-stats`, `step-durations`, `pick-dinner`), `services/` per område, `app/<side>` | AD-1, AD-3, AD-6, AD-12 |
-| Deling (FR-38) | `services/share-service`, `app/delt` | AD-12 |
+| Deling (FR-38) og delt handleliste (FR-42) | `services/share-service`, `services/shopping-list-service` (`canUseListsOf`), `app/delt`, `app/handleliste` | AD-12 |
 | Installerbar app og handleliste uten nett (FR-37) | `app/manifest.ts`, `public/sw.js`, `lib/offline-list.ts`, `app/frakoblet` | AD-16 |
 | Oversettelse (FR-45) | `ports/translation-provider`, `adapters/llm-translation`, `services/translation-service` | AD-2, AD-5, AD-13 |
 | Egne bilder (FR-46) | `ports/photo-store`, `adapters/file-photo-store`, `adapters/photo-processing`, `services/photo-service`, `app/bilde/[id]` | AD-14 |

@@ -70,3 +70,12 @@
   font: inherit;
   cursor: pointer;
 }
+
+/* Eieren av en delt liste (Story 7.14). */
+.owner {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--color-ink-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--type-meta-size);
+  font-weight: 600;
+}

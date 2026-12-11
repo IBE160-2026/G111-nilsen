@@ -2,7 +2,11 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createTestDb, type Db, TEST_USER_ID } from "../db/client";
 import { insertRecipe, type NewRecipe } from "../db/repositories/recipe-repository";
 import {
+  canUseListsOf,
   getSavedList,
+  listSavedListChecks,
+  listSharedListOwners,
+  setSavedListCheck,
   listSavedLists,
   removeSavedList,
   saveSavedList,
@@ -181,5 +185,62 @@ describe("removeSavedList og getSavedList", () => {
     );
     db.$client.prepare("delete from recipes where id = ?").run(a);
     expect(names()).toEqual(["Min 1"]);
+  });
+});
+
+describe("delt handleliste og avkrysning i lagrede lister (Story 7.14)", () => {
+  const IDA = OTHER_USER;
+  function share(status: "pending" | "accepted") {
+    db.$client
+      .prepare("insert into shares (owner_id, member_id, status, created_at) values (?, ?, ?, ?)")
+      .run(IDA, TEST_USER_ID, status, T0);
+  }
+
+  it("canUseListsOf: egne lister, og en eiers lister bare med godtatt deling", () => {
+    expect(canUseListsOf(TEST_USER_ID, TEST_USER_ID, db)).toBe(true);
+    expect(canUseListsOf(TEST_USER_ID, IDA, db)).toBe(false);
+    share("pending");
+    expect(canUseListsOf(TEST_USER_ID, IDA, db)).toBe(false);
+    db.$client.prepare("update shares set status = 'accepted'").run();
+    expect(canUseListsOf(TEST_USER_ID, IDA, db)).toBe(true);
+    // Delingen går én vei.
+    expect(canUseListsOf(IDA, TEST_USER_ID, db)).toBe(false);
+    for (const bad of [null, 0, -1, 1.5, "2"]) {
+      expect(canUseListsOf(bad === null ? null : TEST_USER_ID, bad === null ? IDA : bad, db)).toBe(
+        false,
+      );
+    }
+  });
+
+  it("avkrysninger i en lagret liste lagres, fjernes og slettes med listen", () => {
+    const saved = saveSavedList(TEST_USER_ID, "Helg", [{ recipeId: a, servings: 2 }], db);
+    if (!saved.ok) throw new Error("feil");
+    expect(setSavedListCheck(TEST_USER_ID, saved.value.id, "egg|", true, db).ok).toBe(true);
+    expect(setSavedListCheck(TEST_USER_ID, saved.value.id, "egg|", true, db).ok).toBe(true);
+    expect(listSavedListChecks(TEST_USER_ID, saved.value.id, db)).toEqual({
+      ok: true,
+      value: ["egg|"],
+    });
+    expect(setSavedListCheck(TEST_USER_ID, saved.value.id, "", true, db).ok).toBe(false);
+    expect(setSavedListCheck(TEST_USER_ID, saved.value.id, "x".repeat(201), true, db).ok).toBe(
+      false,
+    );
+    expect(setSavedListCheck(TEST_USER_ID, saved.value.id, "egg|", "ja", db).ok).toBe(false);
+    expect(setSavedListCheck(TEST_USER_ID, 999, "egg|", true, db)).toEqual({
+      ok: false,
+      error: { kind: "not_found" },
+    });
+    expect(removeSavedList(TEST_USER_ID, saved.value.id, db).ok).toBe(true);
+    expect(db.$client.prepare("select count(*) as n from list_checks").get()).toEqual({ n: 0 });
+  });
+
+  it("listSharedListOwners gir eiere med godtatt deling og listene deres", () => {
+    share("pending");
+    expect(listSharedListOwners(TEST_USER_ID, db)).toEqual({ ok: true, value: [] });
+    db.$client.prepare("update shares set status = 'accepted'").run();
+    expect(listSharedListOwners(TEST_USER_ID, db)).toEqual({
+      ok: true,
+      value: [{ ownerId: IDA, email: "annen@example.com", lists: [] }],
+    });
   });
 });
