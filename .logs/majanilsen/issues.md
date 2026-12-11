@@ -119,3 +119,4 @@
 - 889 PRD, arkitektur, EXPERIENCE.md og epics.md i samsvar med appen; klarhetssjekken PASS. Åpent: E6-A3, E7-A3 (Maja).
 - 888 Felles ordmatching (7.12), lukker A5.
 - 887 Uavhengig gjennomgang (7.13): 12 funn, 9 rettet, issues 015–018. Åpent: utestengning, scrypt-parametre, bodySizeLimit (deferred-work).
+- 886 Delt handleliste (7.14, FR-42): uke og lagrede lister deles med dem man deler samlingen med; avkrysninger av seg selv hvert 5. sekund. Åpent: felles «Har hjemme» og live-oppdatering av oppskrifter (utenfor).
