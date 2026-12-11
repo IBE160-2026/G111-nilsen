@@ -118,3 +118,4 @@
 - 890 Klarhetssjekk, sprintstatus og retro for Epic 6 og 7. Åpent: oppdatere PRD, arkitektur, EXPERIENCE.md og epics.md.
 - 889 PRD, arkitektur, EXPERIENCE.md og epics.md i samsvar med appen; klarhetssjekken PASS. Åpent: E6-A3, E7-A3 (Maja).
 - 888 Felles ordmatching (7.12), lukker A5.
+- 887 Uavhengig gjennomgang (7.13): 12 funn, 9 rettet, issues 015–018. Åpent: utestengning, scrypt-parametre, bodySizeLimit (deferred-work).
