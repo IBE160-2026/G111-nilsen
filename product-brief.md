@@ -372,4 +372,4 @@ Opprinnelig ble MVP-en vurdert med en brukertest med fem oppgaver og fem testbru
 
 ## Vision
 
-På to til tre års sikt skal RecipeMate være det faste stedet brukeren samler og bruker oppskriftene sine, uansett hvor de kommer fra. Samlingen skal gradvis bli brukerens egen kokebok: oppskrifter som er tilpasset husholdningen, justert etter smak og lette å finne igjen. RecipeMate skal også hjelpe med planlegging og innkjøp, med forslag som tar hensyn til brukerens behov og preferanser, slik at brukeren får brukt mindre tid på praktiske detaljer og mer ut av oppskriftene de allerede liker.
+På sikt skal RecipeMate være det faste stedet brukeren samler og bruker oppskriftene sine, uansett hvor de kommer fra. Samlingen skal gradvis bli brukerens egen kokebok: oppskrifter som er tilpasset husholdningen, justert etter smak og lette å finne igjen. RecipeMate skal også hjelpe med planlegging og innkjøp, med forslag som tar hensyn til brukerens behov og preferanser, slik at brukeren får brukt mindre tid på praktiske detaljer og mer ut av oppskriftene de allerede liker.
