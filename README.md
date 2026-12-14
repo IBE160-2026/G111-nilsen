@@ -34,7 +34,7 @@ Repoet inneholder applikasjonen og dokumentasjon av utvikling, testing og kvalit
 ## Innhold
 
 - [Om appen](#om-appen) og [hva appen inneholder](#hva-appen-inneholder) — hva RecipeMate gjør, og hvilke epics og stories den er bygget av.
-- [Komme i gang](#komme-i-gang) — krav, installasjon, kjøring og database.
+- [Komme i gang](#komme-i-gang) — krav, installasjon, API-nøkler, kjøring og database.
 - [Slik virker delene](#slik-virker-delene) — kontoer, samlingen, mapper, favoritter, import og forslag, i detalj.
 - [Testing og kodekvalitet](#testing-og-kodekvalitet) — kommandoer, CI, ende-til-ende-tester og hva testene dekker.
 - [Mappestruktur](#mappestruktur) og [planleggingsdokumenter](#planleggingsdokumenter) — hvor koden og BMAD-dokumentene ligger.
@@ -164,12 +164,12 @@ Ikke bygget ennå: offentlig lenke til én oppskrift og glemt passord (kandidate
 
 ## Komme i gang
 
-Appen kjører lokalt uten database-server, konto eller API-nøkkel.
+Appen kjører lokalt uten database-server eller konto. Én API-nøkkel er valgfri, se [API-nøkler](#api-nøkler).
 
 ### Krav
 
 - [Node.js](https://nodejs.org/) 22 eller nyere (npm følger med). Testet med Node.js 22.23 og npm 10.9.
-- Ingen database-server, konto eller API-nøkkel trengs (nøkkel til språkmodell er valgfri, se «Forslag»)
+- Ingen database-server eller konto trengs. En API-nøkkel fra Anthropic er valgfri (se [API-nøkler](#api-nøkler))
 - Bare for ende-til-ende-testene: en nettleser for Playwright (`npx playwright install chromium`, én gang, ca. 150 MB nedlasting)
 
 ### Installasjon
@@ -181,6 +181,27 @@ npm install
 ```
 
 Appen starter uten `.env`. Valgfrie miljøvariabler står i [`.env.example`](.env.example); kopier fila til `.env.local` hvis du vil sette dem.
+
+### API-nøkler
+
+Appen trenger bare én API-nøkkel, og den er valgfri: en nøkkel til **Anthropic API** (`LLM_API_KEY`). Ingen nøkler ligger i repoet; du lager din egen.
+
+| Nøkkel | Hvor du lager den | Brukes til | Uten nøkkel |
+|---|---|---|---|
+| `LLM_API_KEY` | [console.anthropic.com](https://console.anthropic.com/) → API Keys (krever konto med kreditt) | «Få forslag» lager forslag til akkurat denne oppskriften, og «Oversett til norsk» oversetter engelske oppskrifter | Forslagene lages av faste regler («Enkle forslag»), og «Oversett til norsk» sier fra at nøkkel mangler. Alt annet virker som vanlig. |
+
+Slik legger du den inn:
+
+```bash
+cp .env.example .env.local
+# åpne .env.local og sett: LLM_API_KEY=<nøkkelen din>
+npm run dev   # start serveren på nytt etter at nøkkelen er satt
+```
+
+- Standardmodellen er `claude-haiku-5-5`. Sett `LLM_MODEL` i `.env.local` for å bruke en annen modell.
+- Bare tittel, ingredienslinjer og steg i oppskriften sendes til API-et, og bare når du trykker «Få forslag» eller «Oversett til norsk». Hvert trykk er ett API-kall med en liten kostnad. Appen tillater høyst 10 forslag og 10 oversettelser i minuttet.
+- `.env.local` holdes utenfor git. Skriv aldri nøkkelen i koden eller i `.env.example`.
+- Ingen andre tjenester trenger nøkkel: databasen er en lokal SQLite-fil, og import fra lenke henter offentlige oppskriftssider uten nøkkel.
 
 ### Kjøring
 
