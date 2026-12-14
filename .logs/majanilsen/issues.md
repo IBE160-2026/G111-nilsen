@@ -120,3 +120,4 @@
 - 888 Felles ordmatching (7.12), lukker A5.
 - 887 Uavhengig gjennomgang (7.13): 12 funn, 9 rettet, issues 015–018. Åpent: utestengning, scrypt-parametre, bodySizeLimit (deferred-work).
 - 886 Delt handleliste (7.14, FR-42): uke og lagrede lister deles med dem man deler samlingen med; avkrysninger av seg selv hvert 5. sekund. Åpent: felles «Har hjemme» og live-oppdatering av oppskrifter (utenfor).
+- 885 Siste gjennomgang før innlevering: ren klone, alle sjekker og 68 e2e grønne; README-testtall rettet. Åpent: avkrysninger beholdes ved ny lagring med samme navn.
